@@ -15,6 +15,7 @@
       "tip": "The map's title, in a banner at the top of the map",
       "what": "What you type here stands at the top of the map, in a banner in the middle. Left empty, the map has no title.",
       "changes": "Only the title changes: the land, the names and the trade stay as they are. The world file you save, and the images you export, take their names from it. A run of typing is one step of Undo.",
+      "terms": ["world file"],
       "see": ["panel.map.title-suggest-a-name"],
       "since": "H003",
       "sig": "b0c257ff37af"
@@ -106,6 +107,7 @@
     {
       "id": "panel.map.resource-pack",
       "tip": "Open the Resource pack dialog, as Pack in the top bar does",
+      "terms": ["resource pack"],
       "since": "H003",
       "sig": "e7cd0839595c"
     },

@@ -6,7 +6,11 @@ Mapster was built from 1 October 2026 as a series of numbered updates, before it
 
 ## [Unreleased]
 
-- **Built-in help for the Trade tab, the Trade window and the Riches tool.** The Trade tab's controls for the whole map (carriage, what the map shows, the five buttons that let the trade shape the map), the Riches brush's settings, the sheets of a selected road or settlement and the Trade window's views, tabs, chips and foldouts now carry their help: an **i** mark with a field for the important controls and a tooltip for the others, 45 entries in all. The glossary gains *gauge*, *hatched*, *pips* and *reserves*, the words for what the Trade window's gauges and bars show.
+- Nothing yet.
+
+## [1.27.0] – 2026-12-06
+
+**Help for the trade, files and Export.** Built-in help for the trade (the Trade tab, the Riches tool's settings, a selection's sheets and the Trade window) and for files and Export (Save, Import, Export and Pack, the Import world and Resource pack dialogs, the Export dialog's image, PDF and poster settings), each sentence checked against the app.
 
 ## [1.26.0] – 2026-11-19
 

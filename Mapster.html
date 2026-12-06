@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Mapster: the whole app in this one file. Made on 19 November 2026 by tools/build.ps1 from index.html, css/ and js/.
+<!-- Mapster: the whole app in this one file. Made on 6 December 2026 by tools/build.ps1 from index.html, css/ and js/.
      To change Mapster, change those files and build again; this file is written anew each time. -->
 <html lang="en">
 <head>
@@ -461,7 +461,7 @@ dialog > footer { padding: 12px 18px; display: flex; justify-content: flex-end; 
 <a id="skipPanel" class="skip" href="#panel">Skip to the side panel</a>
 <div id="app">
   <header id="topbar">
-    <div class="brand" title="Mapster, the whole app in one file. This copy was made on 19 November 2026.">
+    <div class="brand" title="Mapster, the whole app in one file. This copy was made on 6 December 2026.">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor" fill-opacity=".25"/></svg>
       Mapster
     </div>
@@ -28561,6 +28561,25 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
 (typeof window !== 'undefined' ? window : globalThis).HelpData = {
  "v": 1,
  "entries": {
+  "btnExport": {
+   "p": "P1",
+   "tip": "Export an image, a PDF, a poster to print, a world file or a report",
+   "what": "It opens the Export map dialog. There you choose what to make: a PNG image, a PDF document, a poster to print on sheets of paper, a world file or the politics and economy report. Mapster makes nothing until you press {see:expGo} there.",
+   "changes": "Opening the dialog changes nothing: the map, the trade, Undo and the view stay as they are.",
+   "good": "Ctrl+E does the same while no dialog is open and no slider, list, tick box or box you type in has the focus. Each time Mapster opens, the dialog first shows PNG image; after that, it opens at the kind you chose last. {see:btnSave} makes a file of the same world in one press.",
+   "terms": [
+    "world file"
+   ],
+   "see": [
+    "expGo",
+    "btnSave"
+   ],
+   "since": "H006",
+   "sig": "4a3277e1eaa6",
+   "d": {
+    "label": "Export"
+   }
+  },
   "btnHelpMarks": {
    "p": "P2",
    "tip": "Show or hide the i marks that explain the controls",
@@ -28568,6 +28587,26 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
    "sig": "dec0a7e00ebb",
    "d": {
     "label": "Help marks"
+   }
+  },
+  "btnImport": {
+   "p": "P1",
+   "tip": "Open a world file that you or someone else saved",
+   "what": "It opens your files to choose a world file, whose name ends in .mapster.json. The Import world dialog then shows the map's title, or the file's name without .mapster.json where the map has none. It gives the map's size in kilometres, counts its settlements, landmarks, nations, roads and rivers, and gives the day it was saved. Nothing changes until you press {see:impGo}.",
+   "changes": "{see:impCancel} leaves your map as it is. {see:impGo} replaces it, and Undo cannot bring it back: save it first if you want to keep it. A file Mapster cannot read leaves your map as it is, and a message says why, such as “it is not a Mapster world file”.",
+   "good": "Ctrl+O does the same while no dialog is open and no slider, list, tick box or box you type in has the focus. So does dropping a world file onto the window while no dialog is open. A file from a newer version of Mapster opens without what this version does not know, and the dialog says so.",
+   "terms": [
+    "world file"
+   ],
+   "see": [
+    "impGo",
+    "impCancel",
+    "btnSave"
+   ],
+   "since": "H006",
+   "sig": "1c15a5a8589f",
+   "d": {
+    "label": "Import"
    }
   },
   "btnNew": {
@@ -28585,6 +28624,27 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
     "label": "New"
    }
   },
+  "btnPack": {
+   "p": "P1",
+   "tip": "Draw the map with pictures and colours of your own, from a resource pack",
+   "what": "It opens the Resource pack dialog. The dialog names the resource pack in use and says what it holds. With no pack, it says “No resource pack” and that the map is drawn with Mapster’s own artwork.",
+   "changes": "Opening the dialog changes nothing. A pack changes only how Mapster draws the map, on screen and in the PNG images, PDF documents and posters Export makes of it. The map, the trade, Undo and the world file you save stay as they are.",
+   "good": "A pack belongs to this browser, not to a map: it stays in use for every map you open, also next time, until you remove it. Where the browser cannot keep it for next time, the dialog says so.",
+   "terms": [
+    "resource pack",
+    "world file"
+   ],
+   "see": [
+    "packZip",
+    "packFolder",
+    "packExample"
+   ],
+   "since": "H006",
+   "sig": "a41982db223e",
+   "d": {
+    "label": "Pack"
+   }
+  },
   "btnRedo": {
    "p": "P1",
    "tip": "Bring back the last change you took back",
@@ -28599,6 +28659,26 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
    "sig": "14982ebddd35",
    "d": {
     "label": "Redo (Ctrl+Y)"
+   }
+  },
+  "btnSave": {
+   "p": "P1",
+   "tip": "Save the world to a file you can import again or share",
+   "what": "It saves your map as a world file in your downloads, and a message says “World file saved to your downloads”. The file takes its name from the map's title, such as my-fine-map.mapster.json for My Fine Map. The name keeps only the letters a to z, figures, hyphens and underscores, so Ærøskøbing gives rskbing.mapster.json. Without a title, or where nothing of it remains, the file is fantasy-map.mapster.json.",
+   "changes": "Nothing on the map changes, and Undo and the view stay as they are. The file holds the whole world: the land, its terrain and heights, the settlements, roads, rivers, borders, nations and provinces. It also holds the landmarks, the labels, a place's buildings set by hand, the riches and the map's settings. It does not hold Undo, the view, the selection or a resource pack.",
+   "good": "Ctrl+S does the same while no dialog is open and no slider, list, tick box or box you type in has the focus. Mapster also keeps your map in this browser a moment after each change, and opens it again next time. It keeps only that one map: save a file to keep a map or to share it.",
+   "terms": [
+    "world file",
+    "resource pack"
+   ],
+   "see": [
+    "btnImport",
+    "btnExport"
+   ],
+   "since": "H006",
+   "sig": "2602e6953639",
+   "d": {
+    "label": "Save"
    }
   },
   "btnUndo": {
@@ -29205,6 +29285,232 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
     "label": "Settlements"
    }
   },
+  "expCancel": {
+   "p": "P2",
+   "tip": "Close the dialog; it keeps your settings until you reload the page",
+   "since": "H006",
+   "sig": "05c79d1cf064",
+   "d": {
+    "label": "Cancel"
+   }
+  },
+  "expDpi": {
+   "p": "P1",
+   "tip": "Choose how sharp the PDF's map prints: more dots per inch, a larger file",
+   "what": "The map goes into the PDF as one picture, with this many pixels to each inch (2.54 cm) of paper. The more, the sharper it prints. The line under the settings shows its pixels. 150 dpi makes a smaller file, for a draft.",
+   "changes": "It changes the picture's sharpness and the file's size: the paper, the margin and the map's size on the page stay as they are. Nothing on the map changes.",
+   "good": "On a large paper Mapster may use fewer dots per inch than you chose, so that your browser can hold the picture. The line then shows the dpi it uses.",
+   "terms": [
+    "dpi"
+   ],
+   "see": [
+    "expPaper"
+   ],
+   "since": "H006",
+   "sig": "310f3a908b30",
+   "d": {
+    "options": [
+     "150 dpi (draft)",
+     "200 dpi",
+     "300 dpi (print)"
+    ],
+    "default": "300 dpi (print)",
+    "label": "Print quality"
+   }
+  },
+  "expFmt": {
+   "p": "P1",
+   "tip": "Choose what Export makes: a picture, a PDF, a poster in sheets, the world or a report",
+   "what": "Each choice shows its own settings under the buttons. PNG image is one picture of the whole map. PDF document puts the map on one page of the paper you choose. Print on A4 sheets splits the map over sheets for a home printer, to trim and glue into a poster. World file saves the whole world in one file, as Save does, to open again with Import. Politics and economy report shows the report's choices.",
+   "changes": "Choosing makes nothing yet: Export does. The dialog keeps your choice and its settings when it closes, and shows them when you open it again, until you reload the page. After a new map or an import, the report's entries start again all chosen. The map, its trade, Undo and the autosave do not change.",
+   "good": "Print on A4 sheets can print on US Letter too: choose it in {see:tileSheet}.",
+   "terms": [
+    "world file"
+   ],
+   "see": [
+    "expGo",
+    "tileSheet",
+    "dlg.export.report.export-as",
+    "btnSave"
+   ],
+   "since": "H006",
+   "sig": "d0b64248a1f0",
+   "d": {
+    "options": [
+     "PNG image",
+     "PDF document",
+     "Print on A4 sheets",
+     "World file",
+     "Politics and economy report"
+    ],
+    "default": "PNG image",
+    "label": "PNG image / PDF document / Print on A4 sheets / World file / Politics and economy report"
+   }
+  },
+  "expGo": {
+   "p": "P1",
+   "tip": "Make the chosen file, or open the report to print, with these settings",
+   "what": "Export makes what the buttons at the top choose, with the settings under them. Your browser saves the file to your downloads, named after the map's title as {see:btnSave} names a world file, though the report's name keeps every letter. The dialog says “Done — check your downloads.” and closes itself.",
+   "changes": "Export only reads the map: the map, its trade, Undo and the autosave stay as they are. For another copy, open the dialog again and press Export.",
+   "good": "A large file can take a few seconds, and {see:expCancel} does not stop it: the dialog closes, but the file still comes. If Export cannot make it, the dialog stays open and says why, after “Export failed:”. With the report as a PDF, Export opens it in a window of its own instead, and the dialog stays open to say what to do.",
+   "terms": [
+    "world file"
+   ],
+   "see": [
+    "expFmt",
+    "dlg.export.report.export-as",
+    "btnSave"
+   ],
+   "since": "H006",
+   "sig": "6b19e1f07e43",
+   "d": {
+    "label": "Export"
+   }
+  },
+  "expMargin": {
+   "p": "P1",
+   "tip": "Set the white border round the map on the PDF's page, in mm",
+   "what": "Mapster fits the map inside this border, whole and in its own shape, so a wider margin gives a smaller map. At {min} the map reaches two edges of the page. The line under the settings shows the map's size on the page.",
+   "changes": "It changes the map's size and place on the page, never the paper. Nothing on the map changes.",
+   "good": "Mapster takes a margin wider than a third of the page's shorter side as a third, and an empty box as {min}.",
+   "see": [
+    "expPaper"
+   ],
+   "since": "H006",
+   "sig": "60d2751fdb39",
+   "d": {
+    "min": "0",
+    "max": "50",
+    "default": "10",
+    "label": "Margin (mm)"
+   }
+  },
+  "expOrient": {
+   "p": "P1",
+   "tip": "Turn the PDF's page on its side or upright, or let the map's shape choose",
+   "what": "Match map turns the page on its side when the map is wider than tall, and upright when it is not. Landscape always turns it on its side, and Portrait always upright. Either way Mapster fits the map inside the margin, whole and in its own shape.",
+   "changes": "It turns the PDF's page. On a page that does not match the map's shape, the map comes out smaller, with more white round it. Nothing on the map changes.",
+   "see": [
+    "expPaper"
+   ],
+   "since": "H006",
+   "sig": "8ee31fb9cc4b",
+   "d": {
+    "options": [
+     "Match map",
+     "Landscape",
+     "Portrait"
+    ],
+    "default": "Match map",
+    "label": "Orientation"
+   }
+  },
+  "expPaper": {
+   "p": "P1",
+   "tip": "Choose the size of the PDF's page",
+   "what": "The PDF is one page of this paper. Mapster fits the map inside the margin, whole and in its own shape, and centres it on the page. The line under the settings shows the map's size on the page in mm, the scale of the print and its pixels.",
+   "changes": "It changes the PDF Export makes: its page, the map's size on the page and the file's size. Nothing on the map changes.",
+   "good": "On a large paper Mapster may use fewer dots per inch than you chose, so that your browser can hold the picture. The line then shows the dpi it uses. The file's name ends with the paper, such as -A3.pdf or -Letter.pdf.",
+   "terms": [
+    "dpi"
+   ],
+   "see": [
+    "expOrient",
+    "expMargin",
+    "expDpi"
+   ],
+   "since": "H006",
+   "sig": "9ee1ac92190a",
+   "d": {
+    "options": [
+     "A5",
+     "A4",
+     "A3",
+     "A2",
+     "A1",
+     "A0",
+     "US Letter",
+     "US Legal",
+     "Tabloid"
+    ],
+    "default": "A3",
+    "label": "Paper"
+   }
+  },
+  "expPresets": {
+   "p": "P1",
+   "tip": "Put a common width into the box above with one press",
+   "what": "Each button writes its width into {see:expW}: {options} pixels. The line under them shows the new size at once. Export then makes the image at that width, unless the line says it is too large for the browser.",
+   "changes": "The width in the box and the line under it change: you can still type any other width. Export alone makes the image, and nothing on the map changes.",
+   "good": "3840 is as wide as a 4K screen. For a print, the line shows how large each width prints at 300 dpi.",
+   "terms": [
+    "dpi"
+   ],
+   "see": [
+    "expW"
+   ],
+   "since": "H006",
+   "sig": "3aea74e8f918",
+   "d": {
+    "options": [
+     "1920",
+     "3840 (4K)",
+     "6000",
+     "8000"
+    ],
+    "label": "1920 / 3840 (4K) / 6000 / 8000"
+   }
+  },
+  "expW": {
+   "p": "P1",
+   "tip": "Set the PNG image's width in pixels; its height follows the map's shape",
+   "what": "Export makes a PNG image this many pixels wide, with the whole map in it, as tall as the map's shape makes it. The line under the buttons shows its size in pixels. It also shows how large it prints at 300 dpi, and the scale of that print.",
+   "changes": "It changes the PNG image Export makes: a wider image has more pixels and makes a larger file. Nothing on the map changes.",
+   "good": "Mapster takes a width under {min} as {min}, and one over 16384 as 16384. When the image would be too large for your browser, the line says “too large for the browser” instead, and Export refuses it with a message.",
+   "terms": [
+    "dpi"
+   ],
+   "see": [
+    "expPresets"
+   ],
+   "since": "H006",
+   "sig": "b67e69ded3d5",
+   "d": {
+    "min": "256",
+    "max": "16000",
+    "step": "1",
+    "default": "4000",
+    "label": "Width in pixels"
+   }
+  },
+  "impCancel": {
+   "p": "P2",
+   "tip": "Close without importing: your map stays as it is",
+   "since": "H006",
+   "sig": "05c79d1cf064",
+   "d": {
+    "label": "Cancel"
+   }
+  },
+  "impGo": {
+   "p": "P1",
+   "tip": "Replace your map with the world in the file",
+   "what": "The world in the file takes the place of your map, and the whole of it fits the window. A message says “World imported — it is your map now, to edit as you like”.",
+   "changes": "The world in the file replaces all of your map: the land, its terrain and heights, the settlements, roads, nations, names, riches and settings. Mapster works out the trade again: for a file saved with this version, it comes out as it was then. Undo starts empty, so it cannot bring back the map you had. Nothing stays selected, and a resource pack in use stays in use.",
+   "good": "A moment later Mapster keeps the imported world in this browser in place of your old map, so it is the map that opens next time. A world from an older version of Mapster, with no heights, gets land heights that are low at the coast and rise inland.",
+   "terms": [
+    "resource pack"
+   ],
+   "see": [
+    "btnSave",
+    "btnUndo"
+   ],
+   "since": "H006",
+   "sig": "6bb90d5d3fdf",
+   "d": {
+    "label": "Import"
+   }
+  },
   "newCancel": {
    "p": "P2",
    "tip": "Close the dialog and keep the map you have",
@@ -29408,6 +29714,96 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
     "label": "The map"
    }
   },
+  "packClose": {
+   "p": "P2",
+   "tip": "Close the dialog: the pack in use stays in use",
+   "since": "H006",
+   "sig": "ab7e50cc1882",
+   "d": {
+    "label": "Close"
+   }
+  },
+  "packExample": {
+   "p": "P1",
+   "tip": "Save a pack of Mapster's own pictures to make a pack of your own from",
+   "what": "It draws Mapster's own pictures of the terrain's symbols, the settlements, the landmarks and the compass rose, as the files of a resource pack. It saves them in your downloads as mapster-example-pack.zip. Mapster greys the button while it works, and the dialog says what it is drawing. Then it says how many pictures it saved and in which style, or why it could not make the pack.",
+   "changes": "Nothing on the map changes, and the pack in use stays in use. The pictures are Mapster's own in the map's current style, also while a pack is in use. It draws the settlements in one building style, Temperate.",
+   "good": "The .zip also holds a README.txt that says where each picture goes, and a pack.json with the colours of the map's style. Unzip it, paint over the pictures you want to change, delete the rest, and import the folder. In pack.json, keep only the colours you want to change: every style draws with the colours a pack holds.",
+   "terms": [
+    "resource pack"
+   ],
+   "see": [
+    "packFolder",
+    "packZip"
+   ],
+   "since": "H006",
+   "sig": "cb8e108f1443",
+   "d": {
+    "label": "Save the example pack (.zip)"
+   }
+  },
+  "packFolder": {
+   "p": "P1",
+   "tip": "Import a resource pack from a folder with its pack.json and pictures",
+   "what": "It opens your files to choose a folder that holds a pack.json and the resource pack's pictures. If it is a pack, Mapster draws the map with it at once. The dialog says the pack “is in use” and what it holds, and a message says “Resource pack … imported”.",
+   "changes": "Its pictures take the place of Mapster's own, and its colours those of the map's style. This shows on screen and in the PNG images, PDF documents and posters Export makes of the map. Mapster draws what the pack leaves out as before. It takes the place of a pack already in use. The map, the trade, Undo and the world file you save stay as they are.",
+   "good": "The dialog counts as “files not used” the pictures it finds no place for, such as one outside the folders terrain, settlements, landmarks and decor, or one it cannot read. It does not check that a name is one Mapster draws: terrain/wrongname.png counts among the terrain pictures, and is never drawn. Check each name against the example pack, and import the folder again to try a change.",
+   "terms": [
+    "resource pack",
+    "world file"
+   ],
+   "see": [
+    "packZip",
+    "packExample",
+    "packRemove"
+   ],
+   "since": "H006",
+   "sig": "dc460607fee8",
+   "d": {
+    "label": "Import a pack folder"
+   }
+  },
+  "packRemove": {
+   "p": "P1",
+   "tip": "Stop using the resource pack and draw the map as Mapster does",
+   "what": "Mapster draws the map with its own pictures and colours again, and the dialog says “The pack is removed: the map is drawn with Mapster’s own artwork again.”",
+   "changes": "Only how Mapster draws the map changes back: the map, the trade, Undo and the world file you save stay as they are. This browser forgets the resource pack, so it is not used next time either. Import it again to use it.",
+   "good": "You cannot press it while no pack is in use.",
+   "terms": [
+    "resource pack",
+    "world file"
+   ],
+   "see": [
+    "packZip",
+    "packFolder"
+   ],
+   "since": "H006",
+   "sig": "f692f9c10436",
+   "d": {
+    "label": "Remove the pack"
+   }
+  },
+  "packZip": {
+   "p": "P1",
+   "tip": "Import a resource pack saved as a .zip file",
+   "what": "It opens your files to choose a resource pack saved as a .zip. If it is a pack, Mapster draws the map with it at once. The dialog says the pack “is in use” and what it holds, and a message says “Resource pack … imported”.",
+   "changes": "Its pictures take the place of Mapster's own, and its colours those of the map's style. This shows on screen and in the PNG images, PDF documents and posters Export makes of the map. Mapster draws what the pack leaves out as before. It takes the place of a pack already in use. The map, the trade, Undo and the world file you save stay as they are.",
+   "good": "A file that is not a pack leaves the pack in use as it was, and the dialog says why, such as “it has no pack.json”. Dropping a .zip onto the window does the same while no other dialog is open.",
+   "terms": [
+    "resource pack",
+    "world file"
+   ],
+   "see": [
+    "packFolder",
+    "packRemove",
+    "packExample"
+   ],
+   "since": "H006",
+   "sig": "40e3f0e58126",
+   "d": {
+    "label": "Import a pack (.zip)"
+   }
+  },
   "panel.map.compass-position": {
    "p": "P1",
    "tip": "Which corner of the map the compass rose stands in",
@@ -29485,6 +29881,9 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
   "panel.map.resource-pack": {
    "p": "P2",
    "tip": "Open the Resource pack dialog, as Pack in the top bar does",
+   "terms": [
+    "resource pack"
+   ],
    "since": "H003",
    "sig": "e7cd0839595c",
    "d": {
@@ -29560,6 +29959,9 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
    "tip": "The map's title, in a banner at the top of the map",
    "what": "What you type here stands at the top of the map, in a banner in the middle. Left empty, the map has no title.",
    "changes": "Only the title changes: the land, the names and the trade stay as they are. The world file you save, and the images you export, take their names from it. A run of typing is one step of Undo.",
+   "terms": [
+    "world file"
+   ],
    "see": [
     "panel.map.title-suggest-a-name"
    ],
@@ -32178,6 +32580,127 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
     "label": "Skip to the side panel"
    }
   },
+  "tileCustom": {
+   "p": "P1",
+   "tip": "Type the finished poster's width in cm; its height follows the map's shape",
+   "what": "Shows when you choose Custom width… in {see:tileSize}. The poster is this many cm wide, with the whole map in it, and as tall as the map's shape makes it. The line under the settings shows how many sheets it needs.",
+   "changes": "It changes the poster's size, and with it how many sheets it needs. Nothing on the map changes.",
+   "good": "It takes {min} to {max} cm. Mapster takes a width outside them as the nearer of the two, and an empty box or 0 as {default} cm.",
+   "see": [
+    "tileSize"
+   ],
+   "since": "H006",
+   "sig": "4ac4d5a391d9",
+   "d": {
+    "min": "20",
+    "max": "400",
+    "default": "100",
+    "label": "Poster width (cm)"
+   }
+  },
+  "tileDpi": {
+   "p": "P1",
+   "tip": "Choose how sharp each sheet prints: more dots per inch, a larger file",
+   "what": "Each sheet's part of the map goes into the PDF as a picture, with this many pixels to each inch (2.54 cm) of paper. The more, the sharper it prints and the larger the file.",
+   "changes": "It changes the sheets' sharpness and the file's size: the number of sheets, the poster's size and the guide page stay as they are. Nothing on the map changes.",
+   "good": "150 dpi makes the smallest file, and 300 dpi the sharpest print.",
+   "terms": [
+    "dpi"
+   ],
+   "see": [
+    "tileGuide"
+   ],
+   "since": "H006",
+   "sig": "18cf6f16c078",
+   "d": {
+    "options": [
+     "150 dpi",
+     "200 dpi",
+     "300 dpi"
+    ],
+    "default": "200 dpi",
+    "label": "Print quality"
+   }
+  },
+  "tileGuide": {
+   "p": "P1",
+   "tip": "Begin the poster's PDF with a page that shows how the sheets fit together",
+   "what": "The PDF then begins with a guide page: the whole map, with each sheet's part framed in red and named by its row's letter and its column's number, A1 at the top left. Under its title it says how many sheets there are, across and down, and the poster's size. It gives the steps: print at 100%, trim, lay out and glue.",
+   "changes": "It adds the PDF's first page, and the line says “+ guide page” while it is ticked. Untick it, and the PDF holds the sheets alone. The sheets, the poster and the map do not change.",
+   "good": "Each sheet's caption also gives its name, its row and its column, so you can lay the sheets out without the guide.",
+   "see": [
+    "tileOverlap"
+   ],
+   "since": "H006",
+   "sig": "9771895080c7",
+   "d": {
+    "default": "ticked",
+    "label": "Include an assembly guide page"
+   }
+  },
+  "tileOverlap": {
+   "p": "P1",
+   "tip": "Set how far each sheet overlaps the next, to glue the poster together",
+   "what": "Each sheet repeats a strip this wide of its neighbour's picture. A dashed line marks where to trim, and small ticks mark where the next sheet's picture begins. Trim along the dashed line, slide the trimmed edge over its neighbour until the picture lines up, and glue or tape it.",
+   "changes": "It changes the sheets: the poster stays the same size, and the line shows how many sheets it needs. Nothing on the map changes.",
+   "good": "It takes {min} to {max} mm. Mapster takes a larger figure as {max}, and a smaller one or an empty box as {min}. At {min} the sheets meet edge to edge, with no dashed lines or ticks, though their captions and the guide page still ask you to trim.",
+   "see": [
+    "tileSheet",
+    "tileGuide"
+   ],
+   "since": "H006",
+   "sig": "4f2225a9ad7e",
+   "d": {
+    "min": "0",
+    "max": "30",
+    "default": "10",
+    "label": "Glue overlap (mm)"
+   }
+  },
+  "tileSheet": {
+   "p": "P1",
+   "tip": "Choose the paper your printer takes, A4 or US Letter",
+   "what": "Every sheet of the poster is a page of this paper, upright or on its side, whichever needs fewer sheets. A border at each edge leaves room for the printer, the ticks and the sheet's caption.",
+   "changes": "It changes the sheets: the poster stays the same size, and the line shows how many sheets it needs. Nothing on the map changes.",
+   "good": "The format keeps its name Print on A4 sheets whichever paper you choose here. The file's name ends with the paper, such as -A4.pdf or -Letter.pdf.",
+   "see": [
+    "tileSize"
+   ],
+   "since": "H006",
+   "sig": "ea96ae7b86a3",
+   "d": {
+    "options": [
+     "A4",
+     "US Letter"
+    ],
+    "default": "A4",
+    "label": "Printer paper"
+   }
+  },
+  "tileSize": {
+   "p": "P1",
+   "tip": "Choose how large the finished poster is, or type its width",
+   "what": "The poster is the whole map, fitted inside the size you choose, turned the same way as the map. Custom width… shows {see:tileCustom}. The line under the settings shows how many sheets the poster needs, its size in cm and its scale.",
+   "changes": "It changes the poster's size, and with it how many sheets it needs. Nothing on the map changes.",
+   "good": "The poster fits inside the paper the list names: one side as long as the paper's, the other shorter unless the map has the paper's shape. The line shows the poster's size.",
+   "see": [
+    "tileCustom",
+    "tileSheet"
+   ],
+   "since": "H006",
+   "sig": "1c14fc5f8e63",
+   "d": {
+    "options": [
+     "A3 (42 × 30 cm)",
+     "A2 (59 × 42 cm)",
+     "A1 (84 × 59 cm)",
+     "A0 (119 × 84 cm)",
+     "Custom width…"
+    ],
+    "default": "A2 (59 × 42 cm)",
+    "label": "Finished poster size"
+   }
+  },
   "tool.ashlands": {
    "p": "P1",
    "tip": "Paint volcanic ashlands over the land",
@@ -32803,19 +33326,33 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
  },
  "labels": {
   "btnExport": "Export",
+  "btnImport": "Import",
   "btnNew": "New",
   "btnRedo": "Redo (Ctrl+Y)",
+  "btnSave": "Save",
   "btnUndo": "Undo (Ctrl+Z)",
   "dlg.export.report.all": "Choose all",
   "dlg.export.report.cards-or-table": "Buildings",
   "dlg.export.report.cat.kind": "Kind and stage",
   "dlg.export.report.cat.landmark": "Landmarks: kind and surroundings",
+  "dlg.export.report.export-as": "Export as",
   "dlg.export.report.head-pictures": "Head pictures",
   "dlg.export.report.new-pages": "Start a new page for",
   "dlg.export.report.omit-all": "Completely omit excluded entities",
   "dlg.export.report.print-length": "Print length",
   "dlg.export.report.symbols": "Symbols of buildings and chains",
   "dlg.export.report.totals": "Totals",
+  "expCancel": "Cancel",
+  "expDpi": "Print quality",
+  "expFmt": "PNG image / PDF document / Print on A4 sheets / World file / Politics and economy report",
+  "expGo": "Export",
+  "expMargin": "Margin (mm)",
+  "expOrient": "Orientation",
+  "expPaper": "Paper",
+  "expPresets": "1920 / 3840 (4K) / 6000 / 8000",
+  "expW": "Width in pixels",
+  "impCancel": "Cancel",
+  "impGo": "Import",
   "newCancel": "Cancel",
   "newCreate": "Create map",
   "newDice": "Seed › Random seed",
@@ -32826,6 +33363,10 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
   "newPopulate": "Add settlements, roads & names",
   "newSeed": "Seed",
   "newSize": "Map size",
+  "packExample": "Save the example pack (.zip)",
+  "packFolder": "Import a pack folder",
+  "packRemove": "Remove the pack",
+  "packZip": "Import a pack (.zip)",
   "panel.map.compass-position": "Compass position",
   "panel.map.scale-bar": "Scale bar",
   "panel.map.scale-bar-position": "Scale bar position",
@@ -32947,6 +33488,11 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
   "panel.trade.sel.settlement.buildings.woodwork": "woodwork",
   "panel.trade.sel.settlement.overview.build-for-its-prospect": "Build for its prospect",
   "panel.trade.sel.settlement.take-away-its-own-figure": "Take away its own figure",
+  "tileCustom": "Poster width (cm)",
+  "tileGuide": "Include an assembly guide page",
+  "tileOverlap": "Glue overlap (mm)",
+  "tileSheet": "Printer paper",
+  "tileSize": "Finished poster size",
   "tool.elev": "Elevation",
   "tool.riches": "Riches"
  },
@@ -32976,6 +33522,12 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
    "say": "The kind of people a nation is, such as Heartland (plains folk). Its capital province or its main landscape gives it, unless one is chosen for it.",
    "forms": [
     "cultures"
+   ]
+  },
+  "dpi": {
+   "say": "Dots per inch, the number of pixels of a picture in each inch (2.54 cm) of paper. The more, the sharper the print and the larger the file.",
+   "forms": [
+    "dots per inch"
    ]
   },
   "exported box": {
@@ -33026,10 +33578,22 @@ return Object.assign(api, DESIGNS.createChains(api, DATA));
   "reserves": {
    "say": "The room a people would like its places to have for what they use, counted in seasons. It is an ideal, never a stock: nothing is stored and no season passes, so what a place goes short of now it still goes short of. A place's capacity is the room it has now."
   },
+  "resource pack": {
+   "say": "Pictures and colours, in a folder or a .zip with a pack.json, that change how Mapster draws the map. Mapster draws what a pack leaves out as before, and the map itself does not change.",
+   "forms": [
+    "resource packs"
+   ]
+  },
   "stage": {
    "say": "How far a settlement has grown within its kind, from 1 to 5. No building in it stands at a level above its stage.",
    "forms": [
     "stages"
+   ]
+  },
+  "world file": {
+   "say": "A file whose name ends in .mapster.json and that holds a whole map. Save and Export make it, and Import opens it. It does not hold Undo, the view or a resource pack.",
+   "forms": [
+    "world files"
    ]
   }
  },

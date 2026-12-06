@@ -65,6 +65,18 @@
     },
     "reserves": {
       "say": "The room a people would like its places to have for what they use, counted in seasons. It is an ideal, never a stock: nothing is stored and no season passes, so what a place goes short of now it still goes short of. A place's capacity is the room it has now."
+    },
+    "world file": {
+      "say": "A file whose name ends in .mapster.json and that holds a whole map. Save and Export make it, and Import opens it. It does not hold Undo, the view or a resource pack.",
+      "forms": ["world files"]
+    },
+    "resource pack": {
+      "say": "Pictures and colours, in a folder or a .zip with a pack.json, that change how Mapster draws the map. Mapster draws what a pack leaves out as before, and the map itself does not change.",
+      "forms": ["resource packs"]
+    },
+    "dpi": {
+      "say": "Dots per inch, the number of pixels of a picture in each inch (2.54 cm) of paper. The more, the sharper the print and the larger the file.",
+      "forms": ["dots per inch"]
     }
   }
 }
