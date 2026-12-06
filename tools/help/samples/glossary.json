@@ -1,0 +1,13 @@
+{
+  "about": "H001: sample terms for the checker's own test (node tools/help/check.cjs --test), in the words the app uses for them. The glossary proper is tools/help/glossary.json, written in H003 to H006 and read against the app; these may go into it once so read.",
+  "terms": {
+    "culture": { "say": "The ways of a nation's people: how they name places, what they build and how they trade. It comes from the nation's main landscape, or you fix it.", "forms": ["cultures"] },
+    "advancement": { "say": "How far a people has come: primitive, civilized or advanced. It changes what their places build, and how.", "forms": ["advancements"] },
+    "stage": { "say": "How far a settlement has grown, from 1 to 5. A higher stage houses more people and may build more.", "forms": ["stages", "stage of development"] },
+    "hands": { "say": "The people of a place who can work. Its buildings need hands to run, and stand idle without them.", "forms": [] },
+    "load a season": { "say": "The measure of goods in Mapster: what a place makes, needs or sends in one season. It is a flow, never a stock.", "forms": ["loads a season"] },
+    "prospect": { "say": "What a place could become with new roads, or with places grown for it. It also says whether its nation would build for that.", "forms": ["prospects"] },
+    "cap": { "say": "The highest level a kind of place builds a building to.", "forms": ["caps"] },
+    "map unit": { "say": "The map's own measure of length. The Sizes tab says how many kilometres one map unit is.", "forms": ["map units"] }
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "about": "The help of the buildings view of a settlement in the Trade window (H004, bundle B30 part W5): its list set by hand, the chips in its cards' Details, a farm's ground, and keeping to itself. Each sentence is held to the app by output/economy-handoffs/B30/checks/help-truth-buildings.cjs on the continent of seed 901, the takeover also on the islands of seed 21.",
+  "entries": [
+    {
+      "id": "panel.trade.sel.settlement.buildings.set-its-buildings-by-hand",
+      "tip": "Keep the buildings it has now as your own list, to change by hand",
+      "what": "Keeps the buildings the place has now, and makes its land buildings and workshops a list of your own. Then you can add to it, take from it and size each building yourself.",
+      "changes": "The heading over its buildings then says set by hand. The cards of its land buildings and workshops gain chips in their Details. {see:panel.trade.sel.settlement.buildings.add-a-building} and {see:panel.trade.sel.settlement.buildings.let-it-build-for-itself} take this button's place. Most places keep their trade as it was. On a few, mostly cities and towns, the trade sizes some workshops anew at once, and at times the charcoal pits that feed them. The map and other places' own settings do not change.",
+      "good": "One press is one step, which Undo takes back. The button is missing while the place keeps to itself, or while an older map set it to one kind of work.",
+      "terms": [
+        "chip"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.let-it-build-for-itself",
+        "panel.trade.sel.settlement.buildings.add-a-building",
+        "panel.trade.sel.settlement.buildings.it-keeps-to-itself-it-works"
+      ],
+      "since": "H004",
+      "sig": "9d25c295b990"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.let-it-build-for-itself",
+      "tip": "Let the place build again what its land and its trade ask of it",
+      "what": "Forgets your list, and the place builds again what its land and its trade ask of it. On a place set to one kind of work on an older map, it forgets that setting instead.",
+      "changes": "The heading then says built by itself, and the chips of the list go. A farm then ploughs or keeps herds as its land suits, whatever its setting was before. The trade of the place, and of the places around it, may change. The map and other places' own settings do not change.",
+      "good": "One press is one step, which Undo takes back. {see:panel.trade.sel.settlement.buildings.set-its-buildings-by-hand} then makes a new list of what it builds.",
+      "terms": [
+        "chip"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.set-its-buildings-by-hand",
+        "panel.trade.sel.settlement.buildings.as-its-land-suits"
+      ],
+      "since": "H004",
+      "sig": "f79229c93d42"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.add-a-building",
+      "tip": "Choose a building to put on the place's list",
+      "what": "Lists what this kind of place may have at its stage that is not on its list yet. Choose one, and it goes on the list.",
+      "changes": "A message then says the place has it on its list. Its card shows; where it does not stand, a line names it and says why. Fields take the place of pasture, and pasture of fields. The trade may change, but the map and other places' own settings do not.",
+      "good": "The menu offers a land building only where some of that land lies within its reach, and a shipyard only at a harbour. A small place's fine crafts come as woodwork, at level 1. Each choice is one step of Undo.",
+      "terms": [
+        "stage"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.pull-down",
+        "panel.trade.sel.settlement.buildings.let-it-build-for-itself"
+      ],
+      "since": "H004",
+      "sig": "53ac495e5791"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.it-keeps-to-itself-it-works",
+      "tip": "Tick it, and the place works no land and makes nothing",
+      "what": "Tick it, and the place works no land and makes nothing, so it sends nothing to other places. Its people stay, and still want food and goods from other places.",
+      "changes": "The heading then says it keeps to itself. Its workshops go, and its land buildings go or stand idle. Take the tick off, and it builds as before: a farm keeps its plough or its herds, and a list by hand counts again. The trade of the places around it changes too, but the map and other places' own settings do not.",
+      "good": "While the tick is on, the buttons that set its buildings by hand are missing. Each tick is one step of Undo.",
+      "see": [
+        "panel.trade.sel.settlement.buildings.set-its-buildings-by-hand"
+      ],
+      "since": "H004",
+      "sig": "5ee3eb0ef078"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.as-its-land-suits",
+      "tip": "Let the farm plough or keep herds as its land suits",
+      "what": "Forgets whether you set the farm to plough or to keep herds. It then ploughs or keeps herds as its land suits.",
+      "changes": "Its land building and its chips change to match. The trade of the farm, and of the places around it, may change. The map and other places' own settings do not change.",
+      "good": "It shows on a farm that builds for itself with a setting to plough or to keep herds. A new map sets some of its farms to keep herds. One press is one step of Undo.",
+      "terms": [
+        "chip"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.keep-herds-instead",
+        "panel.trade.sel.settlement.buildings.plough-instead"
+      ],
+      "since": "H004",
+      "sig": "27ceae2e3f19"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.keep-herds-instead",
+      "tip": "Make the farm keep herds, whatever its soil is like",
+      "what": "The farm keeps herds, whatever its soil is like. It gives wool and hides, and some food.",
+      "changes": "Pasture takes the place of its fields, and it gives less food. The chips then offer {see:panel.trade.sel.settlement.buildings.plough-instead} and {see:panel.trade.sel.settlement.buildings.as-its-land-suits}. The trade of the places around it changes too, but the map and other places' own settings do not.",
+      "good": "It shows on a farm that builds for itself and ploughs. Set by hand, a farm changes its ground with {see:panel.trade.sel.settlement.buildings.add-a-building} instead. One press is one step of Undo.",
+      "terms": [
+        "chip"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.plough-instead",
+        "panel.trade.sel.settlement.buildings.as-its-land-suits"
+      ],
+      "since": "H004",
+      "sig": "efc648256dc1"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.plough-instead",
+      "tip": "Make the farm plough, whatever its soil is like",
+      "what": "The farm ploughs, whatever its soil is like. It grows food on fields, and gives no wool or hides.",
+      "changes": "Its pasture gives way to fields. The chips then offer {see:panel.trade.sel.settlement.buildings.keep-herds-instead} and {see:panel.trade.sel.settlement.buildings.as-its-land-suits}. The trade of the places around it changes too, but the map and other places' own settings do not.",
+      "good": "It shows on a farm that builds for itself and keeps herds. One press is one step of Undo.",
+      "terms": [
+        "chip"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.keep-herds-instead",
+        "panel.trade.sel.settlement.buildings.as-its-land-suits"
+      ],
+      "since": "H004",
+      "sig": "90f8d78762e0"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.grow-dye-plants",
+      "tip": "Grow dye plants on these fields instead of grain",
+      "what": "These fields grow dye plants instead of grain. They then give dye, and no grain or food.",
+      "changes": "Its card says how much dye they win, and the chip becomes grow grain, which sets them back. The trade of the place, and of the places around it, changes too. The map and other places' own settings do not change.",
+      "good": "It shows on the fields of a list set by hand. One press is one step of Undo.",
+      "terms": [
+        "chip"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.set-its-buildings-by-hand"
+      ],
+      "since": "H004",
+      "sig": "2c17af7fec86"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.pottery",
+      "tip": "Give these fine crafts pottery as their specialty",
+      "what": "Gives these fine crafts pottery as their specialty: they shape and fire raw stone into wares. Pottery counts as fine wares.",
+      "changes": "Their card then says how much pottery they could make. Where they make some, it says how much, and of how much stone. Where nothing asks for it, they stand idle, and the card says so. If their size lay with the trade, they become one of the level shown, sized by hand from then on. The trade of the place, and of the places around it, changes too. The map and other places' own settings do not change.",
+      "good": "The card keeps the other specialties, to choose again. One press is one step of Undo.",
+      "see": [
+        "panel.trade.sel.settlement.buildings.woodwork",
+        "panel.trade.sel.settlement.buildings.scriptorium",
+        "panel.trade.sel.settlement.buildings.jewellery"
+      ],
+      "since": "H004",
+      "sig": "f2005c16b38f"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.jewellery",
+      "tip": "Give these fine crafts jewellery as their specialty",
+      "what": "Gives these fine crafts jewellery as their specialty: they set the gems an ore yard sorts out of ore, with a little iron. Jewellery counts as fine wares.",
+      "changes": "Their card then says how much jewellery they could make. Where nothing asks for it, they stand idle, and the card says so. If their size lay with the trade, they become one of the level shown, sized by hand from then on. The trade of the place, and of the places around it, changes too. The map and other places' own settings do not change.",
+      "good": "The card keeps the other specialties, to choose again. One press is one step of Undo.",
+      "see": [
+        "panel.trade.sel.settlement.buildings.pottery",
+        "panel.trade.sel.settlement.buildings.woodwork",
+        "panel.trade.sel.settlement.buildings.scriptorium"
+      ],
+      "since": "H004",
+      "sig": "10f8d72db174"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.woodwork",
+      "tip": "Give these fine crafts woodwork as their specialty",
+      "what": "Gives these fine crafts woodwork as their specialty: they carve, turn and join boards, and timber where boards fall short. Woodwork counts as fine wares.",
+      "changes": "Their card then says how much woodwork they could make. Where they make some, it says how much, and of what. Where nothing asks for it, they stand idle, and the card says so. If their size lay with the trade, they become one of the level shown, sized by hand from then on. The trade of the place, and of the places around it, changes too. The map and other places' own settings do not change.",
+      "good": "A small place's workshops with no specialty are not in use. The woodwork chip under the line Not in use gives them this one, at level 1. They then stand if the place may keep one more kind of craft; if not, the line says so.",
+      "terms": [
+        "chip"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.scriptorium",
+        "panel.trade.sel.settlement.buildings.pottery",
+        "panel.trade.sel.settlement.buildings.clear-what-is-not-in-use"
+      ],
+      "since": "H004",
+      "sig": "1022e37458d2"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.scriptorium",
+      "tip": "Give these fine crafts a scriptorium as their specialty",
+      "what": "Gives these fine crafts a scriptorium as their specialty: they write and bind on parchment, of hides. Their work counts as fine wares.",
+      "changes": "Their card then says how many loads of manuscripts they could make. Where they make some, it says how many, and of how many hides. If their size lay with the trade, they become one of the level shown, sized by hand from then on. The trade of the place, and of the places around it, changes too. The map and other places' own settings do not change.",
+      "good": "A small place's workshops with no specialty are not in use. The scriptorium chip under the line Not in use gives them this one, at level 1. They then stand if the place may keep one more kind of craft; if not, the line says so.",
+      "terms": [
+        "chip"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.woodwork",
+        "panel.trade.sel.settlement.buildings.pottery",
+        "panel.trade.sel.settlement.buildings.clear-what-is-not-in-use"
+      ],
+      "since": "H004",
+      "sig": "92f3c3f75099"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.clear-what-is-not-in-use",
+      "tip": "Take off the list what this place may not have",
+      "what": "Takes off the list every building that the line Not in use above names. That line says why each one may not stand here.",
+      "changes": "That line and this button then go. The trade stays as it was, as those buildings stood unused. The map and other places' own settings do not change.",
+      "good": "Until you clear them, they stay on the list, and stand again when the place may have them. One press is one step of Undo.",
+      "see": [
+        "panel.trade.sel.settlement.buildings.woodwork",
+        "panel.trade.sel.settlement.buildings.scriptorium"
+      ],
+      "since": "H004",
+      "sig": "0302680714f7"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.size-it-myself",
+      "tip": "Fix its size as it stands now, to change it by hand",
+      "what": "Fixes the building's size as it stands now, so that you can change it from there. On a building that stands, the trade stays as it was.",
+      "changes": "Its card then offers +, −, ▲, ▼ and as asked. A land building becomes one of the level of the place's stage, or several lower ones where its kind builds none so high. On a building on your list but not built, it builds one of level 1, asked for or not. The map and other places' own settings do not change.",
+      "good": "One press is one step of Undo.",
+      "terms": [
+        "stage"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.as-asked",
+        "panel.trade.sel.settlement.buildings.more",
+        "panel.trade.sel.settlement.buildings.level-up"
+      ],
+      "since": "H004",
+      "sig": "2771e99f399d"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.as-asked",
+      "tip": "Leave its size to the place and its trade again",
+      "what": "Leaves the building's size to the place again. A workshop, such as looms or a smithy, is then as big as the trade asks, and no bigger; a land building works the land of the place's stage.",
+      "changes": "Every entry of that kind on the list becomes one left to the place, so whatever you set for it goes too, such as the specialty of fine crafts. Its card then offers size it myself again. The trade of the place, and of the places around it, may change. The map and other places' own settings do not change.",
+      "good": "A small place's fine crafts keep their specialty, sized by hand, so there the chip is grey and does nothing. One press is one step of Undo.",
+      "terms": [
+        "stage",
+        "chip"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.size-it-myself"
+      ],
+      "since": "H004",
+      "sig": "a8d2c441199c"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.more",
+      "tip": "Build one more of this building, or add a level to a guild",
+      "what": "Builds one more of this building, at the same level. On a guild it adds one level, so the place may keep one more kind of craft.",
+      "changes": "The card then counts them, as ×2. Where a land building already works all the land within its reach, one more wins nothing more. The trade may change, but the map and other places' own settings do not.",
+      "good": "It is grey and does nothing on a guild with the most levels its place's stage allows. One press is one step of Undo.",
+      "name": "One more",
+      "terms": [
+        "stage"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.fewer",
+        "panel.trade.sel.settlement.buildings.level-up"
+      ],
+      "since": "H004",
+      "sig": "c438fd7f2847"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.fewer",
+      "tip": "Pull one of this building down, or take a level off a guild",
+      "what": "Pulls one of this building down. On a guild it takes one level off, and at level 1 pulls the guild down.",
+      "changes": "With the last one pulled down, it goes off the list, and its card goes. The trade may change, but the map and other places' own settings do not.",
+      "good": "It is grey and does nothing on the last of what the place must have, such as a farm's only fields. One press is one step of Undo.",
+      "name": "One fewer",
+      "see": [
+        "panel.trade.sel.settlement.buildings.more",
+        "panel.trade.sel.settlement.buildings.pull-down"
+      ],
+      "since": "H004",
+      "sig": "f99ed164ade7"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.level-up",
+      "tip": "Pull one down and build one a level higher in its place",
+      "what": "Pulls one of this building down and builds one a level higher in its place. A land building then works the land a place of the next stage reaches.",
+      "changes": "Its card then shows the new level, and the name of a building of that level. One the place had planned for itself becomes one of your own, kept at that level. The trade may change, but the map and other places' own settings do not.",
+      "good": "It is grey and does nothing where no higher level may stand: above its place's stage, or above its kind's cap. One press is one step of Undo.",
+      "name": "A level up",
+      "terms": [
+        "stage",
+        "cap"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.level-down"
+      ],
+      "since": "H004",
+      "sig": "24fc5f16bbd5"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.level-down",
+      "tip": "Pull one down and build one a level lower in its place",
+      "what": "Pulls one of this building down and builds one a level lower in its place. A land building then works the land a place of the stage below reaches.",
+      "changes": "Its card then shows the new level, and the name of a building of that level. One the place had planned for itself becomes one of your own, kept at that level. The trade may change, but the map and other places' own settings do not.",
+      "good": "It is grey and does nothing at level 1, as there is no lower level. One press is one step of Undo.",
+      "name": "A level down",
+      "terms": [
+        "stage"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.level-up"
+      ],
+      "since": "H004",
+      "sig": "a8819e1a3594"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.pull-down",
+      "tip": "Take this building off the place's list",
+      "what": "Takes this building off the place's list, and the place pulls it down. On a building on your list but not built, it takes it off the list.",
+      "changes": "Its card goes. The trade may change, but the map and other places' own settings do not.",
+      "good": "A building the place must have has no such chip, such as a farm's only fields. One press is one step of Undo.",
+      "terms": [
+        "chip"
+      ],
+      "see": [
+        "panel.trade.sel.settlement.buildings.fewer"
+      ],
+      "since": "H004",
+      "sig": "48621c70a4e8"
+    },
+    {
+      "id": "panel.trade.sel.settlement.overview.build-for-its-prospect",
+      "tip": "Give the place the size it can keep, and build what that takes",
+      "what": "Gives the place the size its prospect names: the size it can keep. It also builds what that takes. That size may be bigger or smaller than it is now, or the same: where the line begins To stay, it builds only what keeps it so.",
+      "changes": "The place takes that size at once, and a message names it. A tower may become a fortress, as the line above names it. It builds out the roads that the line above names. The trade changes with it. It founds no place and lays no road anew.",
+      "good": "It shows only where nothing stands in the way of the prospect, or where it is worth what it costs to its nation. One press is one step, which Undo takes back.",
+      "since": "H004",
+      "sig": "9f5d09d73fae"
+    },
+    {
+      "id": "panel.trade.sel.settlement.overview.found-for-it",
+      "tip": "Found a farm, foresters or a quarry near it, linked to it by trail or road",
+      "what": "Founds a farm, foresters or a quarry near the place, for what it lacks. It lays a trail to it, or a road where a trail would not carry enough, and none where a road already runs there. The place then takes the size it can keep.",
+      "changes": "A message names the new place, and the map shows it and any trail or road laid to it. It may also build out roads, grow a place near it, or found a second camp. Sometimes it founds nothing, and a message says why: no land near it would carry one, no trail could reach it, or the place or another would still go short. It also founds nothing where the new place would not bring twice what it and its roads cost to keep, or would cost more than its nation may spend.",
+      "good": "It shows where no road and no neighbour would bring the place the food, timber or stone it lacks. The line above says why, such as the nearest that makes it lying too far, or having none to spare. One press that founds a place is one step, which Undo takes back.",
+      "see": [
+        "panel.trade.sel.settlement.overview.build-for-its-prospect"
+      ],
+      "since": "H004",
+      "sig": "8b6ec3d487a2"
+    }
+  ]
+}

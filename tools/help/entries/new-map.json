@@ -1,0 +1,106 @@
+{
+  "about": "The help of the New map dialog (H003, B30 part W2, 15 November 2026): its starting points, sizes, seed and dice, the riches of the earth and the abundance of the land, settlements and names or none, and its two buttons. Each statement was read against index.html (the dialog) and js/app.js (the dialog's wiring in wire, kmSize and sheetFor, newMap, populateMap, riches, layLodes and thrownLodes, the Trade tab's line of the riches) and js/gen.js (the starting points), and is held to the app by output/economy-handoffs/B30/checks/help-truth-newmap.cjs. The dice keeps its own tooltip.",
+  "entries": [
+    {
+      "id": "newTpl",
+      "tip": "What the new map starts from: a continent, islands, a coast, all land or an empty sea",
+      "what": "It chooses what the new map starts from: {options}. A continent is one great landmass in the sea, and an archipelago many islands. A coastline has its land in the east and the sea in the west. All land fills the map with land, and an empty sea has none.",
+      "changes": "It changes only the map you make next.",
+      "good": "An empty sea gets no settlements, roads or names, even with {see:newPopulate} ticked.",
+      "since": "H003",
+      "sig": "2ecedd95cf35"
+    },
+    {
+      "id": "newSize",
+      "tip": "A size for the new map, from a duchy to a whole world",
+      "what": "It fills in {see:newKmW} and {see:newKmH} with a size: {options}. Custom size puts you in the width box to type a size of your own.",
+      "changes": "It changes only the map you make next.",
+      "good": "The new map's scale bar follows its size.",
+      "since": "H003",
+      "sig": "0cb5153417dc"
+    },
+    {
+      "id": "newKmW",
+      "tip": "How many kilometres the new map is across",
+      "what": "It sets how far it is across the new map, from {min} to {max} km. A width of your own sets {see:newSize} to Custom size.",
+      "changes": "It changes only the map you make next.",
+      "good": "The line under the boxes says the size the map will have: the app brings a size beyond the limits within them, and makes a map too narrow for its length broader.",
+      "see": ["newKmH"],
+      "since": "H003",
+      "sig": "310e0d8f61d0"
+    },
+    {
+      "id": "newKmH",
+      "tip": "How many kilometres the new map is from top to bottom",
+      "what": "It sets how far it is from the top of the new map to the bottom, from {min} to {max} km. A height of your own sets {see:newSize} to Custom size.",
+      "changes": "It changes only the map you make next.",
+      "good": "The line under the boxes says the size the map will have: the app brings a size beyond the limits within them, and makes a map too narrow for its length broader.",
+      "see": ["newKmW"],
+      "since": "H003",
+      "sig": "6cffa1ca884e"
+    },
+    {
+      "id": "newSeed",
+      "tip": "The seed the new map grows from: the same seed gives the same map",
+      "what": "The new map grows from this seed: the same seed and the same choices give the same land, rivers, settlements and roads again. A word works as a seed too.",
+      "changes": "It changes only the map you make next. Names are chosen afresh each time, so they differ.",
+      "good": "An empty seed gives the same map each time.",
+      "see": ["newDice"],
+      "since": "H003",
+      "sig": "ccf24f253891"
+    },
+    {
+      "id": "newDice",
+      "tip": "Choose a new seed at random",
+      "name": "Choose a random seed",
+      "what": "It puts a new seed, chosen at random, in {see:newSeed}.",
+      "changes": "It changes only the seed of the map you make next.",
+      "good": "{see:btnNew} also chooses one at random each time it opens the dialog.",
+      "since": "H003",
+      "sig": "0077b0f700c2"
+    },
+    {
+      "id": "newEarth",
+      "tip": "How rich the new map's earth is in ore and stone",
+      "what": "It sets how rich the new map's earth is in ore and stone: {options}. The richer the earth, the more lodes of ore it holds, and the richer they are.",
+      "changes": "It changes nothing of the map you have now. Once you have made the map, the choice stays: no control changes it later, and the Trade tab names it.",
+      "good": "To make part of the land richer or poorer later, paint it with {see:tool.riches}.",
+      "see": ["tool.riches", "newPlenty"],
+      "since": "H003",
+      "sig": "257219905901"
+    },
+    {
+      "id": "newPlenty",
+      "tip": "How abundant the new map's land is in soil and forest",
+      "what": "It sets how abundant the new map's land is in soil and forest: {options}. Abundant land has deeper soil, more forest and less desert, and scarce land the reverse.",
+      "changes": "It changes nothing of the map you have now. Once you have made the map, the choice stays: no control changes it later, and the Trade tab names it.",
+      "good": "To make part of the land richer or poorer later, paint it with {see:tool.riches}.",
+      "see": ["tool.riches", "newEarth"],
+      "since": "H003",
+      "sig": "7c28173c9bf8"
+    },
+    {
+      "id": "newPopulate",
+      "tip": "Give the new map rivers, settlements, roads and names",
+      "what": "Ticked, the new map comes with rivers, settlements, roads, borders, landmarks and nations, and with names for its nations, rivers, seas and lands. Unticked, it has the land alone, with a nation and its name for each large landmass.",
+      "changes": "It changes only the map you make next.",
+      "since": "H003",
+      "sig": "e6628451ab99"
+    },
+    {
+      "id": "newCreate",
+      "tip": "Make the new map in place of the one you have",
+      "what": "It closes the dialog and makes the new map from these choices, in place of the map you have.",
+      "changes": "The map you had is gone, and Undo cannot bring it back: save it first if you want to keep it. The new map keeps the old one's look, but no other setting.",
+      "good": "You cannot press it while the width or the height is empty.",
+      "since": "H003",
+      "sig": "359dbf2ec5e7"
+    },
+    {
+      "id": "newCancel",
+      "tip": "Close the dialog and keep the map you have",
+      "since": "H003",
+      "sig": "05c79d1cf064"
+    }
+  ]
+}

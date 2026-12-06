@@ -1,0 +1,242 @@
+{
+  "about": "The help of the side panel's own controls (H003, B30 part W2, 15 November 2026): the Map section of the Tool & map tab (Style, Title and its dice, the frame, the compass rose, the scale bar, the grass, the light and shade, Tidy names, the resource pack and the way to the Sizes tab), the Sizes tab (the world's size, the size of everything and of each sort), the panel's three tabs, the map itself and the link that skips to the panel. Each statement was read against js/app.js (mapSection, sizesSection, propEdit, tidyNames, arrangeCityNames and addRegionLabel, markDecor, the pointer and key handlers, zoomAt and fitView, newMap, renderToCanvas and doExport), js/render.js (the themes, the relief and the decor drawn last), js/symbols.js (drawTitle, scaleBar), js/settlements.js (symbolScale, scaleFor, sizeOf, lineScale) and js/build.js (the grass of open plains), and is held to the app by output/economy-handoffs/B30/checks/help-truth-panel.cjs. A control with a tooltip of its own (Tidy names, Resource pack, the dice, Width and Height) keeps it; its entry's tip stands for the help's own record.",
+  "entries": [
+    {
+      "id": "panel.map.style",
+      "tip": "The look of the whole map: its colours and its ink",
+      "what": "It draws the whole map in another look: {options}.",
+      "changes": "Only the look changes: the land, the names and the trade stay as they are. An image you export takes the look too. Undo takes it back.",
+      "good": "A new map keeps the look you chose.",
+      "since": "H003",
+      "sig": "1a307466ac4f"
+    },
+    {
+      "id": "panel.map.title",
+      "tip": "The map's title, in a banner at the top of the map",
+      "what": "What you type here stands at the top of the map, in a banner in the middle. Left empty, the map has no title.",
+      "changes": "Only the title changes: the land, the names and the trade stay as they are. The world file you save, and the images you export, take their names from it. A run of typing is one step of Undo.",
+      "see": ["panel.map.title-suggest-a-name"],
+      "since": "H003",
+      "sig": "b0c257ff37af"
+    },
+    {
+      "id": "panel.map.title-suggest-a-name",
+      "tip": "Suggest a name for the map's title",
+      "name": "Suggest a title",
+      "what": "It writes a name the app makes up into the title, in place of what was there. Press it again for another.",
+      "changes": "Only the title changes: the land, the names on the map and the trade stay as they are. Undo takes it back.",
+      "since": "H003",
+      "sig": "28aafcb6a35a"
+    },
+    {
+      "id": "panel.map.decorative-border",
+      "tip": "Draw a decorative frame round the edge of the map",
+      "what": "Ticked, a decorative frame runs round the edge of the map. Unticked, the map has none.",
+      "changes": "It changes only how the map looks: the land, the names and the trade stay as they are. An image you export shows it too. Undo takes it back.",
+      "good": "With the frame, the title, the compass rose and the scale bar stand a little further in from the edge.",
+      "since": "H003",
+      "sig": "a2d10ebcfded"
+    },
+    {
+      "id": "panel.map.compass-rose",
+      "tip": "Draw a compass rose in a corner of the map",
+      "what": "Ticked, a compass rose stands in a corner of the map, and {see:panel.map.compass-position} chooses which. Unticked, the map has none.",
+      "changes": "It changes only how the map looks: the land, the names and the trade stay as they are. An image you export shows it too. Undo takes it back.",
+      "see": ["panel.map.compass-position"],
+      "since": "H003",
+      "sig": "852447cc1d48"
+    },
+    {
+      "id": "panel.map.compass-position",
+      "tip": "Which corner of the map the compass rose stands in",
+      "what": "It moves the compass rose to another corner of the map: {options}.",
+      "changes": "It changes only how the map looks: the land, the names and the trade stay as they are. An image you export shows it too. Undo takes it back.",
+      "good": "Where the scale bar stands in the same corner, it moves aside to make room for the rose.",
+      "since": "H003",
+      "sig": "8084b679cdde"
+    },
+    {
+      "id": "panel.map.scale-bar",
+      "tip": "Draw a scale bar that shows distances on the map",
+      "what": "Ticked, a scale bar in a corner of the map shows how far things are, in kilometres or in metres. {see:panel.map.scale-bar-position} chooses the corner, and shows only with this ticked.",
+      "changes": "It changes only how the map looks: the land, the names and the trade stay as they are. An image you export shows it too. Undo takes it back.",
+      "good": "The bar follows the world's size, which the Sizes tab sets.",
+      "see": ["panel.map.scale-bar-position", "panel.sizes.world-size.width-km"],
+      "since": "H003",
+      "sig": "d6d03b41c282"
+    },
+    {
+      "id": "panel.map.scale-bar-position",
+      "tip": "Which corner of the map the scale bar stands in",
+      "what": "It moves the scale bar to another corner of the map: {options}. The list shows only with {see:panel.map.scale-bar} ticked.",
+      "changes": "It changes only how the map looks: the land, the names and the trade stay as they are. An image you export shows it too. Undo takes it back.",
+      "good": "Where the compass rose stands in the same corner, the scale bar moves aside to make room.",
+      "since": "H003",
+      "sig": "50e6f47e728a"
+    },
+    {
+      "id": "panel.map.grass-marks-on-plains",
+      "tip": "Draw small tufts of grass over open plains",
+      "what": "Ticked, the map draws small tufts of grass over open plains. Unticked, it leaves them bare.",
+      "changes": "It changes only how the map looks: the land, the names and the trade stay as they are. Undo takes it back.",
+      "good": "Plains inside a biome keep their own ground cover either way.",
+      "terms": ["biome"],
+      "since": "H003",
+      "sig": "791bdd03d7e3"
+    },
+    {
+      "id": "panel.map.light-and-shade-on-slopes",
+      "tip": "Shade the land's slopes, so that its heights stand out",
+      "what": "Ticked, the map lays light and shade over the slopes of the land, so that its heights stand out. Unticked, it draws the land without them.",
+      "changes": "It changes only how the map looks: the land, its heights, the names and the trade stay as they are. Undo takes it back.",
+      "good": "The sea looks the same either way. The light and shade follow the heights of the ground, as the Elevation tool shapes them: hills and mountains drawn with their own tools add none.",
+      "see": ["tool.elev"],
+      "since": "H003",
+      "sig": "15e86610f2fe"
+    },
+    {
+      "id": "panel.map.tidy-names",
+      "tip": "Move settlements' names to a free side, and lay out nations' names afresh",
+      "what": "It moves the name of each settlement and landmark to a free side of it, clear of other names and buildings. It lays the name of each nation and province out afresh in its land, clear of the other names where there is room.",
+      "changes": "Only names move: their words stay, and the land, the settlements, the roads and the trade stay as they are. Undo takes it back in one step.",
+      "good": "A name you hid stays hidden. It lays out afresh even a nation's or province's name that you dragged. The names of seas, mountains and other features stay where they are.",
+      "since": "H003",
+      "sig": "5158160f4576"
+    },
+    {
+      "id": "panel.map.resource-pack",
+      "tip": "Open the Resource pack dialog, as Pack in the top bar does",
+      "since": "H003",
+      "sig": "e7cd0839595c"
+    },
+    {
+      "id": "panel.map.world-size-and-symbol-sizes",
+      "tip": "Open the Sizes tab: the world's size, and how big the map draws things",
+      "since": "H003",
+      "sig": "7582f2fcbb37"
+    },
+    {
+      "id": "panel.sizes.world-size.width-km",
+      "tip": "How many kilometres the map is across",
+      "what": "It sets how far it is across the map, from {min} to {max} km. {see:panel.sizes.world-size.height-km} follows it, as the map keeps its shape, and so does the scale bar.",
+      "changes": "The land, the settlements and their names stay as they are. With {see:panel.sizes.sizes.sizes-follow-the-world-s-size} ticked, the symbols grow on a smaller world and shrink on a larger one. Borders may then bend round settlements that grew, and the trade can change. Undo takes back a run of changes to the size in one step.",
+      "good": "A value outside the limits does nothing.",
+      "see": ["panel.sizes.world-size.height-km", "panel.sizes.sizes.sizes-follow-the-world-s-size"],
+      "since": "H003",
+      "sig": "04fcc146e74b"
+    },
+    {
+      "id": "panel.sizes.world-size.height-km",
+      "tip": "How many kilometres the map is from top to bottom",
+      "what": "It sets how far it is from the top of the map to the bottom. {see:panel.sizes.world-size.width-km} follows it, as the map keeps its shape, and so does the scale bar.",
+      "changes": "The land, the settlements and their names stay as they are. With {see:panel.sizes.sizes.sizes-follow-the-world-s-size} ticked, the symbols grow on a smaller world and shrink on a larger one. Borders may then bend round settlements that grew, and the trade can change. Undo takes back a run of changes to the size in one step.",
+      "good": "Its limits are those of the width, in the map's proportions. A value outside them does nothing.",
+      "see": ["panel.sizes.world-size.width-km", "panel.sizes.sizes.sizes-follow-the-world-s-size"],
+      "since": "H003",
+      "sig": "5fe6aad3d37c"
+    },
+    {
+      "id": "panel.sizes.sizes.sizes-follow-the-world-s-size",
+      "tip": "Let the size of the symbols follow the size of the world",
+      "what": "Ticked, the symbols follow the world's size: on a small world the map draws mountains, trees and settlements bigger, on a large one smaller. Unticked, they keep the size they have now, whatever the world's size.",
+      "changes": "Ticking it can make settlements grow, and borders then bend round them, so the trade can change. The land and the places of things stay as they are. Undo takes it back.",
+      "good": "Moving {see:panel.sizes.sizes.everything} unticks it.",
+      "see": ["panel.sizes.sizes.everything", "panel.sizes.world-size.width-km"],
+      "since": "H003",
+      "sig": "b7de22ef6b92"
+    },
+    {
+      "id": "panel.sizes.sizes.everything",
+      "tip": "How big the map draws everything, from mountains to settlements",
+      "what": "It sets how big the map draws everything, from {min} to {max} times its usual size: mountains, hills, trees, settlements, landmarks, rivers and roads. Moving it unticks {see:panel.sizes.sizes.sizes-follow-the-world-s-size}.",
+      "changes": "Settlements that grow can bend borders round them, and the trade can change. The land and the places of things stay as they are. Undo takes back a run of moves in one step.",
+      "good": "Settlements, landmarks, rivers and roads grow and shrink less than mountains, hills and trees. Bigger, mountains and trees stand further apart, so the map holds fewer of them.",
+      "see": ["panel.sizes.sizes.sizes-follow-the-world-s-size"],
+      "since": "H003",
+      "sig": "669f8266e72b"
+    },
+    {
+      "id": "panel.sizes.each-sort-by-itself.mountains-hills-and-trees",
+      "tip": "How big the map draws mountains, hills and trees, against the size above",
+      "what": "It draws mountains, hills and trees bigger or smaller, from {min} to {max} times the size set above. Bigger, they stand further apart, so the map holds fewer of them.",
+      "changes": "It changes only how the map looks: the land, the borders, the settlements and the trade stay as they are. Undo takes back a run of moves in one step.",
+      "since": "H003",
+      "sig": "2ce89066bf3d"
+    },
+    {
+      "id": "panel.sizes.each-sort-by-itself.settlements",
+      "tip": "How big the map draws settlements, against the size above",
+      "what": "It draws every settlement bigger or smaller, in step with the figure, from {min} to {max}. Landmarks grow and shrink with them.",
+      "changes": "Settlements that grow can bend borders round them, and the trade can change. Their places, kinds and names stay as they are. Undo takes back a run of moves in one step.",
+      "good": "{see:panel.sizes.each-sort-by-itself.reset-these} sets it back to its usual size.",
+      "see": ["panel.sizes.each-sort-by-itself.reset-these", "panel.sizes.each-sort-by-itself.landmarks"],
+      "since": "H003",
+      "sig": "13882b9b70dd"
+    },
+    {
+      "id": "panel.sizes.each-sort-by-itself.landmarks",
+      "tip": "How big the map draws landmarks, against the settlements' size",
+      "what": "It draws every landmark bigger or smaller, from {min} to {max} times the size it takes from {see:panel.sizes.each-sort-by-itself.settlements}.",
+      "changes": "It changes only how the map looks: the land, the borders and the trade stay as they are. Undo takes back a run of moves in one step.",
+      "since": "H003",
+      "sig": "b3d9955bc0e7"
+    },
+    {
+      "id": "panel.sizes.each-sort-by-itself.rivers",
+      "tip": "How wide the map draws rivers, against the size above",
+      "what": "It draws every river wider or narrower, from {min} to {max} times the width the size above gives it.",
+      "changes": "It changes only how the map looks: the courses of the rivers, the land and the trade stay as they are. Undo takes back a run of moves in one step.",
+      "since": "H003",
+      "sig": "51dbe2163805"
+    },
+    {
+      "id": "panel.sizes.each-sort-by-itself.roads",
+      "tip": "How wide the map draws roads, against the size above",
+      "what": "It draws every road wider or narrower, from {min} to {max} times the width the size above gives it.",
+      "changes": "It changes only how the map looks: the courses of the roads, the land and the trade stay as they are. Undo takes back a run of moves in one step.",
+      "since": "H003",
+      "sig": "70ead17bae3e"
+    },
+    {
+      "id": "panel.sizes.each-sort-by-itself.reset-these",
+      "tip": "Put each sort back to its usual size; the size of everything stays",
+      "what": "It sets every slider of this section back to its usual size: settlements to theirs, and the others to the size set above.",
+      "changes": "{see:panel.sizes.sizes.everything} and {see:panel.sizes.sizes.sizes-follow-the-world-s-size} stay as they are, and so do the land and the places of things. Undo takes it back in one step.",
+      "since": "H003",
+      "sig": "51a6a51dddb4"
+    },
+    {
+      "id": "overlay",
+      "tip": "The map: the tool in hand works on it",
+      "what": "The tool in hand works on the map where you click or drag. Turn the mouse wheel to zoom in or out at the pointer. Drag with the middle button to move the map, or hold Space and drag while no button, slider, list, tick box or box you type in has the focus.",
+      "changes": "Zooming and moving change only the view: the map, Undo and the trade stay as they are.",
+      "good": "A right-click stops a road you are laying. The plus and minus keys zoom too, and the 0 key fits the whole map in the window. These keys work only while no slider, list, tick box or box you type in has the focus: press Esc to leave it first.",
+      "since": "H003",
+      "sig": "2ea66b135e41"
+    },
+    {
+      "id": "skipPanel",
+      "tip": "Skip the tool bar and go straight to the side panel",
+      "since": "H003",
+      "sig": "3be7f020d35f"
+    },
+    {
+      "id": "panel.tab.tool-and-map",
+      "tip": "Show the tool in hand, your selection, and the map's own settings",
+      "since": "H003",
+      "sig": "34c48d606d09"
+    },
+    {
+      "id": "panel.tab.sizes",
+      "tip": "Show the world's size and how big the map draws things",
+      "since": "H003",
+      "sig": "19434413af23"
+    },
+    {
+      "id": "panel.tab.trade",
+      "tip": "Show the goods and the trade of your selection, or of the whole map",
+      "since": "H003",
+      "sig": "c2ced84db9e2"
+    }
+  ]
+}

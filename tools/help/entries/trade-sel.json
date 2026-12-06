@@ -1,0 +1,211 @@
+{
+  "about": "The help of the Trade tab's sheets of a selection and the Trade window's views (H005, bundle B31 part W7): a road's Make it a, a settlement's Paint its, Settlement report and Take away its own figure, the window's five tabs, its chips, links and crumbs, and the foldouts of the sheets of a settlement, a nation, a province, a road and the map. Each sentence is held to the app by output/economy-handoffs/B31/checks/help-truth-trade-sel.cjs on the continent of seed 901.",
+  "entries": [
+    {
+      "id": "panel.trade.sel.road.make-it-a",
+      "tip": "Give the road the size that suits what goes over it",
+      "what": "Gives the road the size that suits what goes over it. Where it carries goods, the line above says which size would do. A road that carries nothing suits a footpath.",
+      "changes": "Its heading then names the new size, and the map draws the road at that size. The trade may change, at the places it joins and further off. The places, the land and the names do not change.",
+      "good": "One press is one step, which Undo takes back. What goes over the road may change with its size, so the button may then name another size. It is missing on a sea route, and where the road's size already suits what goes over it.",
+      "see": [
+        "panel.sel.road.size",
+        "panel.trade.all.manage-map-let-the-trade-shape.size-every-road-by-its-trade"
+      ],
+      "since": "H005",
+      "sig": "65a515dc83c1"
+    },
+    {
+      "id": "panel.trade.sel.settlement.paint-its",
+      "tip": "Take the Riches brush to this place's land, to paint its soil or ore",
+      "what": "Puts the {see:tool.riches} brush in your hand, set to paint what the button names: soil where the place farms or keeps herds, else ore. The side panel turns to its {see:panel.tab.tool-and-map} tab, and the map moves until the place is in the middle, at the same zoom.",
+      "changes": "The place stays selected. Nothing on the map changes until you paint: only the tool, the brush's settings and the view do. The press is no step of Undo.",
+      "good": "It shows on a settlement that farms, keeps herds or mines.",
+      "see": [
+        "tool.riches",
+        "panel.tool.riches.what-the-brush-paints",
+        "panel.trade.sel.settlement.take-away-its-own-figure"
+      ],
+      "since": "H005",
+      "sig": "db3e2993dc41"
+    },
+    {
+      "id": "panel.trade.sel.settlement.settlement-report",
+      "tip": "Open Export with a report of this settlement alone",
+      "what": "Opens {see:btnExport} at the Politics and economy report, with this settlement alone ticked in its list. It leaves out every other place, every nation and province and every landmark. From there, export it as a page or as a PDF.",
+      "changes": "Nothing on the map changes, and nor does the trade. It ticks Settlements among the kinds of entry. The report's other choices stay as you last set them, such as how much it says.",
+      "good": "Until you tick them again, a report you export later leaves out what this one left out. {see:dlg.export.report.all} ticks every entry again.",
+      "see": [
+        "btnExport",
+        "dlg.export.report.all"
+      ],
+      "since": "H005",
+      "sig": "8704fe4ec031"
+    },
+    {
+      "id": "panel.trade.sel.settlement.take-away-its-own-figure",
+      "tip": "Take away the richness an older map set by hand for this place",
+      "what": "Takes away the figure an older map set by hand for how rich this place's soil or ore is. Its land then counts as the land has it, painted or not, and the line above says so.",
+      "changes": "What the place wins of its land changes, and so may the trade of other places. The map and the place's other settings do not change.",
+      "good": "One press is one step, which Undo takes back, figure and all. The button shows only where an older map set such a figure: a new map sets none.",
+      "see": [
+        "tool.riches"
+      ],
+      "since": "H005",
+      "sig": "935972db2e98"
+    },
+    {
+      "id": "ttab-overview",
+      "tip": "Show the season at a glance: gauges, pips, and bars hatched where goods go between places",
+      "terms": [
+        "gauge",
+        "pips",
+        "hatched"
+      ],
+      "since": "H005",
+      "sig": "e5fe645ac247"
+    },
+    {
+      "id": "ttab-buildings",
+      "tip": "Show all its buildings, each with pips for its level against its cap",
+      "terms": [
+        "pips",
+        "cap"
+      ],
+      "since": "H005",
+      "sig": "332c7a162d47"
+    },
+    {
+      "id": "ttab-chains",
+      "tip": "Show its chains of making, step by step",
+      "since": "H005",
+      "sig": "df53813126d8"
+    },
+    {
+      "id": "ttab-routes",
+      "tip": "Show each good: what it makes and needs, whom it sends it to and has it from",
+      "since": "H005",
+      "sig": "9d42c993c0f4"
+    },
+    {
+      "id": "ttab-ledger",
+      "tip": "Show the exact figures of its season, in a table",
+      "since": "H005",
+      "sig": "2f12b5d08679"
+    },
+    {
+      "id": "panel.trade.sel.settlement.overview.chip.from",
+      "tip": "Select a place it has goods from, and show it on the map",
+      "same": [
+        "panel.trade.sel.settlement.routes.chip.from"
+      ],
+      "since": "H005",
+      "sig": "4685f78f2d8d"
+    },
+    {
+      "id": "panel.trade.sel.settlement.overview.chip.to",
+      "tip": "Select a place it sends goods to, and show it on the map",
+      "same": [
+        "panel.trade.sel.settlement.routes.chip.to"
+      ],
+      "since": "H005",
+      "sig": "d88f1e064a16"
+    },
+    {
+      "id": "panel.trade.sel.settlement.overview.link.chains",
+      "tip": "Show the chain of making behind what it goes short of",
+      "since": "H005",
+      "sig": "9ead89041740"
+    },
+    {
+      "id": "panel.trade.sel.settlement.overview.link.buildings",
+      "tip": "Show all its buildings, in the Buildings view",
+      "since": "H005",
+      "sig": "15ff74c6239a"
+    },
+    {
+      "id": "panel.trade.sel.settlement.overview.reserves-an-ideal",
+      "tip": "Show or hide the reserves its people would like: an ideal, not a stock",
+      "terms": [
+        "reserves"
+      ],
+      "since": "H005",
+      "sig": "7f06b0a22273"
+    },
+    {
+      "id": "panel.trade.sel.settlement.crumb",
+      "tip": "Select the nation or province it lies in, and show it on the map",
+      "since": "H005",
+      "sig": "997022466d2b"
+    },
+    {
+      "id": "panel.trade.sel.settlement.chains.chip.goto-buildings",
+      "tip": "Show this building among its buildings, its details open",
+      "since": "H005",
+      "sig": "e219b33d4ac7"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.how-it-lives",
+      "tip": "Show or hide how its households live: their water, food and fuel",
+      "since": "H005",
+      "sig": "fa21a074521a"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.details",
+      "tip": "Show or hide this building's figures, its level, how it stands and how it looks",
+      "since": "H005",
+      "sig": "a90668b49f90"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.not-built-and-why",
+      "tip": "Show or hide what the place does not build, and why not",
+      "since": "H005",
+      "sig": "57abe8dfb216"
+    },
+    {
+      "id": "panel.trade.sel.settlement.buildings.what-its-kind-of-place-may",
+      "tip": "Show or hide what its kind of place must have, may have and never has",
+      "since": "H005",
+      "sig": "34949edf210d"
+    },
+    {
+      "id": "panel.trade.sel.settlement.ledger.exact-figures-a-season",
+      "tip": "Show or hide the exact figures of a season, good by good",
+      "same": [
+        "panel.trade.sel.nation.exact-figures-a-season",
+        "panel.trade.sel.province.exact-figures-a-season",
+        "panel.trade.sel.road.exact-figures-a-season",
+        "panel.trade.sel.none.exact-figures-a-season"
+      ],
+      "since": "H005",
+      "sig": "efafd57eda14"
+    },
+    {
+      "id": "panel.trade.sel.settlement.routes.each-good-and-whom-it-trades",
+      "tip": "Show or hide each good: what it makes and needs, and whom it trades it with",
+      "same": [
+        "panel.trade.sel.nation.each-good-and-whom-it-trades",
+        "panel.trade.sel.province.each-good-and-whom-it-trades"
+      ],
+      "since": "H005",
+      "sig": "fd1bfbdd791d"
+    },
+    {
+      "id": "panel.trade.sel.nation.its-people-and-their-ways",
+      "tip": "Show or hide its people: their ways, their aptitude and their dealings with neighbours",
+      "same": [
+        "panel.trade.sel.province.its-people-and-their-ways"
+      ],
+      "since": "H005",
+      "sig": "ddfd16f590fd"
+    },
+    {
+      "id": "panel.trade.sel.nation.chip.nation",
+      "tip": "Select this nation, and show it on the map",
+      "same": [
+        "panel.trade.sel.province.chip.nation"
+      ],
+      "since": "H005",
+      "sig": "a21deae100e2"
+    }
+  ]
+}

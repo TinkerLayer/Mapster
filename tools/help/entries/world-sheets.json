@@ -1,0 +1,403 @@
+{
+  "about": "The help of the Settlement and Landmark tools' settings, and of the sheets the side panel shows for a selected nation, province, settlement and landmark (H004, bundle B30 part W4). Each sentence is held to the app by output/economy-handoffs/B30/checks/help-truth-world.cjs on the continent of seed 901. The chips and the two buttons that open the Trade tab are P2: a tip that says where they lead, their own tooltip kept. Name automatically is one setting of both tools, and Name position works alike for a settlement and a landmark: each pair has one entry, which names the other in same.",
+  "entries": [
+    {
+      "id": "panel.tool.city.kind",
+      "tip": "The kind of settlement each click founds; on Auto, one that suits the spot",
+      "what": "Choose the kind of settlement each click founds, from a village to ruins. On Auto, the app picks a kind that suits the spot, partly by chance: on the coast, a fishing harbour, a village or a town.",
+      "changes": "It changes only what the next clicks found: the settlements already on the map keep their kinds.",
+      "good": "On Auto it never founds a city: choose City for one. A settlement's own sheet can change its kind later.",
+      "see": ["panel.tool.city.stage-of-development"],
+      "since": "H004",
+      "sig": "1712943c89a0"
+    },
+    {
+      "id": "panel.tool.city.stage-of-development",
+      "tip": "The stage each new settlement starts at; on Auto, one that suits the spot",
+      "what": "Choose the stage, from 1 to 5, that each new settlement starts at. On Auto, the app picks a stage from 1 to 3 by chance, and adds one beside a river and one on the coast, up to 5.",
+      "changes": "It changes only what the next clicks found: the settlements already on the map keep their stages.",
+      "good": "On Auto, a farm gains nothing for the coast, and a city starts at stage 2 at least.",
+      "terms": ["stage"],
+      "see": ["panel.tool.city.kind"],
+      "since": "H004",
+      "sig": "592025ca2e67"
+    },
+    {
+      "id": "panel.tool.city.name-automatically",
+      "tip": "Whether a new settlement or landmark gets a name of its own",
+      "what": "Ticked, each new settlement or landmark gets a name in the style of the people there. Unticked, a new settlement gets a stand-in name such as New town, and a new landmark gets none.",
+      "changes": "It changes only what the next clicks place: the names already on the map stay as they are. The Settlement and Landmark tools share this one setting: what you tick in one holds in the other.",
+      "good": "To name one later, select it and press the dice beside its name.",
+      "same": ["panel.tool.landmark.name-automatically"],
+      "since": "H004",
+      "sig": "4d140e1c9672"
+    },
+    {
+      "id": "panel.tool.landmark.kind",
+      "tip": "The kind of landmark each click places; on Auto, one that suits the spot",
+      "what": "Choose the kind of landmark each click places, such as a cave, a lair or a tomb. On Auto, the app picks one that suits the spot, partly by chance, and never the same kind twice in a row. Each kind takes the form of the place it stands in: a cave is an ice cave on a glacier and a sea arch on the sea.",
+      "changes": "It changes only what the next clicks place: the landmarks already on the map keep their kinds.",
+      "good": "Only a lair makes the places near it more dangerous, and two lairs near one place count as one. A landmark's own sheet can change its kind later.",
+      "see": ["panel.sel.landmark.form"],
+      "since": "H004",
+      "sig": "cd07d15f2ff4"
+    },
+    {
+      "id": "panel.sel.nation.name",
+      "tip": "The nation's name: type to change it",
+      "what": "Type, and the nation takes the new name as you type. Its label on the map shows the new name, fitted again into its land.",
+      "changes": "Only names change: the borders, the settlements and the trade stay as they are. Typing in a row is one step of Undo.",
+      "see": ["panel.sel.nation.name-suggest-a-name", "panel.sel.nation.rename-its-places"],
+      "since": "H004",
+      "sig": "f16d88a05a03"
+    },
+    {
+      "id": "panel.sel.nation.name-suggest-a-name",
+      "tip": "Give the nation a new name in the style of its people",
+      "what": "Gives the nation a new name in the style of its people, and puts it in the box. Its label on the map shows the new name. Each press draws another name.",
+      "changes": "Only names change: the borders, the settlements and the trade stay as they are. Presses in a row, with any typing, are one step of Undo.",
+      "since": "H004",
+      "sig": "798c15efe128"
+    },
+    {
+      "id": "panel.sel.nation.culture",
+      "tip": "The nation's culture; on Auto, from its capital province or main landscape",
+      "what": "Choose the nation's culture, such as Northern (frost jarls). On Auto, the land of its capital province gives it, or, in a nation without provinces, its main landscape: the list's label says which. The culture sets the style of the names given in the nation and its aptitude for every good, and on Auto its policies.",
+      "changes": "The app works out the trade again. Its alignment, advancement and borders stay as they are, and so do the names already given. Another nation's policies may change too: two nations of one people take different leanings. Choices in a row are one step of Undo.",
+      "good": "To give its places names in the new style, press {see:panel.sel.nation.rename-its-places}.",
+      "terms": ["culture", "advancement", "policy"],
+      "see": ["panel.sel.nation.fix-the-culture-as-it-is", "panel.sel.nation.rename-its-places"],
+      "since": "H004",
+      "sig": "7b3905069eca"
+    },
+    {
+      "id": "panel.sel.nation.fix-the-culture-as-it-is",
+      "tip": "Keep the nation's culture as it is, whatever its land or capital does",
+      "what": "Tick it, and the nation keeps the culture it has now, whatever becomes of its capital or its land. While it stays ticked, the Culture list greys out and reads fixed as it is. With the culture fixed, {see:panel.sel.nation.rename-its-places} gives its places new names but keeps the nation's own.",
+      "changes": "Ticking it changes nothing at once: the culture, the names and the trade stay as they are. Untick it, and the culture follows its land again, or the one chosen in the list. Clicks in a row are one step of Undo.",
+      "terms": ["culture"],
+      "see": ["panel.sel.nation.culture", "panel.sel.nation.rename-its-places"],
+      "since": "H004",
+      "sig": "337c0b440b66"
+    },
+    {
+      "id": "panel.sel.nation.alignment",
+      "tip": "Whether the nation's people are good, neutral or evil, or Auto",
+      "what": "Choose Good, Neutral or Evil, or Auto. On Auto, the outlined button shows the alignment the app finds, and the line below says what decides it, such as its land or its capital province. A choice made for a nation with provinces holds in each province that has none chosen for itself.",
+      "changes": "The app works out the trade again, and on Auto its policies follow the alignment; another nation's may change too. Its culture, advancement and borders stay as they are, and so do the names already given. Choices in a row are one step of Undo.",
+      "terms": ["culture", "advancement", "policy"],
+      "since": "H004",
+      "sig": "693747092ae8"
+    },
+    {
+      "id": "panel.sel.nation.advancement",
+      "tip": "How advanced the nation's people are; on Auto, as its settlements make it",
+      "what": "Choose Primitive, Civilized or Advanced, or Auto. On Auto, the outlined button shows what the app finds. The line below says what its settlements count for, and at what count land of its size becomes civilized or advanced. A choice made for a nation with provinces holds in each province that has none chosen for itself.",
+      "changes": "The app works out the trade again, and on Auto its policies follow the advancement; another nation's may change too. Its culture, alignment and borders stay as they are, and so do the names already given. Choices in a row are one step of Undo.",
+      "terms": ["advancement", "culture", "policy"],
+      "since": "H004",
+      "sig": "794ecbc32d26"
+    },
+    {
+      "id": "panel.sel.nation.at-home",
+      "tip": "The nation's policy at home; on Auto, one of its people's",
+      "what": "Choose how the nation lives at home, such as Agrarian or Mercantile, or Auto. On Auto it has a policy of its people, which the list names after Auto. The first nation of a people on the map has the people's own pair of policies; a later one takes another leaning of theirs.",
+      "changes": "The app works out the trade again with the new policy. Its culture, alignment, advancement and names stay as they are. Choices in a row are one step of Undo.",
+      "good": "The line below the lists says in words what its two policies mean.",
+      "terms": ["culture", "advancement", "policy"],
+      "see": ["panel.sel.nation.abroad"],
+      "since": "H004",
+      "sig": "f2572b09bf2d"
+    },
+    {
+      "id": "panel.sel.nation.abroad",
+      "tip": "How the nation deals with other nations; on Auto, as its people do",
+      "what": "Choose how the nation deals with other nations, such as Traders or Raiders, or Auto. On Auto it has a policy of its people, which the list names after Auto.",
+      "changes": "The app works out the trade again with the new policy, which also sets how much the nation threatens its neighbours. So their places near its borders may grow more or less dangerous. Its culture, alignment, advancement and names stay as they are. Choices in a row are one step of Undo.",
+      "good": "The line below the lists says in words what its two policies mean.",
+      "terms": ["culture", "advancement", "policy"],
+      "see": ["panel.sel.nation.at-home"],
+      "since": "H004",
+      "sig": "4e3a47b9c14f"
+    },
+    {
+      "id": "panel.sel.nation.capital",
+      "tip": "The nation's capital; on Auto, its most important settlement",
+      "what": "Choose the nation's capital from its settlements, listed from the most important down, each with the name of its stage. Ruins are not in the list. On Auto, its most important settlement is the capital.",
+      "changes": "The map writes the capital's name in bold after a star. Its province becomes the capital province: on Auto, the nation's culture follows it, and so may its policies. On Auto, its alignment follows it too, unless the nation's other provinces outweigh it. The app works out the trade again. The borders and the settlements' kinds, stages and names stay as they are. Choices in a row are one step of Undo.",
+      "terms": ["stage", "culture", "policy"],
+      "since": "H004",
+      "sig": "0160e2473155"
+    },
+    {
+      "id": "panel.sel.nation.rename-its-places",
+      "tip": "New names for the nation's places, in the style of the people there",
+      "what": "Gives new names, in the style of the people there, to the nation's provinces, its settlements and its landmarks that have names. The names on the map that lie in it get new ones too, such as those of rivers and forests. Unless you fixed its culture, the nation takes a new name too, in the culture it has now.",
+      "changes": "Only names and their labels change: the borders, the land, the settlements' places and kinds, and the trade stay as they are. Each press is one step of Undo.",
+      "good": "A landmark without a name stays without one.",
+      "terms": ["culture"],
+      "see": ["panel.sel.nation.fix-the-culture-as-it-is"],
+      "since": "H004",
+      "sig": "6d171c949fa6"
+    },
+    {
+      "id": "panel.sel.nation.its-goods-and-trade",
+      "tip": "Open the Trade tab for this nation: what it makes, needs and trades",
+      "since": "H004",
+      "sig": "ab0baf7a5e8c"
+    },
+    {
+      "id": "panel.sel.nation.chip.province",
+      "tip": "Select this province of the nation, and show it on the map",
+      "since": "H004",
+      "sig": "3556a0005a43"
+    },
+    {
+      "id": "panel.sel.province.name",
+      "tip": "The province's name: type to change it",
+      "what": "Type, and the province takes the new name as you type. Its label on the map shows the new name, fitted again into its land.",
+      "changes": "Only names change: the borders, the settlements and the trade stay as they are. Typing in a row is one step of Undo.",
+      "see": ["panel.sel.province.name-suggest-a-name", "panel.sel.province.rename-its-places"],
+      "since": "H004",
+      "sig": "f16d88a05a03"
+    },
+    {
+      "id": "panel.sel.province.name-suggest-a-name",
+      "tip": "Give the province a new name in the style of its people",
+      "what": "Gives the province a new name in the style of its people, and puts it in the box. Its label on the map shows the new name. Each press draws another name.",
+      "changes": "Only names change: the borders, the settlements and the trade stay as they are. Presses in a row, with any typing, are one step of Undo.",
+      "since": "H004",
+      "sig": "798c15efe128"
+    },
+    {
+      "id": "panel.sel.province.alignment",
+      "tip": "Whether the province's people are good, neutral or evil, or Auto",
+      "what": "Choose Good, Neutral or Evil, or Auto. On Auto, the outlined button shows the alignment the app finds, and the line below says what decides it: its own land, or a choice made for its nation.",
+      "changes": "The style of the names given in the province follows its alignment. In its nation's capital province it weighs most in the nation's alignment on Auto: the nation's policies and the trade may change with it. Its culture, its advancement and the names already given stay as they are. Choices in a row are one step of Undo.",
+      "terms": ["culture", "advancement", "policy"],
+      "since": "H004",
+      "sig": "693747092ae8"
+    },
+    {
+      "id": "panel.sel.province.advancement",
+      "tip": "How advanced the province's people are; on Auto, as its settlements make it",
+      "what": "Choose Primitive, Civilized or Advanced, or Auto. On Auto, the outlined button shows what the app finds, and the line below says what decides it: what its own settlements count for, or a choice made for its nation. A province without settlements of its own is as its nation.",
+      "changes": "Only the province's people change, and the style of the names given in it follows them. The nation's advancement and the trade stay as they are, and so do the names already given. Choices in a row are one step of Undo.",
+      "terms": ["advancement"],
+      "since": "H004",
+      "sig": "794ecbc32d26"
+    },
+    {
+      "id": "panel.sel.province.fix-the-culture-as-it-is",
+      "tip": "Keep the province's culture as it is, whatever its nation's becomes",
+      "what": "Unticked, a province has its nation's culture. Tick it, and the province keeps the culture it has now, which the label names, whatever becomes of its nation's. With the culture fixed, {see:panel.sel.province.rename-its-places} gives its places new names but keeps the province's own.",
+      "changes": "Ticking it changes nothing at once: the names and the trade stay as they are. Untick it, and the province takes its nation's culture again. Clicks in a row are one step of Undo.",
+      "good": "Its nation's {see:panel.sel.nation.rename-its-places} still gives it a new name.",
+      "terms": ["culture"],
+      "see": ["panel.sel.province.rename-its-places"],
+      "since": "H004",
+      "sig": "92e8d3814c07"
+    },
+    {
+      "id": "panel.sel.province.rename-its-places",
+      "tip": "New names for the province's places, in the style of the people there",
+      "what": "Gives new names, in the style of the people there, to the province's settlements and its landmarks that have names. The names on the map that lie in it get new ones too, such as those of rivers and mountains. Unless you fixed its culture, the province takes a new name too, in the culture it has now.",
+      "changes": "Only names and their labels change: the borders, the land, the settlements' places and kinds, and the trade stay as they are. Each press is one step of Undo.",
+      "good": "A landmark without a name stays without one.",
+      "terms": ["culture"],
+      "see": ["panel.sel.province.fix-the-culture-as-it-is"],
+      "since": "H004",
+      "sig": "91143eb68174"
+    },
+    {
+      "id": "panel.sel.province.chip.nation",
+      "tip": "Select the nation this province belongs to, and show it on the map",
+      "since": "H004",
+      "sig": "c17f736ad375"
+    },
+    {
+      "id": "panel.sel.settlement.name",
+      "tip": "The settlement's name: type to change it",
+      "what": "Type, and the settlement takes the new name as you type. The map shows the new name beside it.",
+      "changes": "Only its name changes: its kind, its place and the trade stay as they are. Typing in a row is one step of Undo.",
+      "see": ["panel.sel.settlement.name-suggest-a-name", "panel.sel.settlement.name-position"],
+      "since": "H004",
+      "sig": "f16d88a05a03"
+    },
+    {
+      "id": "panel.sel.settlement.name-suggest-a-name",
+      "tip": "Give the settlement a new name that fits its kind and its people",
+      "what": "Gives the settlement a new name made for its kind, in the style of the people there, and puts it in the box. Each press draws another name.",
+      "changes": "Only its name changes: its kind, its place and the trade stay as they are. Presses in a row, with any typing, are one step of Undo.",
+      "since": "H004",
+      "sig": "798c15efe128"
+    },
+    {
+      "id": "panel.sel.settlement.kind",
+      "tip": "What kind of place the settlement is, from a village to ruins",
+      "what": "Choose the kind of place it is, such as a town, a mine or a fishing harbour. The kind decides what it makes and needs, and how much it counts for its nation's advancement. The name of its stage beside the slider changes with it.",
+      "changes": "The app works out the trade again. Its nation's advancement and policies may change with it, and so may another nation's policies. Its stage, name and place stay as they are. A border too close to it bends around it. Choices in a row are one step of Undo.",
+      "good": "Ruins take no part in the trade, and they make the places near them more dangerous.",
+      "terms": ["stage", "advancement", "policy"],
+      "see": ["panel.sel.settlement.stage-of-development"],
+      "since": "H004",
+      "sig": "f47e7aea6af8"
+    },
+    {
+      "id": "panel.sel.settlement.stage-of-development",
+      "tip": "How far the settlement has grown within its kind",
+      "what": "Drag to set how far it has grown within its kind, from {min} to {max}. The words beside the slider name the stage, such as Walled town. No building in it stands at a level above its stage.",
+      "changes": "The app works out the trade again, and the higher its stage, the more it counts for its nation's advancement. Its nation's advancement and policies may change with it. Its kind, name and place stay as they are. Drags in a row are one step of Undo.",
+      "terms": ["stage", "advancement", "policy"],
+      "since": "H004",
+      "sig": "2078eb38b291"
+    },
+    {
+      "id": "panel.sel.settlement.architecture",
+      "tip": "The style the map draws its houses in; on Auto, as the land around it suggests",
+      "what": "Choose the style the map draws its houses in, such as Northern or Marsh (stilts). On Auto it takes the style of the land around it, which the list names after Auto. A biome there decides first, such as Blessed in blessed land, then the terrain, such as Woodland in a forest.",
+      "changes": "Only the drawing changes: its kind, stage, name and the trade stay as they are. Choices in a row are one step of Undo.",
+      "good": "On Auto it goes by the land, not by its nation's culture.",
+      "terms": ["biome", "stage", "culture"],
+      "since": "H004",
+      "sig": "30c1ef4c687b"
+    },
+    {
+      "id": "panel.sel.settlement.harbour",
+      "tip": "Whether the settlement has a harbour; on Auto, when it stands by the water",
+      "what": "On Auto, a village, a town or a city by the water has a harbour, and a fishing harbour always has one. Choose Always, and it has a harbour, whatever its kind; choose Never, and it has none, even as a fishing harbour.",
+      "changes": "The app works out the trade again: only a harbour on the water makes it a port. Its kind, stage and name stay as they are. Choices in a row are one step of Undo.",
+      "good": "With Always, the map draws a harbour even far from the water, but that is no port.",
+      "terms": ["stage"],
+      "since": "H004",
+      "sig": "f18c68a71907"
+    },
+    {
+      "id": "panel.sel.settlement.new-look",
+      "tip": "Arrange the settlement's houses, boats and fields anew",
+      "what": "Draws the settlement again, with its houses, boats and fields arranged anew. Each press draws another arrangement.",
+      "changes": "Only the drawing changes: its kind, stage, name and the trade stay as they are. Each press is one step of Undo.",
+      "terms": ["stage"],
+      "since": "H004",
+      "sig": "7f577af17615"
+    },
+    {
+      "id": "panel.sel.settlement.name-position",
+      "tip": "Where its name stands on the map: below, above, beside it, or hidden",
+      "what": "Choose where its name stands on the map: below it, above it, or to its left or right. Hidden leaves the name off the map, but it keeps its name.",
+      "changes": "Only where the name stands changes: the name itself, the trade and the rest of the map stay as they are. Choices in a row are one step of Undo.",
+      "same": ["panel.sel.landmark.name-position"],
+      "since": "H004",
+      "sig": "c4ab7f0544f7"
+    },
+    {
+      "id": "panel.sel.settlement.make-it-the-capital-of",
+      "tip": "Make this settlement the capital of its nation",
+      "what": "Makes this settlement its nation's capital in place of the old one, and chooses it in the nation's {see:panel.sel.nation.capital} list. The map writes its name in bold after a star, and its sheet shows ★ Capital. The button shows only for a settlement that is neither its nation's capital nor ruins.",
+      "changes": "Its province becomes the capital province: on Auto, the nation's culture follows it, and so may its policies. On Auto, its alignment follows it too, unless the nation's other provinces outweigh it. The app works out the trade again. The settlements' kinds, stages and names stay as they are. Undo puts the old capital back.",
+      "terms": ["culture", "stage", "policy"],
+      "see": ["panel.sel.nation.capital"],
+      "since": "H004",
+      "sig": "1a5e58caa1d8"
+    },
+    {
+      "id": "panel.sel.settlement.delete",
+      "tip": "Delete this settlement from the map",
+      "what": "Takes the settlement off the map. The roads that led to it stay, with a loose end where it stood.",
+      "changes": "The app works out the trade again. Where it was its nation's capital, the most important settlement left takes its place, and the nation's culture, alignment and policies may change with it. The land and the other settlements' places, kinds and names stay as they are. Undo brings it back.",
+      "terms": ["culture", "policy"],
+      "since": "H004",
+      "sig": "9f86cec130a1"
+    },
+    {
+      "id": "panel.sel.settlement.chip.nation",
+      "tip": "Select the nation the settlement belongs to, and show it on the map",
+      "since": "H004",
+      "sig": "c17f736ad375"
+    },
+    {
+      "id": "panel.sel.settlement.chip.province",
+      "tip": "Select the province the settlement lies in, and show it on the map",
+      "since": "H004",
+      "sig": "3556a0005a43"
+    },
+    {
+      "id": "panel.sel.settlement.its-buildings-goods-and-trade",
+      "tip": "Open the Trade tab for this settlement: its buildings, goods and trade",
+      "since": "H004",
+      "sig": "08a455e99142"
+    },
+    {
+      "id": "panel.sel.landmark.name",
+      "tip": "The landmark's name: type to change it",
+      "what": "Type, and the landmark takes the new name as you type. Empty the box, and its name leaves the map.",
+      "changes": "Only its name changes: its kind, its form, its place and the trade stay as they are. Typing in a row is one step of Undo.",
+      "see": ["panel.sel.landmark.name-suggest-a-name"],
+      "since": "H004",
+      "sig": "f16d88a05a03"
+    },
+    {
+      "id": "panel.sel.landmark.name-suggest-a-name",
+      "tip": "Give the landmark a new name that fits its kind and its form",
+      "what": "Gives the landmark a new name made for its kind and form, in the style of the people there, and puts it in the box. Each press draws another name.",
+      "changes": "Only its name changes: its kind, its form, its place and the trade stay as they are. Presses in a row, with any typing, are one step of Undo.",
+      "since": "H004",
+      "sig": "798c15efe128"
+    },
+    {
+      "id": "panel.sel.landmark.kind",
+      "tip": "What kind of landmark it is, such as a cave, a lair or a tomb",
+      "what": "Choose what kind of landmark it is. It keeps its form, and the line above names it anew: a lair in the desert is a sandworm pit, a cave there a rock shelter. Only a lair makes the places near it more dangerous, and two lairs near one place count as one.",
+      "changes": "It keeps its name, even where that no longer fits: press the dice beside its name for a new one. Its form, place and size stay as they are too. Choices in a row are one step of Undo.",
+      "see": ["panel.sel.landmark.form", "panel.sel.landmark.name-suggest-a-name"],
+      "since": "H004",
+      "sig": "362e3afd5023"
+    },
+    {
+      "id": "panel.sel.landmark.form",
+      "tip": "The form the map draws it in: as where it stands, or as in another place",
+      "what": "On Auto the map draws the landmark as it is in the place it stands in, and it follows the land if that changes. Choose another place to draw it as it is there: a lair drawn as on the sea is a sea serpent. The list names each form with its place.",
+      "changes": "Only the drawing and the line that names it change: its kind, name, place and the trade stay as they are. Choices in a row are one step of Undo.",
+      "good": "A name suggested afterwards fits the form chosen.",
+      "see": ["panel.sel.landmark.kind"],
+      "since": "H004",
+      "sig": "308bc1cc364b"
+    },
+    {
+      "id": "panel.sel.landmark.size",
+      "tip": "How big the map draws the landmark",
+      "what": "Drag to draw the landmark smaller or larger, from {min} to {max} times its usual size. The figure beside the slider says how many times.",
+      "changes": "Only its size on the map changes: its kind, form, name and the trade stay as they are. Drags in a row are one step of Undo.",
+      "since": "H004",
+      "sig": "e828502078c0"
+    },
+    {
+      "id": "panel.sel.landmark.new-look",
+      "tip": "Draw the landmark again, a little differently",
+      "what": "Draws the landmark again, a little differently. Each press draws it anew.",
+      "changes": "Only the drawing changes: its kind, form, name and the trade stay as they are. Each press is one step of Undo.",
+      "since": "H004",
+      "sig": "3b8248685962"
+    },
+    {
+      "id": "panel.sel.landmark.delete",
+      "tip": "Delete this landmark from the map",
+      "what": "Takes the landmark off the map, with its name.",
+      "changes": "Where it was a lair, the places near it grow less dangerous, unless another lair lies near them too. The land, the roads, the borders and the settlements stay as they are. Undo brings it back.",
+      "since": "H004",
+      "sig": "9f86cec130a1"
+    },
+    {
+      "id": "panel.sel.landmark.chip.nation",
+      "tip": "Select the nation the landmark stands in, and show it on the map",
+      "since": "H004",
+      "sig": "c17f736ad375"
+    },
+    {
+      "id": "panel.sel.landmark.chip.province",
+      "tip": "Select the province the landmark stands in, and show it on the map",
+      "since": "H004",
+      "sig": "3556a0005a43"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "about": "V003, brought to the production chains at P008: the chain and goods lists. The chains, their titles and their steps are the report model's (Report.CHAIN_DEF in js/report.js, P007); the goods are the trade's (Economy.ORDER and Economy.GOODS in js/economy.js, every switch on); the validator checks all three. A chain symbol (Glyphs.chain in js/glyphs.js) is its rows of steps in order: the goods won, each work with every good it takes (stacked before it, the main one lowest) and a small symbol of the fuel it burns below it, and after each work the good it makes; the last good made stands for what the chain's place has at the end. Arrows are dashed where a good is won, plain where it is made, with a solid head into the last good; a store stands after a rule; a service chain is its buildings' symbols side by side. A good's symbol (Glyphs.good) is drawn bare, without a building's frame, so it never reads as a building; its key is a small mark in a people's colour or a good's own ink, as the budget keeps the colour under a fifth of the ink. One symbol a good: the forms Codex's library once drew in its place (logs, rough, unsorted, fleece, bolts) are the good's own symbol now (the owner's review of P001, 29 October), and stone is drawn as it is quarried. Every idea is my choice.",
+  "goods": [
+    { "key": "food", "idea": "a bowl with a curl of steam" },
+    { "key": "timber", "idea": "a log seen end on, with its rings" },
+    { "key": "stone", "idea": "a broken boulder, as it is quarried" },
+    { "key": "ore", "idea": "a lump with a glint" },
+    { "key": "gems", "idea": "two cut stones, a brilliant before a smaller one" },
+    { "key": "wool", "idea": "a skein of wool" },
+    { "key": "hides", "idea": "a stretched hide" },
+    { "key": "dyestuff", "idea": "a tied pouch of dye and a heap of it poured out" },
+    { "key": "iron", "idea": "an ingot" },
+    { "key": "cloth", "idea": "a folded cloth" },
+    { "key": "tools", "idea": "a hammer" },
+    { "key": "arms", "idea": "a sword" },
+    { "key": "wares", "idea": "a vase, a folded fine cloth behind it and a ring before it" },
+    { "key": "engines", "idea": "a gear with a crank" }
+  ],
+  "parts": [
+    { "key": "grain", "of": "food", "idea": "an ear of grain" },
+    { "key": "flour", "of": "food", "idea": "a tied sack" },
+    { "key": "catch", "of": "food", "idea": "a fish" },
+    { "key": "milk", "of": "food", "idea": "a pail" },
+    { "key": "bread", "of": "food", "idea": "a loaf" },
+    { "key": "provisions", "of": "food", "idea": "a sealed crock" },
+    { "key": "cheese", "of": "food", "idea": "a cheese with a wedge cut out" },
+    { "key": "boards", "of": "timber", "idea": "a stack of planks" },
+    { "key": "blocks", "of": "stone", "idea": "a squared block with a chisel line" },
+    { "key": "prepared", "of": "ore", "idea": "three even nuggets in a row" },
+    { "key": "yarn", "of": "wool", "idea": "a ball of yarn" },
+    { "key": "clothing", "of": "cloth", "idea": "a tunic" },
+    { "key": "leather", "of": "wares", "idea": "a satchel" },
+    { "key": "woodwork", "of": "wares", "idea": "a joiner's chest" },
+    { "key": "manuscripts", "of": "wares", "idea": "a book with a quill" },
+    { "key": "mended", "of": "tools", "idea": "the hammer with a mending stitch" },
+    { "key": "refitted", "of": "arms", "idea": "the sword with a mending stitch" },
+    { "key": "serviced", "of": "engines", "idea": "the gear with a mending stitch" }
+  ],
+  "display": [
+    { "key": "meat", "of": "catch", "idea": "a T-bone steak: the hunters' and the herds' share of the catch, drawn beside the fish where the chain shows both (the owner's reference picture, 29 October)" }
+  ],
+  "aliases": { "parts": "iron", "fish": "catch", "logs": "timber", "rough": "stone", "unsorted": "ore", "fleece": "wool", "bolts": "cloth", "pottery": "wares", "jewellery": "wares", "fineclothing": "wares" },
+  "aliasesWhy": {
+    "parts": "a repair shop's 'parts' are the iron it takes for them (tools and iron for engines): drawn with the iron symbol",
+    "fish": "the catch is fish, its symbol a fish: the same symbol",
+    "logs": "one symbol a good (the owner's review of P001): timber as it comes to the sawmill is timber",
+    "rough": "one symbol a good: stone as it comes to the mason's yard is stone, drawn as it is quarried",
+    "unsorted": "one symbol a good: ore as it comes to the ore yard is ore",
+    "fleece": "one symbol a good: wool as it comes to the spinning house is wool",
+    "bolts": "one symbol a good: cloth as it comes to the tailor's shop is cloth",
+    "pottery": "a form of fine wares, as the trade counts it: the fine wares' symbol, the vase among them",
+    "jewellery": "a form of fine wares: the fine wares' symbol, the ring among them",
+    "fineclothing": "a form of fine wares, dyed clothing: the fine wares' symbol, the fine cloth among them"
+  },
+  "chains": [
+    { "key": "grain", "title": "Grain, flour and bread", "steps": [{ "won": "grain" }, { "work": "mill", "from": "grain", "makes": "flour" }, { "work": "bakery", "from": "flour", "makes": "bread", "fuel": ["timber"] }, { "use": "food" }], "store": "granary" },
+    { "key": "preserve", "title": "Fish, meat and provisions", "steps": [{ "won": "fish" }, { "won": "meat" }, { "work": "smokehouse", "from": "catch", "makes": "provisions", "fuel": ["timber"] }, { "use": "food" }] },
+    { "key": "dairy", "title": "Milk, cheese and butter", "steps": [{ "won": "milk" }, { "work": "dairy", "from": "milk", "makes": "cheese", "fuel": ["timber"] }, { "use": "food" }], "store": "barn" },
+    { "key": "saw", "title": "Timber and boards", "steps": [{ "won": "timber" }, { "work": "sawmill", "from": "timber", "makes": "boards" }, { "use": "timber" }], "store": "timberyard" },
+    { "key": "mason", "title": "Stone", "steps": [{ "won": "stone" }, { "work": "masonry", "from": "stone", "makes": "blocks" }, { "use": "stone" }] },
+    { "key": "iron", "title": "Ore to iron", "steps": [{ "won": "ore" }, { "work": "oreyard", "from": "ore", "makes": "prepared" }, { "work": "bloomery", "from": "prepared", "makes": "iron", "fuel": ["timber"] }, { "use": "iron" }] },
+    { "key": "forge", "title": "Tools, arms and engines", "adv": "advanced", "rows": [
+      [{ "work": "smithy", "from": "iron", "makes": "tools", "fuel": ["timber"] }, { "use": "tools" }],
+      [{ "work": "armoury", "from": "iron", "also": ["leather"], "makes": "arms", "fuel": ["timber"] }, { "use": "arms" }],
+      [{ "work": "engineworks", "from": "iron", "also": ["tools", "boards"], "makes": "engines" }, { "use": "engines" }]] },
+    { "key": "spin", "title": "Wool, yarn, cloth and clothing", "steps": [{ "won": "wool" }, { "work": "spinning", "from": "wool", "makes": "yarn" }, { "work": "looms", "from": "yarn", "makes": "cloth" }, { "work": "tailoring", "from": "cloth", "makes": "clothing" }, { "use": "cloth" }] },
+    { "key": "tan", "title": "Hides and leather", "rows": [
+      [{ "won": "hides" }, { "work": "tannery", "from": "hides", "makes": "leather", "fuel": ["timber"] }, { "use": "wares" }],
+      [{ "won": "hides" }, { "work": "workshops", "name": "scriptorium", "from": "hides", "makes": "manuscripts" }, { "use": "wares" }]] },
+    { "key": "wares", "title": "Fine wares", "rows": [
+      [{ "work": "workshops", "from": "cloth", "also": ["iron"], "makes": "wares" }, { "use": "wares" }],
+      [{ "work": "workshops", "name": "joiners and carvers", "from": "boards", "makes": "woodwork" }, { "use": "wares" }]] },
+    { "key": "gems", "title": "Gems into fine wares", "steps": [{ "won": "ore" }, { "work": "oreyard", "from": "ore", "makes": "gems" }, { "work": "workshops", "name": "jewellers", "from": "gems", "also": ["iron"], "makes": "jewellery", "fuel": ["timber"] }, { "use": "wares" }] },
+    { "key": "dyes", "title": "Dyes into fine wares", "steps": [{ "won": "dyestuff" }, { "work": "dyeworks", "from": "dyestuff", "also": ["clothing"], "makes": "fineclothing", "fuel": ["timber"] }, { "use": "wares" }] },
+    { "key": "pottery", "title": "Pottery into fine wares", "steps": [{ "won": "stone" }, { "work": "workshops", "name": "potters", "from": "stone", "makes": "pottery", "fuel": ["timber"] }, { "use": "wares" }] },
+    { "key": "repair", "title": "Repairs", "layout": "line", "steps": [{ "work": "repairs", "from": "parts", "makes": "tools", "or": ["arms", "engines"] }, { "use": "tools", "or": ["arms", "engines"] }] },
+    { "key": "fuel", "title": "Fuel for its crafts", "steps": [{ "use": "timber", "note": "each good its crafts burn, as the trade names it" }], "store": "fuelstore" },
+    { "key": "services", "title": "Market, warehouses and court", "serves": ["market", "warehouse", "freight", "court"] },
+    { "key": "ships", "title": "Boats and ships", "serves": ["shipyard"] },
+    { "key": "care", "title": "Institutions and public services", "serves": ["cells", "sanctuary", "archive", "infirmary", "drains", "firewatch"] }
+  ]
+}

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapster — Fantasy Map Maker</title>
+<link rel="stylesheet" href="css/style.css?v=24">
+</head>
+<body>
+<a id="skipPanel" class="skip" href="#panel">Skip to the side panel</a>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor" fill-opacity=".25"/></svg>
+      Mapster
+    </div>
+    <div class="group">
+      <button id="btnNew" title="Start a new map (generated or blank)">New</button>
+      <button id="btnImport" title="Import a world file (.mapster.json) — one you saved, or one a friend sent you (Ctrl+O). You can also drop the file onto the window.">Import</button>
+      <button id="btnSave" title="Save the world to a file you can import again or share — the same file as Export → World file (Ctrl+S)">Save</button>
+      <button id="btnPack" title="Resource pack: import pictures and colours that change how the map is drawn, or get the example pack to make your own">Pack</button>
+    </div>
+    <div class="group">
+      <button id="btnUndo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+      <button id="btnRedo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="group zoom">
+      <button id="zoomOut" title="Zoom out (-)">−</button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomIn" title="Zoom in (+)">+</button>
+      <button id="zoomFit" title="Fit map to window (0)">Fit</button>
+    </div>
+    <button id="btnHelpMarks" aria-pressed="true" aria-label="Help marks" title="Show or hide the i marks beside the controls: each opens a short explanation of what its control does"><span class="hi-glyph" aria-hidden="true"></span><span class="hlabel">Help marks</span></button>
+    <button id="btnExport" class="primary" title="Export an image, a PDF or a world file to share (Ctrl+E)">Export</button>
+  </header>
+  <nav id="tools"></nav>
+  <main id="stage">
+    <canvas id="map"></canvas>
+    <canvas id="overlay"></canvas>
+    <div id="hint"></div>
+    <div id="toast"></div>
+  </main>
+  <aside id="panel" tabindex="-1" aria-label="Side panel"></aside>
+</div>
+
+<dialog id="dlgNew">
+  <header>New map</header>
+  <div class="body">
+    <div class="ctl"><div class="row"><span>Starting point</span></div>
+      <div class="seg" id="newTpl">
+        <button data-v="continent" class="on">Continent</button>
+        <button data-v="islands">Archipelago</button>
+        <button data-v="coast">Coastline</button>
+        <button data-v="land">All land</button>
+        <button data-v="sea">Empty sea</button>
+      </div>
+    </div>
+    <label class="ctl"><div class="row"><span>Map size</span></div>
+      <select id="newSize">
+        <option value="400x275">Duchy — 400 × 275 km</option>
+        <option value="1000x700">Kingdom — 1,000 × 700 km</option>
+        <option value="1600x1100">Realm — 1,600 × 1,100 km</option>
+        <option value="2200x1500" selected>Continent — 2,200 × 1,500 km</option>
+        <option value="3000x2100">Great continent — 3,000 × 2,100 km</option>
+        <option value="9000x6000">World — 9,000 × 6,000 km</option>
+        <option value="2000x2000">Square — 2,000 × 2,000 km</option>
+        <option value="1600x2200">Tall — 1,600 × 2,200 km</option>
+        <option value="custom">Custom size</option>
+      </select>
+    </label>
+    <div class="grid3">
+      <label class="ctl"><div class="row"><span>Width (km)</span></div>
+        <input type="number" id="newKmW" value="2200" min="10" max="100000" step="any"></label>
+      <label class="ctl"><div class="row"><span>Height (km)</span></div>
+        <input type="number" id="newKmH" value="1500" min="10" max="100000" step="any"></label>
+      <label class="ctl"><div class="row"><span>Seed</span></div>
+        <div class="textrow"><input type="text" id="newSeed"><button id="newDice" title="Random seed">🎲</button></div>
+      </label>
+    </div>
+    <p class="hint" id="newSizeInfo"></p>
+    <div class="grid2">
+      <label class="ctl"><div class="row"><span>Riches of the earth (ore, stone)</span></div>
+        <select id="newEarth">
+          <option value="0.5">Scarce</option>
+          <option value="0.75">Poor</option>
+          <option value="1" selected>As usual</option>
+          <option value="1.35">Rich</option>
+          <option value="1.8">Abundant</option>
+        </select></label>
+      <label class="ctl"><div class="row"><span>Abundance of the land (soil, forest)</span></div>
+        <select id="newPlenty">
+          <option value="0.5">Scarce</option>
+          <option value="0.75">Poor</option>
+          <option value="1" selected>As usual</option>
+          <option value="1.35">Rich</option>
+          <option value="1.8">Abundant</option>
+        </select></label>
+    </div>
+    <p class="hint">Ore lies in a few lodes, most of them small: the richer the earth, the more of them and the richer. Abundant land has deeper soil and more forest. Both are kept with the map: once it is made they cannot be changed, and its Trade tab names them. The Riches tool paints any part of its land richer or poorer later (the forest that is drawn stays, and so do the lodes that were laid: they grow richer or poorer, not more or fewer).</p>
+    <label class="check"><input type="checkbox" id="newPopulate" checked> Add settlements, roads &amp; names</label>
+    <p class="hint">Everything generated stays fully editable. Your current map will be replaced — save it first if you want to keep it.</p>
+  </div>
+  <footer><button id="newCancel">Cancel</button><button id="newCreate" class="primary">Create map</button></footer>
+</dialog>
+
+<dialog id="dlgImport">
+  <header>Import world</header>
+  <div class="body">
+    <p class="worldname" id="impName"></p>
+    <p class="stats" id="impInfo"></p>
+    <p class="hint" id="impNewer" hidden>This file was made with a newer version of Mapster. Anything this version doesn’t know is left out.</p>
+    <p class="hint">Importing replaces the map you are working on. Save it first if you want to keep it — once imported, the world is yours to edit.</p>
+  </div>
+  <footer><button id="impCancel">Cancel</button><button id="impGo" class="primary">Import</button></footer>
+</dialog>
+
+<dialog id="dlgExport">
+  <header>Export map</header>
+  <div class="body">
+    <div class="seg" id="expFmt">
+      <button data-v="png" class="on">PNG image</button>
+      <button data-v="pdf">PDF document</button>
+      <button data-v="tile">Print on A4 sheets</button>
+      <button data-v="world">World file</button>
+      <button data-v="report">Politics and economy report</button>
+    </div>
+    <div id="expPng">
+      <label class="ctl"><div class="row"><span>Width in pixels</span></div>
+        <input type="number" id="expW" value="4000" min="256" max="16000" step="1"></label>
+      <div class="seg" id="expPresets">
+        <button data-v="1920">1920</button><button data-v="3840">3840 (4K)</button><button data-v="6000">6000</button><button data-v="8000">8000</button>
+      </div>
+      <p class="hint" id="expPngInfo"></p>
+    </div>
+    <div id="expPdf" hidden>
+      <div class="grid2">
+        <label class="ctl"><div class="row"><span>Paper</span></div>
+          <select id="expPaper">
+            <option value="A5">A5</option><option value="A4">A4</option><option value="A3" selected>A3</option>
+            <option value="A2">A2</option><option value="A1">A1</option><option value="A0">A0</option>
+            <option value="Letter">US Letter</option><option value="Legal">US Legal</option><option value="Tabloid">Tabloid</option>
+          </select></label>
+        <label class="ctl"><div class="row"><span>Orientation</span></div>
+          <select id="expOrient"><option value="auto">Match map</option><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
+        <label class="ctl"><div class="row"><span>Margin (mm)</span></div>
+          <input type="number" id="expMargin" value="10" min="0" max="50"></label>
+        <label class="ctl"><div class="row"><span>Print quality</span></div>
+          <select id="expDpi"><option value="150">150 dpi (draft)</option><option value="200">200 dpi</option><option value="300" selected>300 dpi (print)</option></select></label>
+      </div>
+      <p class="hint" id="expPdfInfo"></p>
+    </div>
+    <div id="expTile" hidden>
+      <p class="hint">Splits the map into pages for an ordinary home printer. Each sheet overlaps its neighbour: cut along the dashed line and glue or tape it onto the previous sheet. A guide page shows how the sheets fit together.</p>
+      <div class="grid2">
+        <label class="ctl"><div class="row"><span>Finished poster size</span></div>
+          <select id="tileSize">
+            <option value="A3">A3 (42 × 30 cm)</option><option value="A2" selected>A2 (59 × 42 cm)</option>
+            <option value="A1">A1 (84 × 59 cm)</option><option value="A0">A0 (119 × 84 cm)</option>
+            <option value="custom">Custom width…</option>
+          </select></label>
+        <label class="ctl" id="tileCustomWrap" hidden><div class="row"><span>Poster width (cm)</span></div>
+          <input type="number" id="tileCustom" value="100" min="20" max="400"></label>
+        <label class="ctl"><div class="row"><span>Printer paper</span></div>
+          <select id="tileSheet"><option value="A4" selected>A4</option><option value="Letter">US Letter</option></select></label>
+        <label class="ctl"><div class="row"><span>Glue overlap (mm)</span></div>
+          <input type="number" id="tileOverlap" value="10" min="0" max="30"></label>
+        <label class="ctl"><div class="row"><span>Print quality</span></div>
+          <select id="tileDpi"><option value="150">150 dpi</option><option value="200" selected>200 dpi</option><option value="300">300 dpi</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="tileGuide" checked> Include an assembly guide page</label>
+      <p class="hint" id="expTileInfo"></p>
+    </div>
+    <div id="expWorld" hidden>
+      <p class="hint">Saves the whole world in one file: the land, its heights and terrain, every settlement, road, river and border, all the names, and the map’s style and scale. <b>Import</b> opens it again, as editable as it is now.</p>
+      <p class="hint">To share a world, send the file to a friend — they import it into their own Mapster and can carry on with it. If they don’t have Mapster yet, send <b>Mapster.html</b> along: it is the whole app in one file, for Windows and Mac.</p>
+      <p class="stats" id="expWorldInfo"></p>
+    </div>
+    <div id="expReport" hidden></div>
+    <p id="expStatus" class="status" role="status"></p>
+  </div>
+  <footer><button id="expCancel">Cancel</button><button id="expGo" class="primary">Export</button></footer>
+</dialog>
+
+<dialog id="dlgPack">
+  <header>Resource pack</header>
+  <div class="body">
+    <p class="worldname" id="packName"></p>
+    <p class="stats" id="packInfo"></p>
+    <p class="hint">A resource pack changes how the map is drawn: its pictures take the place of Mapster’s own symbols, settlements, landmarks and compass rose, and it may bring colours of its own. Whatever a pack leaves out is drawn as before. The map itself is not changed, and exports use the pack too.</p>
+    <div class="btnrow"><button id="packZip" class="primary">Import a pack (.zip)</button><button id="packFolder">Import a pack folder</button></div>
+    <div class="btnrow"><button id="packRemove" class="danger">Remove the pack</button></div>
+    <p class="hint" style="margin-top:14px">To make a pack of your own, start from the example: it holds every picture Mapster draws now, in the current map style, each in the place and under the name a pack needs. Unzip it, paint over the pictures you want to change, delete the rest, and import the folder (or zip it again).</p>
+    <div class="btnrow"><button id="packExample">Save the example pack (.zip)</button></div>
+    <p id="packStatus" class="status"></p>
+  </div>
+  <footer><button id="packClose">Close</button></footer>
+</dialog>
+
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+<input type="file" id="filePackZip" accept=".zip,application/zip" hidden>
+<input type="file" id="filePackFolder" webkitdirectory multiple hidden>
+
+<!-- Shown instead of an empty window when Mapster cannot start (see the check after the scripts). -->
+<div id="cantStart" hidden>
+  <div style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;background:#1d1b19;color:#ebe3d5;font:16px/1.6 'Segoe UI',system-ui,-apple-system,sans-serif;">
+    <div style="max-width:540px">
+      <h1 style="margin:0 0 12px;font-size:23px;font-weight:600;color:#e8c27a">Mapster could not start</h1>
+      <!--folder-only-->
+      <p>Some of its files did not load. That happens when <b>index.html</b> is opened from inside a .zip file: open <b>Mapster.html</b> instead (it is the whole app in one file), or unzip the whole folder first and open index.html from there.</p>
+      <!--/folder-only-->
+      <p>It needs a current browser: Chrome, Edge, Firefox or Safari from 2022 or later.</p>
+    </div>
+  </div>
+</div>
+<noscript><p style="margin:40px;font:16px/1.6 sans-serif;color:#ebe3d5">Mapster needs JavaScript, which is switched off in this browser.</p></noscript>
+
+<script src="js/noise.js"></script>
+<script src="js/packs.js?v=1"></script>
+<script src="js/geometry.js?v=7"></script>
+<script src="js/names.js?v=13"></script>
+<script src="js/atlas.js?v=5"></script>
+<script src="js/symbols.js?v=8"></script>
+<script src="js/settlements.js?v=18"></script>
+<script src="js/landmarks.js?v=11"></script>
+<script src="js/build.js?v=22"></script>
+<script src="js/borders.js"></script>
+<script src="js/render.js?v=18"></script>
+<script src="js/pdf.js"></script>
+<script src="js/gen.js?v=4"></script>
+<script src="js/catalogue.js?v=19"></script>
+<script src="js/buildnames.js?v=10"></script>
+<script src="js/descriptions.js?v=3"></script>
+<script src="js/economy.js?v=58"></script>
+<script src="js/polity.js?v=4"></script>
+<script src="js/report.js?v=12"></script>
+<script src="js/reportcharts.js?v=2"></script>
+<script src="js/glyphdata.js?v=5"></script>
+<script src="js/glyphdesigns.js?v=3"></script>
+<script src="js/glyphs.js?v=8"></script>
+<script src="js/helpids.js?v=1"></script>
+<script src="js/helpdata.js?v=1"></script>
+<script src="js/help.js?v=1"></script>
+<script src="js/app.js?v=115"></script>
+<script>
+  // Has Mapster started (its toolbar is there), in a browser that has what it needs? Written to run in any browser.
+  (function () {
+    var started = document.getElementById('tools').children.length > 0;
+    var current = window.HTMLDialogElement && window.ResizeObserver && window.PointerEvent;
+    if (!started || !current) { document.getElementById('app').style.display = 'none'; document.getElementById('cantStart').hidden = false; }
+  })();
+</script>
+</body>
+</html>
+

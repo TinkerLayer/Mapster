@@ -1,0 +1,41 @@
+{
+  "about": "V003: the method variants, where a people builds its own way. A part is named as the report model names it (way.part of charts.buildings in js/report.js, V001); method is its key in the trade's Economy.METHODS (js/economy.js), keys the buildings the model gives it to, good the building's good where the model goes by that instead. The validator checks every culture's parts against Economy.METHODS and every building against the catalogue's families. A variant changes one element of the drawing and adds the way's mark, a small dark disc at the top right (beside text a dot; in the ink, as the accent is the family's key), so it differs from the same people's ordinary building. Both stand on a map: a way stands only where its place can keep it, and elsewhere the people build the ordinary way under their own names, drawn as their ordinary building. The motifs are my choice, read off the methods manifest and the peoples' descriptions; V008 drew them (js/glyphs.js) in every finish, and chose another motif than V003's where the ordinary building already drew that one (each people's own smelter is its R10 symbol) or where the descriptions gave a clearer one (output/economy-handoffs/V008.md lists each).",
+  "parts": {
+    "iron": { "method": "iron", "good": "iron", "families": ["R10"] },
+    "bread": { "method": "bread", "good": "bread", "families": ["F07"] },
+    "homes": { "method": "homes", "keys": ["homes"], "families": ["H01"] },
+    "perimeter": { "method": "perimeter", "keys": ["palisade", "walls"], "families": ["D01"] },
+    "stores": { "method": "holds", "keys": ["granary", "barn", "fuelstore"], "families": ["F05", "F10", "U03"] },
+    "wear": { "method": "wear", "keys": ["wharf", "shipyard"], "families": ["F03", "C07"] },
+    "rich": { "method": "rich", "keys": ["sanctuary"], "families": ["C03"] }
+  },
+  "variants": [
+    { "culture": "heartland", "part": "bread", "motif": "a communal bakehouse: two oven mouths side by side, the loaf in the second" },
+    { "culture": "heartland", "part": "homes", "fromLevel": 4, "motif": "masonry below the timber frame: the ground floor's top a bold ledge, and at a node its stone courses" },
+    { "culture": "sylvan", "part": "iron", "motif": "root-bellows: a bellows of bark and hide beside the furnace" },
+    { "culture": "sylvan", "part": "perimeter", "motif": "a living thorn rampart: woven thorn, its strands crossing, in place of the stakes" },
+    { "culture": "sylvan", "part": "homes", "motif": "a bough dwelling grown into the canopy: the house raised on a living trunk, its boughs holding the floor" },
+    { "culture": "mountain", "part": "iron", "motif": "a draught shaft through the rock: a rock face against the stack" },
+    { "culture": "mountain", "part": "perimeter", "motif": "an ashlar palisade: block courses where stakes would stand, more than an ordinary wall's" },
+    { "culture": "mountain", "part": "homes", "motif": "an underhall: the house half in a hillside, its door in the slope" },
+    { "culture": "northern", "part": "iron", "motif": "hearth-bellows worked enclosed against wind and cold: a shelter's post and roof on the windward side" },
+    { "culture": "northern", "part": "homes", "motif": "an insulated longhouse: a thick band of turf over its roof" },
+    { "culture": "northern", "part": "stores", "motif": "deeper stores, room and a half: an annex against the side of the granary and the barn; the fuel store's stack half as wide again" },
+    { "culture": "desert", "part": "iron", "motif": "a wind-draught smelter: the gusts blowing into its cowl" },
+    { "culture": "desert", "part": "homes", "motif": "adobe homes: rounded corners and a shaded doorway" },
+    { "culture": "desert", "part": "perimeter", "motif": "an adobe wall: plastered, with no courses, its beam ends in rows" },
+    { "culture": "tropical", "part": "iron", "motif": "a clay-tower furnace fed by hand from the top: its scaffold a ladder" },
+    { "culture": "tropical", "part": "homes", "motif": "a raised floor under a leaf roof: a notched pole leaning up to the floor" },
+    { "culture": "marsh", "part": "iron", "motif": "a raised hearth: its stone footing built higher above the water" },
+    { "culture": "marsh", "part": "homes", "motif": "homes on piles linked by boardwalks: a boardwalk on its own pile at the side" },
+    { "culture": "maritime", "part": "wear", "motif": "salt and storms: the wharf's stage braced by cross stays, the boatyard's hull shored" },
+    { "culture": "holy", "part": "iron", "motif": "a chapter furnace, its lining kept with care: dressed blocks for its lining stacked beside it" },
+    { "culture": "holy", "part": "rich", "motif": "rich ceremonies, the altar furnished with plate: a great dish set up behind the altar's flame" },
+    { "culture": "dark", "part": "iron", "motif": "a vault flue, its work ventilated and watched: a vent with its cap on the vault" },
+    { "culture": "infernal", "part": "iron", "motif": "a refractory hearth: its firebrick lining thicker and solid" },
+    { "culture": "infernal", "part": "homes", "motif": "kept against heat and ash: a screen hung in the doorway, a hood over it" },
+    { "culture": "fungal", "part": "iron", "motif": "ceramic gills: fins along the furnace's side" },
+    { "culture": "fungal", "part": "homes", "motif": "a cultivated home: the cap grown out wider, its gills dark under the rim" },
+    { "culture": "fungal", "part": "perimeter", "motif": "a root rampart: two roots climbing the wall, knotted where they bend" }
+  ]
+}
