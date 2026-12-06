@@ -1,5 +1,6 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Auto detect text files and perform LF normalization; check them out with LF on every system too, so that a clone
+# holds the same bytes as the files Mapster's generators write and its build was tested with
+* text=auto eol=lf
 
 # Windows scripts keep Windows line endings, so that cmd.exe and PowerShell read them as written
 *.bat text eol=crlf
