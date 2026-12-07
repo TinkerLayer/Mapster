@@ -1,0 +1,234 @@
+{
+  "about": "The help of the Trade tab's controls for the whole map (H005, bundle B31 part W6, mended by part Q3 after the checkpoint): On the map (the trade drawn over the map, one good followed, the riches of the land shown, lodes for an older map), the five buttons of Manage map, Carriage, and the tab's foldouts; and the settings of the Riches tool, the brush that paints the riches of the land (its Brush size has its entry in map-tools.json). Each sentence is held to the app by output/economy-handoffs/B31/checks/help-truth-trade-map.cjs on the continent of seed 901 and states made from it.",
+  "entries": [
+    {
+      "id": "panel.trade.all.on-the-map.show-the-trade-on-the-map",
+      "tip": "Draw the trade over the map while the Trade tab is open",
+      "what": "While the Trade tab is open, the map shows its trade. It draws a road the heavier, the more its loads are worth, and a sea route the same. It rings red a place bigger than what reaches it can keep.",
+      "changes": "The legend under the box says what each mark means, and {see:panel.trade.all.on-the-map.goods-shown-on-the-map} shows below it. Untick it, and the map shows no trade. Only the view changes: the trade, the map and Undo stay as they are.",
+      "good": "A settlement you select adds rings of its own: blue round the places it has goods from, gold round those it sends goods to.",
+      "see": [
+        "panel.trade.all.on-the-map.goods-shown-on-the-map",
+        "panel.trade.all.on-the-map.when-a-place-is-ringed-red"
+      ],
+      "since": "H005",
+      "sig": "0f1a27925536"
+    },
+    {
+      "id": "panel.trade.all.on-the-map.goods-shown-on-the-map",
+      "tip": "Show the trade of all goods, or follow one good over the map",
+      "what": "All goods shows the whole trade. Choose one good, and the map follows it alone: its routes in its colour, a dot on each place that makes it, the bigger the more, and a white dot on each that takes it. A red ring marks a place that goes short of it.",
+      "changes": "The legend under it changes with the choice. The list holds only the goods this map makes or needs. Only the view changes: the trade, the map and Undo stay as they are.",
+      "good": "It shows only while you keep {see:panel.trade.all.on-the-map.show-the-trade-on-the-map} ticked.",
+      "see": [
+        "panel.trade.all.on-the-map.show-the-trade-on-the-map"
+      ],
+      "since": "H005",
+      "sig": "475fd87b71f2"
+    },
+    {
+      "id": "panel.trade.all.on-the-map.the-riches-of-the-land",
+      "tip": "Colour the map by its fertility or by its ore richness",
+      "what": "Fertility washes the land green: the greener, the more a field gives there. Ore richness colours where ore can be dug: the stronger the colour, the richer. Hide shows neither.",
+      "changes": "A line under it says how to read the colours. The wash shows on the Trade tab, with or without the trade. Only the view changes: the trade, the map and Undo stay as they are.",
+      "good": "Painting with the Riches tool changes what this view shows.",
+      "terms": [
+        "fertility",
+        "ore richness"
+      ],
+      "see": [
+        "panel.tool.riches.what-the-brush-paints",
+        "panel.trade.all.on-the-map.what-the-riches-of-the-land"
+      ],
+      "since": "H005",
+      "sig": "4275e816ee53"
+    },
+    {
+      "id": "panel.trade.all.on-the-map.its-ore-lies-in-lodes-as",
+      "tip": "Let the ore of an older map lie in lodes, thrown by its seed",
+      "what": "Shows only on a map made before ore lay in lodes, where the ore lies in broad sweeps. Tick it, and the map's seed throws lodes over it. The app then reckons the trade with the ore of those lodes.",
+      "changes": "The box then goes. The places, the roads, the land and the names stay as they are. Ticking it is one step, which Undo takes back, and the map keeps it when saved.",
+      "good": "Before you tick it, the foldout {see:panel.trade.all.on-the-map.what-the-riches-of-the-land} says how to deal with the mines that then stand off the lodes.",
+      "see": [
+        "panel.trade.all.manage-map-let-the-trade-shape.found-what-is-wanted",
+        "panel.trade.all.manage-map-let-the-trade-shape.size-every-place-by-its-land"
+      ],
+      "since": "H005",
+      "sig": "f0e1347ceb88"
+    },
+    {
+      "id": "panel.trade.all.carriage.how-dear-carriage-is",
+      "tip": "Make carrying goods dearer or cheaper all over the map",
+      "what": "Sets how dear it is to carry a load on this map, from {min} to {max} times as usual. The dearer it is, the shorter the way a load goes. The line below says how far an ordinary road carries ore, timber, stone, food and wool.",
+      "changes": "The app reckons the trade again, and places may go short of what no longer reaches them. The places, the roads and the land stay as they are. Drags in a row are one step of Undo, and the map keeps the setting when saved.",
+      "good": "Its figure reads “as usual” where carriage costs what it does on a new map, and otherwise how many times as dear it is.",
+      "see": [
+        "panel.trade.all.carriage.how-far-a-load-goes"
+      ],
+      "since": "H005",
+      "sig": "e2ea20660446"
+    },
+    {
+      "id": "panel.trade.all.manage-map-let-the-trade-shape.found-what-is-wanted",
+      "tip": "Found new places where the trade lacks them, such as farms",
+      "what": "Founds new places where the trade lacks them, such as farms where places go hungry and herders where a nation goes short of cloth or wool. It may also grow a place already there, such as a mine. A message says how many places it founded or grew, and each new place has a name of its own.",
+      "changes": "It lays no road: {see:panel.trade.all.manage-map-let-the-trade-shape.lay-the-roads-it-asks-for} then lays roads to them. The places already there keep their names, and the roads stay as they are. Where there is nothing to found or grow, a message says so and nothing changes. One press is one step, which Undo takes back.",
+      "good": "A new place can trade at once, even before {see:panel.trade.all.manage-map-let-the-trade-shape.lay-the-roads-it-asks-for} gives it a road.",
+      "see": [
+        "panel.trade.all.manage-map-let-the-trade-shape.lay-the-roads-it-asks-for"
+      ],
+      "since": "H005",
+      "sig": "05347d94d14c"
+    },
+    {
+      "id": "panel.trade.all.manage-map-let-the-trade-shape.lay-the-roads-it-asks-for",
+      "tip": "Lay roads between places that would trade but have no road",
+      "what": "Lays roads between the places that would trade with each other and have no road, or only a long way round. Where the way lies over water, it may lay a sea route. A message says how many it laid.",
+      "changes": "The roads already there keep their courses, and no place changes. Where a new road would run along one already there, it lays only the rest of the way, so one road may show in two pieces. Where every place that trades has its road, a message says so and nothing changes. One press is one step, which Undo takes back.",
+      "good": "The trade then goes over the new roads.",
+      "see": [
+        "panel.trade.all.manage-map-let-the-trade-shape.size-every-road-by-its-trade"
+      ],
+      "since": "H005",
+      "sig": "875d38b88647"
+    },
+    {
+      "id": "panel.trade.all.manage-map-let-the-trade-shape.size-every-road-by-its-trade",
+      "tip": "Give every road the size of the trade that goes over it",
+      "what": "Gives every road the size of what it carries, from a footpath where little goes to a paved merchant route where much does. It makes a road bigger or smaller as its loads ask. A message says how many changed size.",
+      "changes": "Each road keeps its course, and sea routes keep their size. No place changes, and it neither lays a road nor takes one away. Where every road has the size of its trade, a message says so and nothing changes. One press is one step, which Undo takes back.",
+      "good": "Press it again for more: a road's new size may draw loads onto other roads.",
+      "see": [
+        "panel.trade.all.manage-map-let-the-trade-shape.lay-the-roads-it-asks-for"
+      ],
+      "since": "H005",
+      "sig": "b2e16af3af6f"
+    },
+    {
+      "id": "panel.trade.all.manage-map-let-the-trade-shape.size-every-place-by-its-land",
+      "tip": "Give every place the size its land and its supply can carry",
+      "what": "Gives every place the size its land and its supply carry. A place may grow where its land carries more, and shrinks where its food, or the timber and stone it builds with, do not reach it. A tower may grow into a fortress where the danger round it asks for one. A message says how many changed size.",
+      "changes": "As it shrinks, a fortress may become a tower. A place that no road reaches does not shrink. It founds no place and takes none away, and the names and the roads stay as they are. Where every place has its size already, a message says so and nothing changes. One press is one step, which Undo takes back.",
+      "good": "Press it again for more: one place's new size may change what another can keep. Hold the pointer over the button for the whole rule, with the workshops of towns and the arms of garrisons.",
+      "see": [
+        "panel.trade.all.manage-map-let-the-trade-shape.build-where-the-prospect-is-worth"
+      ],
+      "since": "H005",
+      "sig": "08ffb824025a"
+    },
+    {
+      "id": "panel.trade.all.manage-map-let-the-trade-shape.build-where-the-prospect-is-worth",
+      "tip": "Let each nation build up its places that could be bigger than they are",
+      "what": "Each nation builds up its places that could be bigger than they are. It grows such a place, and may build out the roads its loads need, or found a camp to supply it. Where it cannot keep a place at its size, it may make the place smaller instead, to a size those roads or that camp can keep. A message says what it built.",
+      "changes": "It builds only where nothing stands in the way, or where its nation finds that worth what it costs. Where nothing is worth it, a message says so and nothing changes. The places already there keep their names. One press that builds is one step, which Undo takes back.",
+      "good": "Press it again for more, until the message says no prospect is worth what it would cost. Hold the pointer over the button for the whole rule, such as a neighbour that grows to supply a place.",
+      "see": [
+        "panel.trade.sel.settlement.overview.build-for-its-prospect",
+        "panel.trade.all.manage-map-let-the-trade-shape.size-every-place-by-its-land"
+      ],
+      "since": "H005",
+      "sig": "d05a09c90b95"
+    },
+    {
+      "id": "panel.trade.all.carriage.how-far-a-load-goes",
+      "tip": "Open it to read how far a load goes by each kind of road and by sea",
+      "since": "H005",
+      "sig": "b2c04ac522fd"
+    },
+    {
+      "id": "panel.trade.all.on-the-map.what-the-riches-of-the-land",
+      "tip": "Open it to read what the riches of the land change, and when they are chosen",
+      "since": "H005",
+      "sig": "82dae825812d"
+    },
+    {
+      "id": "panel.trade.all.on-the-map.when-a-place-is-ringed-red",
+      "tip": "Open it to read when the map rings a place red",
+      "since": "H005",
+      "sig": "50dacb9c0458"
+    },
+    {
+      "id": "panel.trade.all.the-trade.how-the-trade-works",
+      "tip": "Open it to read how places win, make, need and trade their goods",
+      "since": "H005",
+      "sig": "de6a6a2285ad"
+    },
+    {
+      "id": "panel.trade.all.the-trade.manage-map-let-the-trade-shape",
+      "tip": "Open it for the five buttons that let the trade reshape the map",
+      "since": "H005",
+      "sig": "8fe64e4e760d"
+    },
+    {
+      "id": "panel.trade.all.the-trade.the-goods-of-this-map-in",
+      "tip": "Open it for what the whole map makes, needs and carries in a season",
+      "since": "H005",
+      "sig": "b2f0855f16c6"
+    },
+    {
+      "id": "panel.tool.riches.what-the-brush-paints",
+      "tip": "Choose which riches of the land the brush paints",
+      "what": "Chooses what a stroke makes richer or poorer: Soil, what a field gives; Woods, what foresters cut; Ore, what a mine digs; Stone, what a quarry cuts. While the tool is in hand, the map shows how rich the chosen one is.",
+      "changes": "The note under the brush says where the chosen riches count. Only the strokes you paint after it change: the painting already there stays as it is.",
+      "good": "You paint each of the four apart: a stroke of Soil leaves the woods, the ore and the stone as they were.",
+      "see": [
+        "panel.tool.riches.paint-or-restore",
+        "panel.trade.all.on-the-map.the-riches-of-the-land"
+      ],
+      "since": "H005",
+      "sig": "ef26caa243d7"
+    },
+    {
+      "id": "panel.tool.riches.paint-or-restore",
+      "tip": "Paint new riches, or take back the painting",
+      "what": "Paint makes the land under the brush richer or poorer. Restore takes away the painting under the stroke, and the land there has again what it had when the map was new. Hold Shift as you paint, and the stroke restores too.",
+      "changes": "Restore hides the list of shares and Strength: it takes all the painting away under the brush, whatever the soft edge. A stroke changes the riches, and the trade with them. The coast, the terrain, the borders, the places and the names stay as they are. Each stroke that changes something is one step, which Undo takes back.",
+      "good": "A message says how many cells a stroke painted or restored, and the line under the brush counts those painted on the map.",
+      "see": [
+        "panel.tool.riches.strength",
+        "panel.tool.riches.soft-edge"
+      ],
+      "since": "H005",
+      "sig": "839959c9be6d"
+    },
+    {
+      "id": "panel.tool.riches.how-rich-is-to-be-as",
+      "tip": "Choose the share of the map's own riches that the brush paints towards",
+      "what": "Chooses what a stroke paints towards, as a share of what the land had there when the map was new: {options}. It starts at {default}.",
+      "changes": "At full strength, the middle of the brush takes that share at once. The share is of what the land had when the map was new, not of what you painted since, so painting again does not compound it. A stroke changes the riches under the brush alone, and the trade with them.",
+      "good": "At full strength, None leaves the middle of the brush with none of it, and As the map was made gives the middle back what it had when the map was new. Lower, a click goes part of the way.",
+      "see": [
+        "panel.tool.riches.strength",
+        "panel.tool.riches.paint-or-restore"
+      ],
+      "since": "H005",
+      "sig": "d0a1fac6d6a4"
+    },
+    {
+      "id": "panel.tool.riches.strength",
+      "tip": "How far one stroke goes towards the share chosen",
+      "what": "Sets how far a stroke goes towards the share chosen, from {min}% to {max}%. At {max}%, one click gives the middle of the brush that share at once. Lower, a click goes part of the way, and a drag further, as it paints over the same land more than once.",
+      "changes": "Paint the same land again to go further still. Only the strokes you paint after it change: the painting already there stays as it is.",
+      "good": "It starts at {default}%, and shows only in Paint.",
+      "see": [
+        "panel.tool.riches.soft-edge",
+        "panel.tool.riches.paint-or-restore"
+      ],
+      "since": "H005",
+      "sig": "0ef4fbfa36bd"
+    },
+    {
+      "id": "panel.tool.riches.soft-edge",
+      "tip": "How much the brush fades towards its rim",
+      "what": "Sets how the brush fades towards its rim, from {min}% to {max}%. At {min}%, the rim paints as strongly as the middle. The higher it is, the less the brush paints towards its rim: at {max}%, next to nothing at the very rim.",
+      "changes": "The middle of the brush paints at its full strength whatever the setting. Restore takes no notice of it. Only the strokes painted after it change.",
+      "good": "It starts at {default}%.",
+      "see": [
+        "panel.tool.riches.strength",
+        "panel.tool.riches.brush-size"
+      ],
+      "since": "H005",
+      "sig": "fa4fad3c5fc9"
+    }
+  ]
+}

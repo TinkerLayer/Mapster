@@ -1,0 +1,116 @@
+{
+  "about": "The help of Save, Import, Export and Pack in the top bar, and of the Import world and Resource pack dialogs (H006, bundle B31 part W11, from the drafts of part W9 and the early reader's findings). Each entry was read against index.html (the top bar, dlgImport, dlgPack and the file inputs), js/app.js (serialize, readWorld, useWorld, scheduleSave, fileBase, saveFile, importFile, the keys, openExport, the world file of Export, showPack, importPack, importPackZip, removePack, examplePack, the drop, the start) and js/packs.js (use, info, keep, restore, unzip, zip), and each sentence is held to the app by output/economy-handoffs/B31/checks/help-truth-files.cjs on the continent of seed 901: the files Save, Export and the example pack give, read byte for byte; the world imported into a fresh browser; the map's pixels with and without a pack; the autosave and the pack kept in the browser, read after a reload. Q4 (the checkpoint's mends, 6 December 2026) added the example pack's colours held in every style; the good fields were made shorter: the rule of a file's name now stands in btnSave's what (Export's files keep it, the report apart), the heights of an older world in impGo, and a file Mapster cannot read in btnImport's changes.",
+  "entries": [
+    {
+      "id": "btnSave",
+      "tip": "Save the world to a file you can import again or share",
+      "what": "It saves your map as a world file in your downloads, and a message says “World file saved to your downloads”. The file takes its name from the map's title, such as my-fine-map.mapster.json for My Fine Map. The name keeps only the letters a to z, figures, hyphens and underscores, so Ærøskøbing gives rskbing.mapster.json. Without a title, or where nothing of it remains, the file is fantasy-map.mapster.json.",
+      "changes": "Nothing on the map changes, and Undo and the view stay as they are. The file holds the whole world: the land, its terrain and heights, the settlements, roads, rivers, borders, nations and provinces. It also holds the landmarks, the labels, a place's buildings set by hand, the riches and the map's settings. It does not hold Undo, the view, the selection or a resource pack.",
+      "good": "Ctrl+S does the same while no dialog is open and no slider, list, tick box or box you type in has the focus. Mapster also keeps your map in this browser a moment after each change, and opens it again next time. It keeps only that one map: save a file to keep a map or to share it.",
+      "terms": ["world file", "resource pack"],
+      "see": ["btnImport", "btnExport"],
+      "since": "H006",
+      "sig": "2602e6953639"
+    },
+    {
+      "id": "btnImport",
+      "tip": "Open a world file that you or someone else saved",
+      "what": "It opens your files to choose a world file, whose name ends in .mapster.json. The Import world dialog then shows the map's title, or the file's name without .mapster.json where the map has none. It gives the map's size in kilometres, counts its settlements, landmarks, nations, roads and rivers, and gives the day it was saved. Nothing changes until you press {see:impGo}.",
+      "changes": "{see:impCancel} leaves your map as it is. {see:impGo} replaces it, and Undo cannot bring it back: save it first if you want to keep it. A file Mapster cannot read leaves your map as it is, and a message says why, such as “it is not a Mapster world file”.",
+      "good": "Ctrl+O does the same while no dialog is open and no slider, list, tick box or box you type in has the focus. So does dropping a world file onto the window while no dialog is open. A file from a newer version of Mapster opens without what this version does not know, and the dialog says so.",
+      "terms": ["world file"],
+      "see": ["impGo", "impCancel", "btnSave"],
+      "since": "H006",
+      "sig": "1c15a5a8589f"
+    },
+    {
+      "id": "impGo",
+      "tip": "Replace your map with the world in the file",
+      "what": "The world in the file takes the place of your map, and the whole of it fits the window. A message says “World imported — it is your map now, to edit as you like”.",
+      "changes": "The world in the file replaces all of your map: the land, its terrain and heights, the settlements, roads, nations, names, riches and settings. Mapster works out the trade again: for a file saved with this version, it comes out as it was then. Undo starts empty, so it cannot bring back the map you had. Nothing stays selected, and a resource pack in use stays in use.",
+      "good": "A moment later Mapster keeps the imported world in this browser in place of your old map, so it is the map that opens next time. A world from an older version of Mapster, with no heights, gets land heights that are low at the coast and rise inland.",
+      "terms": ["resource pack"],
+      "see": ["btnSave", "btnUndo"],
+      "since": "H006",
+      "sig": "6bb90d5d3fdf"
+    },
+    {
+      "id": "impCancel",
+      "tip": "Close without importing: your map stays as it is",
+      "since": "H006",
+      "sig": "05c79d1cf064"
+    },
+    {
+      "id": "btnExport",
+      "tip": "Export an image, a PDF, a poster to print, a world file or a report",
+      "what": "It opens the Export map dialog. There you choose what to make: a PNG image, a PDF document, a poster to print on sheets of paper, a world file or the politics and economy report. Mapster makes nothing until you press {see:expGo} there.",
+      "changes": "Opening the dialog changes nothing: the map, the trade, Undo and the view stay as they are.",
+      "good": "Ctrl+E does the same while no dialog is open and no slider, list, tick box or box you type in has the focus. Each time Mapster opens, the dialog first shows PNG image; after that, it opens at the kind you chose last. {see:btnSave} makes a file of the same world in one press.",
+      "terms": ["world file"],
+      "see": ["expGo", "btnSave"],
+      "since": "H006",
+      "sig": "4a3277e1eaa6"
+    },
+    {
+      "id": "btnPack",
+      "tip": "Draw the map with pictures and colours of your own, from a resource pack",
+      "what": "It opens the Resource pack dialog. The dialog names the resource pack in use and says what it holds. With no pack, it says “No resource pack” and that the map is drawn with Mapster’s own artwork.",
+      "changes": "Opening the dialog changes nothing. A pack changes only how Mapster draws the map, on screen and in the PNG images, PDF documents and posters Export makes of it. The map, the trade, Undo and the world file you save stay as they are.",
+      "good": "A pack belongs to this browser, not to a map: it stays in use for every map you open, also next time, until you remove it. Where the browser cannot keep it for next time, the dialog says so.",
+      "terms": ["resource pack", "world file"],
+      "see": ["packZip", "packFolder", "packExample"],
+      "since": "H006",
+      "sig": "a41982db223e"
+    },
+    {
+      "id": "packZip",
+      "tip": "Import a resource pack saved as a .zip file",
+      "what": "It opens your files to choose a resource pack saved as a .zip. If it is a pack, Mapster draws the map with it at once. The dialog says the pack “is in use” and what it holds, and a message says “Resource pack … imported”.",
+      "changes": "Its pictures take the place of Mapster's own, and its colours those of the map's style. This shows on screen and in the PNG images, PDF documents and posters Export makes of the map. Mapster draws what the pack leaves out as before. It takes the place of a pack already in use. The map, the trade, Undo and the world file you save stay as they are.",
+      "good": "A file that is not a pack leaves the pack in use as it was, and the dialog says why, such as “it has no pack.json”. Dropping a .zip onto the window does the same while no other dialog is open.",
+      "terms": ["resource pack", "world file"],
+      "see": ["packFolder", "packRemove", "packExample"],
+      "since": "H006",
+      "sig": "40e3f0e58126"
+    },
+    {
+      "id": "packFolder",
+      "tip": "Import a resource pack from a folder with its pack.json and pictures",
+      "what": "It opens your files to choose a folder that holds a pack.json and the resource pack's pictures. If it is a pack, Mapster draws the map with it at once. The dialog says the pack “is in use” and what it holds, and a message says “Resource pack … imported”.",
+      "changes": "Its pictures take the place of Mapster's own, and its colours those of the map's style. This shows on screen and in the PNG images, PDF documents and posters Export makes of the map. Mapster draws what the pack leaves out as before. It takes the place of a pack already in use. The map, the trade, Undo and the world file you save stay as they are.",
+      "good": "The dialog counts as “files not used” the pictures it finds no place for, such as one outside the folders terrain, settlements, landmarks and decor, or one it cannot read. It does not check that a name is one Mapster draws: terrain/wrongname.png counts among the terrain pictures, and is never drawn. Check each name against the example pack, and import the folder again to try a change.",
+      "terms": ["resource pack", "world file"],
+      "see": ["packZip", "packExample", "packRemove"],
+      "since": "H006",
+      "sig": "dc460607fee8"
+    },
+    {
+      "id": "packRemove",
+      "tip": "Stop using the resource pack and draw the map as Mapster does",
+      "what": "Mapster draws the map with its own pictures and colours again, and the dialog says “The pack is removed: the map is drawn with Mapster’s own artwork again.”",
+      "changes": "Only how Mapster draws the map changes back: the map, the trade, Undo and the world file you save stay as they are. This browser forgets the resource pack, so it is not used next time either. Import it again to use it.",
+      "good": "You cannot press it while no pack is in use.",
+      "terms": ["resource pack", "world file"],
+      "see": ["packZip", "packFolder"],
+      "since": "H006",
+      "sig": "f692f9c10436"
+    },
+    {
+      "id": "packExample",
+      "tip": "Save a pack of Mapster's own pictures to make a pack of your own from",
+      "what": "It draws Mapster's own pictures of the terrain's symbols, the settlements, the landmarks and the compass rose, as the files of a resource pack. It saves them in your downloads as mapster-example-pack.zip. Mapster greys the button while it works, and the dialog says what it is drawing. Then it says how many pictures it saved and in which style, or why it could not make the pack.",
+      "changes": "Nothing on the map changes, and the pack in use stays in use. The pictures are Mapster's own in the map's current style, also while a pack is in use. It draws the settlements in one building style, Temperate.",
+      "good": "The .zip also holds a README.txt that says where each picture goes, and a pack.json with the colours of the map's style. Unzip it, paint over the pictures you want to change, delete the rest, and import the folder. In pack.json, keep only the colours you want to change: every style draws with the colours a pack holds.",
+      "terms": ["resource pack"],
+      "see": ["packFolder", "packZip"],
+      "since": "H006",
+      "sig": "cb8e108f1443"
+    },
+    {
+      "id": "packClose",
+      "tip": "Close the dialog: the pack in use stays in use",
+      "since": "H006",
+      "sig": "ab7e50cc1882"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "about": "The help of the report part of the Export dialog (js/app.js, renderReportPicker), every control of it. T044's choices of what the report covers and says (its kinds of entry, the list of entries, Choose all and Choose none, a summary or every detail, the kinds of information, the totals, Advanced and complete omission), written in B29 from the app's code (RS, reportSelection, renderReportPicker and its lines in js/app.js; model() and the pages in js/report.js) and held to what the app does by output/economy-handoffs/B29/checks/help-truth-picker.cjs. V016: the choices of how the report looks and prints (after Totals), written from lookOf, reportOpts and the picker's lines in js/app.js, graphic() in js/report.js, head() and the inks in js/reportcharts.js, and held to what the app does by output/economy-handoffs/B29/checks/help-truth.cjs. The code's figures are tokens: {code:cards-page} is Report.CARDS_PAGE, {code:reduced-at} is Report.REDUCED_AT. V015: the choice Export as, after the look (asOf, openReportWindow and printReport in js/app.js), held to what the app does by output/economy-handoffs/B29/checks/help-truth-v015.cjs. The results of all three: output/economy-handoffs/B29/help-truth.md.",
+  "entries": [
+    {
+      "id": "dlg.export.report.type.nation",
+      "tip": "Give the nations ticked in the list below a section of their own",
+      "what": "Ticked, each nation ticked in the list below has a section of its own in the report. Unticked, no nation has one, whatever the list says.",
+      "changes": "Only the report changes: the list keeps its ticks, and nothing on the map changes. Other sections may still name a nation where they mention it, as they name any entry left out.",
+      "good": "Its provinces, places and landmarks keep their own sections while their kinds stay ticked.",
+      "see": ["dlg.export.report.omit-all"],
+      "since": "V016",
+      "sig": "57643f0c346f"
+    },
+    {
+      "id": "dlg.export.report.type.province",
+      "tip": "Give the provinces ticked in the list below a section of their own",
+      "what": "Ticked, each province ticked in the list below has a section of its own in the report. Unticked, no province has one, whatever the list says.",
+      "changes": "Only the report changes: the list keeps its ticks, and nothing on the map changes. Other sections may still name a province where they mention it, as they name any entry left out.",
+      "good": "Its places and landmarks keep their own sections while their kinds stay ticked.",
+      "see": ["dlg.export.report.omit-all"],
+      "since": "V016",
+      "sig": "daf1a256662f"
+    },
+    {
+      "id": "dlg.export.report.type.settlement",
+      "tip": "Give the settlements ticked in the list below a section of their own",
+      "what": "Ticked, each settlement ticked in the list below has a section of its own in the report. Unticked, no settlement has one, whatever the list says.",
+      "changes": "Only the report changes: the list keeps its ticks, and nothing on the map changes. Other sections may still name a settlement where they mention it, as they name any entry left out.",
+      "good": "A nation's or a province's figures count only the places in the report. With settlements unticked they count none, unless Totals takes in the whole territory.",
+      "see": ["dlg.export.report.totals"],
+      "since": "V016",
+      "sig": "247ce752b7ef"
+    },
+    {
+      "id": "dlg.export.report.type.landmark",
+      "tip": "Give the landmarks ticked in the list below a section of their own",
+      "what": "Ticked, each landmark ticked in the list below has a section of its own in the report. Unticked, no landmark has one, whatever the list says.",
+      "changes": "Only the report changes: the list keeps its ticks, and nothing on the map changes. Other sections may still name a landmark where they mention it, as they name any entry left out.",
+      "good": "A landmark makes, needs and trades nothing, so no figure of the report changes with it.",
+      "see": ["dlg.export.report.omit-all"],
+      "since": "V016",
+      "sig": "07c9df84ce45"
+    },
+    {
+      "id": "dlg.export.report.entry.nation",
+      "tip": "Put this entry in the report, or leave it out",
+      "what": "Ticked, the entry has a section of its own in the report, while its kind stays ticked above. A nation's or a province's box ticks or unticks all it holds. A box with a dash holds some entries left out.",
+      "changes": "Only the report changes, and nothing on the map. An entry left out has no section, but other sections may still name it. A nation's or a province's figures count only its places in the report, unless Totals takes in the whole territory.",
+      "good": "A nation's or a province's list opens by its arrow, to choose its entries one by one. A place may stay in the report while you leave its nation out.",
+      "see": ["dlg.export.report.omit-all", "dlg.export.report.totals"],
+      "same": ["dlg.export.report.entry.province", "dlg.export.report.entry.settlement", "dlg.export.report.entry.landmark"],
+      "since": "V016",
+      "sig": "417f2d842273"
+    },
+    {
+      "id": "dlg.export.report.all",
+      "tip": "Tick every nation, province, settlement and landmark in the list",
+      "what": "Ticks every entry in the list below, so that each has a section of its own while its kind stays ticked.",
+      "changes": "Only the list's ticks change: the kinds of entry and of information stay as they are, and nothing on the map changes.",
+      "since": "V016",
+      "sig": "f7cb1c39512d"
+    },
+    {
+      "id": "dlg.export.report.none",
+      "tip": "Untick every entry in the list, to choose a few of them afresh",
+      "what": "Unticks every entry in the list below. Export then stays greyed until you tick at least one again, and the preview says so.",
+      "changes": "Only the list's ticks change: the kinds of entry and of information stay as they are, and nothing on the map changes.",
+      "good": "To report on a few entries, choose none, then tick the ones you want.",
+      "since": "V016",
+      "sig": "06df114e6ecf"
+    },
+    {
+      "id": "dlg.export.report.summary-or-every-detail",
+      "tip": "Say a summary of each entry, or every detail of it",
+      "what": "A summary gives the kinds of information ticked below, but for those marked (in detail). Every detail gives every kind ticked, those marked (in detail) too.",
+      "changes": "Only how much the report says changes: it holds the same entries either way, and nothing on the map changes.",
+      "good": "While A summary is chosen, the boxes marked (in detail) turn grey and keep their ticks for Every detail. In the graphic style Land and resources is not marked so: a graphic summary shows each nation's and province's land.",
+      "since": "V016",
+      "sig": "d97cb47b03cf"
+    },
+    {
+      "id": "dlg.export.report.cat.identity",
+      "tip": "Head each entry with its name, or with its kind and a number",
+      "what": "Ticked, its name heads each entry, in its section and in the contents. Unticked, its kind and a number head it, such as Nation 2 or Settlement 12.",
+      "changes": "Only the headings change: other sections still name an entry where they mention it, as a place's section names its nation. Nothing on the map changes.",
+      "since": "V016",
+      "sig": "813b6753c796"
+    },
+    {
+      "id": "dlg.export.report.cat.geography",
+      "tip": "Say where each entry lies: its position, its nation and its province",
+      "what": "Ticked, each entry's section says where it lies: its position on the map, the nation and province it lies in, and a nation's capital. The graphic style also says how dangerous it is where each place stands.",
+      "changes": "Only what the sections say changes: the report holds the same entries, and nothing on the map changes.",
+      "good": "Unticked, a landmark's or a ruin's section also leaves out the danger it brings to the places near it.",
+      "since": "V016",
+      "sig": "f5924ef82250"
+    },
+    {
+      "id": "dlg.export.report.cat.culture",
+      "tip": "Say the culture, alignment and advancement of each nation, province and place",
+      "what": "Ticked, the report gives each nation's culture, alignment and advancement. It gives a province's alignment and advancement, and a place's culture, its nation's, and its advancement.",
+      "changes": "Only what the sections say changes: nothing on the map changes.",
+      "good": "Alignment is good, neutral or evil, as a people is.",
+      "terms": ["culture", "advancement"],
+      "since": "V016",
+      "sig": "7ca42a25d4d1"
+    },
+    {
+      "id": "dlg.export.report.cat.policies",
+      "tip": "Say each nation's policy at home and abroad",
+      "what": "Ticked, each nation's section says its domestic and its foreign policy, such as agrarian at home and guardians abroad.",
+      "changes": "Only the nations' sections change: nothing on the map or in its trade changes.",
+      "good": "Provinces, places and landmarks have no policies of their own. Ticked or not, a place's reserve ideals still name its people's policy at home, in a report of every detail.",
+      "terms": ["policy"],
+      "since": "V016",
+      "sig": "f3ea76b49191"
+    },
+    {
+      "id": "dlg.export.report.cat.population",
+      "tip": "Say how many hands each nation, province and place has, and how many work",
+      "what": "Ticked, each nation's, province's and place's section says how many hands it has and how many are at work. A place's also says how many are without work, and the share short of food. The graphic style draws them as rings and ranks the places by hands.",
+      "changes": "Only what the sections say changes: the totals at the end keep their hands, and nothing on the map changes.",
+      "terms": ["hands"],
+      "since": "V016",
+      "sig": "db004fd8d231"
+    },
+    {
+      "id": "dlg.export.report.cat.kind",
+      "tip": "Say each place's kind and stage, and whether it is a capital",
+      "what": "Ticked, each place's section says its kind, such as a city or a farm, its stage, and whether it is a capital.",
+      "changes": "Only the places' sections change: nothing on the map changes.",
+      "good": "In the graphic style the map's drawing of a place needs its kind. Unticked, a place's head shows the line symbol of a settlement instead.",
+      "terms": ["stage"],
+      "see": ["dlg.export.report.head-pictures"],
+      "since": "V016",
+      "sig": "01684bda5369"
+    },
+    {
+      "id": "dlg.export.report.cat.production",
+      "tip": "Say what each nation, province and place makes, needs and has",
+      "what": "Ticked, each nation's, province's and place's section says what it makes, needs and has of each good, and what it goes short of. The graphic style draws them as bars.",
+      "changes": "Only what the sections say changes: the totals at the end keep their goods, and nothing on the map or in its trade changes.",
+      "since": "V016",
+      "sig": "4d880c5f470c"
+    },
+    {
+      "id": "dlg.export.report.cat.trade",
+      "tip": "Say whom each nation and place trades with, and in which goods",
+      "what": "Ticked, each nation's and place's section says whom it trades with: what it has from each partner, and what it sends to each. The graphic style draws them as bars and ranks the places by what they trade.",
+      "changes": "Only what the sections say changes: the trade itself stays as it is, and nothing on the map changes.",
+      "since": "V016",
+      "sig": "e3828ceee5e6"
+    },
+    {
+      "id": "dlg.export.report.cat.landmark",
+      "tip": "Say each landmark's kind and the land around it",
+      "what": "Ticked, each landmark's section says its kind, such as a battlefield, and the land around it.",
+      "changes": "Only the landmarks' sections change: nothing on the map changes.",
+      "good": "In the graphic style the map's drawing of a landmark needs its kind. Unticked, a landmark's head shows the line symbol of a landmark instead.",
+      "see": ["dlg.export.report.head-pictures"],
+      "since": "V016",
+      "sig": "c4caa4d64278"
+    },
+    {
+      "id": "dlg.export.report.cat.aptitudes",
+      "tip": "Say what each nation's people are apt at, in a report of every detail",
+      "what": "Ticked, each nation's section shows its people's aptitudes: how much of each good their hands make, against any people's hands. A report of every detail gives them; a summary does not.",
+      "changes": "Only the nations' sections change: nothing on the map changes.",
+      "terms": ["hands"],
+      "since": "V016",
+      "sig": "20e39b82c82d"
+    },
+    {
+      "id": "dlg.export.report.cat.relations",
+      "tip": "Say how each nation stands with the others, in a report of every detail",
+      "what": "Ticked, each nation's section says how it stands with each other nation, such as trading freely, plundering or keeping apart as strangers. A report of every detail gives them; a summary does not.",
+      "changes": "Only the nations' sections change: nothing on the map or in its trade changes.",
+      "since": "V016",
+      "sig": "fd84ab19b931"
+    },
+    {
+      "id": "dlg.export.report.cat.buildings",
+      "tip": "Show each place's buildings, in a report of every detail",
+      "what": "Ticked, each place's section shows its buildings: each kind with its level against its kind's cap, how many there are, the hands they want and their state. A report of every detail gives them; a summary does not.",
+      "changes": "Only the places' sections change: nothing on the map changes.",
+      "terms": ["cap", "hands"],
+      "see": ["dlg.export.report.cards-or-table"],
+      "since": "V016",
+      "sig": "d8626e30df3c"
+    },
+    {
+      "id": "dlg.export.report.cat.chains",
+      "tip": "Show each place's production chains, in a report of every detail",
+      "what": "Ticked, each place's section shows its production chains: each good it wins, takes, makes or has, and each work that stands there. The graphic style draws each chain as a flowchart. Two boxes open a chain: the Made box (goods the place made or won) above the Imported box (goods it brought from other places, for the chain's works or for its own needs). Two close it: the Kept box (goods it used or left, dotted where no one took them) above the Exported box (goods it sent away). A report of every detail gives them; a summary does not.",
+      "changes": "Only the places' sections change: nothing on the map changes.",
+      "good": "Repairs, fuel and services, such as the market or the shipyard, have no such boxes. Nor has a chain drawn for its store alone, which wins and works nothing at the place. In the Imported box, what the place brought for its own needs says so. A good split between two boxes shows its share in each, and an empty box shows a dash.",
+      "terms": ["made box", "imported box", "kept box", "exported box"],
+      "see": ["dlg.export.report.symbols"],
+      "since": "V016",
+      "sig": "e294ee13bbf4"
+    },
+    {
+      "id": "dlg.export.report.cat.terrain",
+      "tip": "Show the land of each nation and province, and the land within each place's reach",
+      "what": "Ticked, the graphic style shows each nation's and province's land, in a summary too. A pie gives its kinds of land by their shares of its area: the small ones stand together as other, named under the pie. Two bars set its ore richness and its fertility against the whole map's average, which is 100, and a word says how each compares. A report of every detail also shows the land within each place's reach, with its water and its ground.",
+      "changes": "Only the sections change: nothing on the map or in its trade changes.",
+      "good": "In the graphic style this box stays open while A summary is chosen, as its tick says whether a summary shows the land of the nations and provinces. In the plain style it turns grey in a summary and keeps its tick for Every detail. The plain style shows only the land within each place's reach, in every detail.",
+      "terms": ["ore richness", "fertility"],
+      "since": "V016",
+      "sig": "1b5828a8f6bb"
+    },
+    {
+      "id": "dlg.export.report.cat.reserves",
+      "tip": "Show each place's reserve ideals, in a report of every detail",
+      "what": "Ticked, each place's section shows its reserve ideals: how much of each good its people's policy would keep, and the room its stores have. A report of every detail gives them; a summary does not.",
+      "changes": "Only the places' sections change: nothing on the map changes.",
+      "good": "They are an ideal, never a stock: no season passes, so nothing builds up.",
+      "terms": ["policy"],
+      "since": "V016",
+      "sig": "477d37ad1640"
+    },
+    {
+      "id": "dlg.export.report.totals",
+      "tip": "Give totals of what is in the report, or also of the whole territory",
+      "what": "Of what is in the report sums the places in the report. Also of the whole territory adds totals of every place of the nations in the report, those left out too. Where no nation is in the report, it takes every place on the map.",
+      "changes": "Only the report changes: with the whole territory, a nation's and a province's own figures count all their places too. Nothing on the map changes.",
+      "good": "With Completely omit excluded entities ticked, the report gives no whole-territory totals, and says so.",
+      "see": ["dlg.export.report.omit-all"],
+      "since": "V016",
+      "sig": "857659241363"
+    },
+    {
+      "id": "dlg.export.report.style",
+      "tip": "Write the report as a graphic page of charts and symbols, or as plain tables",
+      "what": "Graphic writes the report with charts, symbols and cards, as the Trade window shows them, laid out for print. Plain writes it as tables of words and figures, for a screen reader, an archive or a cheap print.",
+      "changes": "Only the report changes; the map and its trade stay as they are. With Plain the choices of how the graphic page looks and prints are hidden, and kept for when you choose Graphic again.",
+      "good": "Graphic is the default. Either way the report holds the same entries, and it opens and prints in any browser without a connection.",
+      "since": "V016",
+      "sig": "d94fe7a72452"
+    },
+    {
+      "id": "dlg.export.report.symbols",
+      "tip": "Draw each building's symbol on its card and in the chains of making",
+      "what": "Ticked, each building's card shows its symbol, and a chain of making shows the symbol of each good and each work in it. Unticked, the report names them in words alone, and each step of a chain is an empty box with its name and main figure.",
+      "changes": "Only the report changes: every name stays where its symbol was. The pictures at the heads of the sheets, the charts and the marks in the contents stay as they are.",
+      "good": "The cover's note on how to read the report says when the report has no symbols.",
+      "since": "V016",
+      "sig": "32b5bf224b2e"
+    },
+    {
+      "id": "dlg.export.report.colours",
+      "tip": "Print the report in colour, or in black and white",
+      "what": "Colour keeps the colours of the Trade window, in inks chosen for print. Black and white draws the whole page in greys on a light page, on screen and in print.",
+      "changes": "Only the report's inks change: its charts, symbols and words stay the same, and nothing on the map changes.",
+      "good": "On a printer without colour, black and white prints the greys the report chose, not the printer's own.",
+      "since": "V016",
+      "sig": "ac744efac839"
+    },
+    {
+      "id": "dlg.export.report.cards-or-table",
+      "tip": "Show each place's buildings as cards, or in a compact table",
+      "what": "Cards show each kind of building with its symbol, its name, its level against its kind's cap, and its state. A place with more than {code:cards-page} kinds of building gets a compact table instead, so that its cards do not spill over a printed page. Always cards or Always a table treats every place alike.",
+      "changes": "Only the layout of the buildings changes: the report holds the same buildings, levels and states either way. Nothing on the map changes.",
+      "good": "In the table each kind of building has a row of its own, with its small symbol beside its name.",
+      "terms": ["cap"],
+      "since": "V016",
+      "sig": "f7ece91dc809"
+    },
+    {
+      "id": "dlg.export.report.head-pictures",
+      "tip": "Head each sheet with the map's own drawing of it, or with a symbol of its kind",
+      "what": "The map's drawing heads the sheet of each place and each landmark with the symbol the map draws for it. A symbol of its kind heads them with one line symbol for every place and one for every landmark.",
+      "changes": "Only the pictures at the heads of the sheets of places and landmarks change. The heads of nations and provinces stay as they are, and nothing on the map changes.",
+      "good": "A place's head shows the map's drawing only while Kind and stage stays ticked. A landmark's does so only while Landmarks: kind and surroundings stays ticked.",
+      "terms": ["stage"],
+      "see": ["dlg.export.report.cat.kind", "dlg.export.report.cat.landmark"],
+      "since": "V016",
+      "sig": "e5e52d46e243"
+    },
+    {
+      "id": "dlg.export.report.print-figures",
+      "tip": "Print the tables of exact figures that stand under the charts",
+      "what": "Under each chart the report keeps a table of the exact figures behind it, folded away. Ticked, the print shows these tables too; unticked, it prints the charts alone.",
+      "changes": "On screen the tables are under each chart either way, behind Exact figures; ticked, they stand open at first. Nothing on the map changes.",
+      "good": "The cover's note on how to read the report says whether it prints them.",
+      "since": "V016",
+      "sig": "985417a88dfb"
+    },
+    {
+      "id": "dlg.export.report.paper",
+      "tip": "Choose the paper the report prints on",
+      "what": "As the printer is set leaves the paper to the print dialog. A4 or Letter writes that paper into the report, so that a browser which follows it prints on that paper, and a PDF saved from it comes out on it.",
+      "changes": "Only the paper of the print changes: the layout holds on A4 and on Letter, and nothing on the map changes.",
+      "good": "Edge's own PDF writer keeps to the paper the report asks for. Mapster's checks test that writer, not the print dialog: before you save, look at the paper the dialog shows.",
+      "since": "V016",
+      "sig": "89fb420026fe"
+    },
+    {
+      "id": "dlg.export.report.new-pages",
+      "tip": "Choose which sheets start on a new printed page",
+      "what": "As the print length needs starts a new page for each nation, province and place in a full print, and for each nation and province in a shorter one. The other choices hold for every print; with Nothing, every sheet runs on under the one before.",
+      "changes": "Only where the printed pages break changes: every sheet is in the report either way, in the same order. Nothing on the map changes.",
+      "good": "Ruins and landmarks always run on under the sheet before them.",
+      "see": ["dlg.export.report.print-length"],
+      "since": "V016",
+      "sig": "291f2085cd32"
+    },
+    {
+      "id": "dlg.export.report.print-length",
+      "tip": "Print the report in full, or shorter on less paper",
+      "what": "Shorter prints each place's sheet on under the one before where more than a third of the page remains, and halves the gaps between its parts. It also prints side by side the parts that stand side by side on screen. As it needs prints shorter only where the report holds more than {code:reduced-at} places, ruins aside.",
+      "changes": "Only the layout of the print changes: a shorter print leaves nothing out, and nothing on the map changes.",
+      "good": "In a shorter print the places run on, unless you ask below for a new page for each place.",
+      "see": ["dlg.export.report.new-pages"],
+      "since": "V016",
+      "sig": "5e4ffc267f0c"
+    },
+    {
+      "id": "dlg.export.report.advanced",
+      "tip": "Show or hide the choice to name nowhere the entries left out",
+      "since": "V016",
+      "sig": "21354a08ea53"
+    },
+    {
+      "id": "dlg.export.report.omit-all",
+      "tip": "Name nowhere in the report the entries you leave out",
+      "what": "Ticked, no section names an entry you left out. The report sums what the entries in it trade with such an entry, good by good, as partners outside report scope.",
+      "changes": "Only the report changes: it gives no whole-territory totals, and a nation's or a province's figures count only its places in the report. Nothing on the map changes.",
+      "good": "Unticked, an entry left out has no section, but others still name it in plain words, without a link. The preview says which way the report is.",
+      "since": "V016",
+      "sig": "3469cdb5a548"
+    },
+    {
+      "id": "dlg.export.report.branch",
+      "tip": "Open or close this list of entries",
+      "since": "V016",
+      "sig": "81b213488d01"
+    },
+    {
+      "id": "dlg.export.report.export-as",
+      "tip": "Export the report as a page (an HTML file), or as a PDF by your browser's print dialog",
+      "what": "A page downloads the report as one HTML file, to open in any browser and print. A PDF opens the report in a window of its own, with your browser's print dialog on it. There, choose Save as PDF as the printer to save it as a PDF file.",
+      "changes": "Only the way Export gives you the report changes. The window holds the very page A page writes, so the PDF prints as that page prints, and takes the file's name as its title. The map and its trade do not change.",
+      "good": "The window stays open, to print the report again by Ctrl+P or by the graphic page's button Print or save as PDF. Reloading the window empties it, or, once you have followed a link of its contents, starts Mapster again in it: print from the window as it is, or export again. If your browser stops the window opening, Export downloads the page instead and says so. Mapster's checks print the window with Edge's own PDF writer, not the print dialog.",
+      "since": "V015",
+      "sig": "666d8070e37e"
+    }
+  ]
+}

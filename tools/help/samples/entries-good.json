@@ -1,0 +1,75 @@
+{
+  "about": "H001: sample entries that keep every rule of the contract (tools/help/schema.json) and of the writing (README.md), for real controls of tools/help/controls.json. node tools/help/check.cjs --test must find no error in them. Each was written from the app's own code and texts (the Elevation tool's hint, slopeInfo, the overlay's brush ring, doUndo and restore, updateExportInfo). They are samples, not yet the help: H002 writes the first real entries.",
+  "entries": [
+    {
+      "id": "tool.elev",
+      "tip": "Raise, lower or level the land where you paint",
+      "what": "Each stroke raises the land, lowers it or levels it to one height, as the choice above the brush says. Hold Shift to do the opposite for one stroke.",
+      "changes": "The heights of the land change, and rivers and roads follow them. The coast does not move: land never sinks below the sea, and only the Water brush floods it.",
+      "good": "Tick “Show the heights while shaping them” to see the heights in colour as you work.",
+      "terms": [],
+      "since": "H001",
+      "sig": "0d30616b7b85"
+    },
+    {
+      "id": "panel.tool.elev.slope",
+      "tip": "How the edge of each stroke meets the land around it",
+      "what": "At {min} a stroke ends in a sheer cliff. The higher you set it, the more of the brush slopes away; at {max} the slope runs from the middle of the brush to its edge.",
+      "changes": "It changes only the strokes you paint after it: land you have shaped stays as it is.",
+      "good": "The line under the slider says how wide the slope will be. The map draws a steep enough drop as a cliff: rivers fall over it, and no road climbs it.",
+      "since": "H001",
+      "sig": "92eb402ea793"
+    },
+    {
+      "id": "panel.tool.elev.brush-size",
+      "tip": "How big the brush is",
+      "what": "Sets the radius of the brush, from {min} to {max} map units. A ring around the pointer shows it on the map; with Elevation an inner ring shows where a stroke has its full effect.",
+      "changes": "Nothing on the map changes until you paint: it decides only how much each stroke covers.",
+      "good": "The [ and ] keys make the brush smaller and larger as you paint.",
+      "terms": ["map unit"],
+      "same": ["panel.tool.ashlands.brush-size", "panel.tool.blessed.brush-size", "panel.tool.cursed.brush-size", "panel.tool.desert.brush-size", "panel.tool.forest.brush-size", "panel.tool.glacier.brush-size", "panel.tool.hills.brush-size", "panel.tool.jungle.brush-size", "panel.tool.land.brush-size", "panel.tool.mountains.brush-size", "panel.tool.mushrooms.brush-size", "panel.tool.pines.brush-size", "panel.tool.plains.brush-size", "panel.tool.riches.brush-size", "panel.tool.swamp.brush-size", "panel.tool.tundra.brush-size", "panel.tool.water.brush-size"],
+      "since": "H001",
+      "sig": "30956e4699c1"
+    },
+    {
+      "id": "expW",
+      "tip": "How wide the PNG image is, in pixels",
+      "what": "Sets the width of the image, from {min} to {max} pixels. Its height follows the shape of the map, and the line under it says how large it prints.",
+      "changes": "It changes only the image you export: the map itself stays as it is.",
+      "good": "A very wide image may be too large for the browser to make: the line under the width then says so.",
+      "since": "H001",
+      "sig": "b67e69ded3d5"
+    },
+    {
+      "id": "btnUndo",
+      "tip": "Undo the last change (Ctrl+Z)",
+      "name": "Undo",
+      "what": "Takes back the last change you made to the map. Press it again to go further back, one change at a time.",
+      "changes": "The map goes back one change. The view does not move, and what you selected stays selected where it is still there.",
+      "good": "Redo brings back what you have undone, until you make a new change.",
+      "see": ["btnRedo"],
+      "since": "H001",
+      "sig": "b0f193dd7c19"
+    },
+    {
+      "id": "zoomFit",
+      "tip": "Fit the whole map in the window (0)",
+      "since": "H001",
+      "sig": "a5913c5d52e0"
+    },
+    {
+      "id": "panel.tab.trade",
+      "tip": "Show the trade of what you selected, and of the whole map",
+      "since": "H001",
+      "sig": "c2ced84db9e2"
+    },
+    {
+      "id": "dlg.export.report.print-length",
+      "tip": "Print the report in full, or shorter on less paper",
+      "what": "As it needs prints shorter only where the report holds more than {code:reduced-at} places, ruins aside.",
+      "changes": "Only the layout of the print changes: a shorter print leaves nothing out.",
+      "since": "V016",
+      "sig": "5e4ffc267f0c"
+    }
+  ]
+}

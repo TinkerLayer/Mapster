@@ -1,0 +1,415 @@
+{
+ "H01": [
+  "A few low huts of branches and hide huddle round a shared fire, where families sleep, cook and mend together.",
+  "Small cottages stand in a short line along a path, each with a door yard, a chimney and a patch of garden.",
+  "Lanes of timber houses form a whole quarter, with shared wells, workrooms on the ground floor and neighbours trading across the street.",
+  "Paved streets run between storeyed houses of timber and stone, with courtyards, side alleys and households of every trade living close together.",
+  "Street after street of tall, well-kept houses spreads across the district, with squares, gutters, lamps and wardens keeping the neighbourhoods in order."
+ ],
+ "H02": [
+  "A smoky hut of turf and wattle sits beside the plot, sheltering a farming family, its tools and a few hens.",
+  "A thatched cottage with a hearth room and a loft houses the farming household, with a lean-to for tools and seed.",
+  "A solid farmhouse with a kitchen, sleeping rooms and a yard lodges the family and the hired hands who work the surrounding land.",
+  "A broad hall of timber and stone stands at the heart of the estate, where the steward feeds labourers and keeps the season’s accounts.",
+  "A large manor house with wings, a gatehouse and service courts directs the whole estate, its stewards and servants busy from dawn to dusk."
+ ],
+ "H03": [
+  "Rows of rough field shelters stand in straight lines on cleared ground, where soldiers sleep on mats and stack their kit outside.",
+  "Simple timber huts with bunks and a stove each shelter a squad and its gear through bad weather.",
+  "A long timber hall holds rows of bunks, weapon racks and a mess table, with sergeants keeping the soldiers to a strict routine.",
+  "Stone blocks of quarters surround a parade yard, with separate rooms for officers, a mess hall and storerooms for kit and bedding.",
+  "A sprawling stone complex of dormitories, mess halls, washrooms and parade grounds houses a whole garrison under a tightly kept daily order."
+ ],
+ "H04": [
+  "A rough lean-to beside the path keeps rain off a lone sentry, who waits on a bench with a lantern and a horn.",
+  "A small hut with a hearth lets a handful of guards rest between watches, dry their cloaks and warm their hands.",
+  "A sturdy room by the gate holds bunks, a rack of spears and a duty board, with watches changing on a set rota.",
+  "Several stone chambers house the watch, its sergeant and its records, with a lock-up for anyone brought in overnight.",
+  "A sizeable stone residence lodges the whole watch and its captain, with drill space, stores, cells and a room for written reports."
+ ],
+ "H05": [
+  "Open-sided shelters near the holy site give travelling pilgrims a dry place to sleep, pray and share simple food.",
+  "A plain dormitory of straw pallets lodges novices, who rise together for prayer and keep the rooms swept and quiet.",
+  "Small cells line a covered walk round a quiet garden, each holding a narrow bed, a writing desk and a devotional niche.",
+  "A lodging range with a chapter room, refectory and many cells houses the community, which meets each day to read and decide.",
+  "Courts of cloisters, dormitories, guest houses and sickrooms form a walled precinct where a large religious community lives by a shared rule."
+ ],
+ "H06": [
+  "A simple roofed shelter by the road offers travellers a fire, a pot of stew and a place to sleep on the floor.",
+  "A small house brews its own ale and serves it at trestle tables, with the keeper’s family living in the rooms above.",
+  "A busy tavern with a common room, private rooms upstairs and a stable yard feeds locals and puts up passing travellers.",
+  "A large inn arranged round a yard changes horses, stores luggage and serves meals at all hours to coaches and caravans.",
+  "A great hostelry of halls, courtyards, guest wings and kitchens lodges crowds of merchants and travellers, with its staff working in shifts."
+ ],
+ "F01": [
+  "Small dug plots around the huts grow beans, roots and herbs, weeded and watered by hand with digging sticks and baskets.",
+  "Narrow strips of cleared land are turned with hoes and simple ploughs, divided by banks and shared among neighbouring families.",
+  "Open fields of grain stretch beyond the farm, ploughed by oxen, sown in turn and gathered at harvest by the whole household.",
+  "Hedged estate fields rotate crops and fallow under a steward’s plan, with gangs of labourers moving from ploughing to reaping.",
+  "A great patchwork of fields, orchards, ditches and lanes covers the land, worked by many teams under overseers following a careful rotation."
+ ],
+ "F02": [
+  "A rough patch of grass near the settlement feeds a few goats and sheep, watched over by a child with a stick.",
+  "Open grazing land is shared by the herd, moved between meadows by herders who bring the animals home at dusk.",
+  "Fenced paddocks are grazed in rotation, with water troughs, field shelters and herders who rest each field before the grass gives out.",
+  "Walled pastures keep breeding stock apart from the main herd, where keepers choose the best animals and tend the young through spring.",
+  "Vast managed rangelands with folds, drove roads, shearing pens and herders’ huts carry great flocks and herds through every season."
+ ],
+ "F03": [
+  "Fences of woven stakes across a shallow stream or shore trap fish at low water, emptied by hand each morning.",
+  "Small boats are drawn up on a beach where fishers mend nets, sort the catch and carry baskets up to the huts.",
+  "A timber wharf lets fishing boats tie up and unload, with drying racks, gutting tables and a shed for nets and lines.",
+  "A stone quay shelters a fleet of fishing boats, with net lofts, drying sheds and dealers buying the catch as it lands.",
+  "Quays, slipways, curing houses, ice houses and chandlers line the waterfront, where whole fleets land, cure and ship their catch daily."
+ ],
+ "F04": [
+  "A brush shelter on the edge of the wild lets a hunter rest overnight, with a fire ring and a rack for game.",
+  "A small hut stores snares, traps and pelts, where a trapper returns from checking lines in the woods to skin the catch.",
+  "A timber lodge houses a band of hunters, with kennels, a butchering shed and smoke racks for meat and hides.",
+  "A large hall gathers huntsmen, hounds and beaters, who range across the woods on organised drives and share out the game.",
+  "A great lodge with kennels, mews, stables, larders and keepers’ cottages manages the game of a wide stretch of country."
+ ],
+ "F05": [
+  "Woven baskets and clay bins sealed with lids keep the harvest dry beside the huts, guarded against mice and damp.",
+  "A raised timber store on posts keeps grain sacks off the ground, with a ladder door and a keeper who counts them.",
+  "A tall granary with ventilated bins, a hoist and a weighing floor stores the season’s grain under a watchful keeper.",
+  "A stone estate granary on piers holds bulk grain in bays, turned and aired by workers to keep it sound for years.",
+  "A walled cluster of stone granaries, tally offices and loading bays holds the reserve, with clerks recording every sack in and out."
+ ],
+ "F06": [
+  "A round stone quern is turned by hand at the doorstep, grinding each day’s grain into coarse, gritty flour.",
+  "A shed holds a larger pair of stones turned by an animal walking in circles, grinding for several households at once.",
+  "A mill driven by beasts, water or wind turns heavy stones, with a miller feeding grain from a hopper and bagging the flour.",
+  "A storeyed millhouse with several pairs of stones, hoists and sieves grinds and sorts flour by grade for the whole district.",
+  "A complex of mills, granaries and sifting floors runs many stones together, with millers, carters and clerks working in steady shifts."
+ ],
+ "F07": [
+  "Flat loaves bake on hot stones beside an open hearth, turned by hand as the household cooks its daily bread.",
+  "A small clay oven under a roofed shed bakes bread for neighbours, who bring their dough and collect it warm.",
+  "A bakehouse with a brick oven, kneading troughs and flour bins turns out batches of loaves every morning before dawn.",
+  "A large communal bakery fires several ovens at once, with bakers, apprentices and carriers supplying bread across the settlement.",
+  "A great bakery of ovens, proving rooms, flour lofts and loading doors bakes bread around the clock for a whole city."
+ ],
+ "F08": [
+  "A ring of stones around an open fire holds a hanging pot, where the day’s food is boiled and shared out.",
+  "A roofed hearth with a smoke hole keeps cooking dry in bad weather, with pots, spits and a store of kindling nearby.",
+  "A cookhouse with a chimney, ovens and work tables prepares meals for many families, with cooks working in turns.",
+  "A communal kitchen with several hearths, larders and a scullery feeds a whole quarter, its cooks led by a head cook.",
+  "A great kitchen complex of ranges, larders, sculleries and serving halls prepares meals in vast quantities for barracks, halls and hostels."
+ ],
+ "F09": [
+  "Wooden racks in the sun and wind dry strips of meat, fish and fruit, turned often and covered when rain comes.",
+  "A low shed fills with slow smoke from a smouldering fire, curing meat and fish hung in rows from the rafters.",
+  "A smokehouse beside a cool cellar cures meat and fish, with iron hooks, drying racks and shelves of sealed jars.",
+  "A provision house smokes, dries and packs food into barrels, with coopers and clerks preparing stores for the lean months.",
+  "A walled complex of smokehouses, drying halls, cool cellars and barrel stores keeps large reserves of preserved food ready for siege or famine."
+ ],
+ "F10": [
+  "A fence of stakes and brush pens the animals at night, keeping them safe from wolves and from straying.",
+  "A low byre of timber and thatch shelters cattle through winter, with stalls, a hay loft and a muck heap outside.",
+  "A large barn stores hay and straw above and houses animals below, with a threshing floor between wide double doors.",
+  "Several estate barns surround a farmyard, keeping cattle, sheep and horses apart, with lofts, cart sheds and a dung yard.",
+  "A walled livestock court of barns, stalls, calving pens and fodder stores keeps large herds housed and tended through every season."
+ ],
+ "F11": [
+  "A small shed keeps milk cool in clay pots after milking, where it sours into curds and simple soft cheese.",
+  "A dairy hut with a stone floor and shelves holds churns and pans, where butter is churned by hand each morning.",
+  "A cool dairy with running water, presses and skimming pans turns the herd’s milk into butter, cream and cheese each day.",
+  "A cheese house ripens rows of wheels on wooden shelves, turned and washed by dairy workers in cool, damp rooms.",
+  "A dairy complex of milking parlours, churning rooms, presses and ripening cellars handles the milk of many herds with a large staff."
+ ],
+ "R01": [
+  "A lean-to of branches in the woods lets a woodcutter rest beside felled trees, with an axe and a sharpening stone.",
+  "A camp of rough huts and saw-horses sits in a clearing, where gangs fell trees and drag logs out with oxen.",
+  "A lodge of foresters oversees the woods, marking trees for felling, replanting clearings and keeping tracks open for hauling.",
+  "A managed camp fells and replants by plan, with saw benches, skid roads, stables for draught animals and stores of tools.",
+  "Camps, nurseries, timber slides and loading yards manage a whole woodland, sending steady loads of timber down to the settlements."
+ ],
+ "R02": [
+  "A log is braced on trestles or over a dug pit, wherever the ground allows, and two sawyers pull a long saw through it by hand.",
+  "A roofed shed covers the sawing place and its trestles, letting sawyers cut planks and beams in any weather.",
+  "Frame saws, log ramps and stacking ground fill a busy mill that cuts beams and boards for builders all year round.",
+  "Blades driven by water or animals cut heavy logs steadily, with crews rolling timber in and carrying planks out.",
+  "A large timber mill of powered saws, planing floors, drying stacks and loading yards cuts every size of beam and board."
+ ],
+ "R03": [
+  "Felled logs lie stacked on bearers off the ground, bark side up, to keep them from rotting before use.",
+  "Open timber racks hold poles and planks apart so air can pass, with a roof of bark to shed the rain.",
+  "A fenced yard sorts timber by size and kind, with stacks, racks and a keeper who issues wood to builders.",
+  "Long open-sided sheds season timber slowly under cover, stickered and turned so that beams dry straight and sound.",
+  "A great depot of seasoning sheds, sorting yards and loading bays stores vast stocks of timber for shipyards and builders."
+ ],
+ "R04": [
+  "Wood is stacked and covered with earth in a low mound, smouldering for days under a burner’s watchful eye.",
+  "A larger covered clamp of carefully stacked billets burns slowly, tended day and night by burners sealing every gap.",
+  "Rows of turf-covered pits are worked by a crew of burners in shifts, with stacked billets, sacks, rakes and a hut close by.",
+  "A row of brick kilns burns charcoal in batches, with workers loading, sealing, cooling and bagging the black lumps.",
+  "Rows of kilns, wood stacks, cooling floors and sack stores turn great loads of timber into fuel for the forges."
+ ],
+ "R05": [
+  "Loose stones are gathered from a shallow pit and a stream bed, then carried away in baskets for walls and hearths.",
+  "A small pit cuts into the rock face, where workers prise out blocks with wedges, picks and crowbars.",
+  "An open quarry cuts stone in blocks with wedges and picks, lifted by sheerlegs and dragged off on sledges.",
+  "Level ledges step down the hillside in a benched quarry, with cranes, ramps and crews splitting stone to measure.",
+  "Deep benches, cranes, haul roads and workers’ huts fill a vast quarry that cuts huge quantities of stone for walls and towers."
+ ],
+ "R06": [
+  "A flat stone bench serves a lone mason, who shapes rough blocks with a hammer and chisel in the open.",
+  "A shed keeps tools, templates and half-dressed stones under cover, with a master mason and an apprentice at work.",
+  "A mason’s yard dresses blocks, carves mouldings and cuts steps, with masons working at stone benches around a central stack.",
+  "Stone works saw, dress and carve stone in bulk, with lifting gear, drawing floors and gangs of skilled carvers.",
+  "Vast masonry works shape stone for walls, towers and halls on a grand scale, with sawing sheds, carving lofts and loading quays."
+ ],
+ "R07": [
+  "Limestone is burned in a shallow pit under a wood fire, then slaked with water into rough, crumbly lime.",
+  "A small stone kiln burns limestone in batches, with workers feeding fuel from the top and raking lime from the base.",
+  "A lime yard with a kiln, slaking pits and covered stores mixes mortar and plaster for local builders.",
+  "A row of kilns burns limestone day and night, with workers stacking stone, stoking fires and drawing quicklime in turns.",
+  "Kilns, slaking tanks, mixing floors and carts crowd a large works that supplies lime and mortar to every building site nearby."
+ ],
+ "R08": [
+  "Shallow trenches and pits scrape ore from the surface, dug out with picks and carried off in baskets.",
+  "A short tunnel follows a vein into the hillside, propped with timber and lit by smoky oil lamps.",
+  "A vertical shaft with a windlass reaches the ore below, where miners cut galleries and haul up loaded buckets.",
+  "Deep workings run many galleries and shafts, with pumps, air passages, timbering and crews working underground in shifts.",
+  "A great mining complex of shafts, adits, engine houses, spoil heaps and miners’ rows works ore from many levels at once."
+ ],
+ "R09": [
+  "Workers pick through a heap of dug rock by hand, sorting good ore from waste into separate piles.",
+  "A roofed shed keeps sorted ore dry, where it is broken with hammers into pieces fit for smelting.",
+  "A yard of troughs, hammers and stockpiles crushes, washes and sorts ore by grade before it goes to the furnace.",
+  "Heavy stamping hammers crush ore and washing channels carry off waste, leaving the metal-rich grains behind.",
+  "A large complex of stamp mills, washing floors, roasting beds and stores readies ore for the furnaces in bulk."
+ ],
+ "R10": [
+  "A small clay-lined hearth heats ore and charcoal to a fierce glow, leaving a spongy lump of iron to beat out.",
+  "A low clay furnace stands in a shallow pit, its fire roused hard while smiths hammer the slag out of the glowing bloom.",
+  "A bloomery shelters several furnaces, where workers charge ore and charcoal, tend the draught and draw out spongy iron blooms.",
+  "A furnace hall runs tall shaft furnaces on a strong and steady draught, tapping iron and slag in regular cycles.",
+  "Great smelting works of blast furnaces, charging platforms, casting floors and slag heaps produce iron day and night."
+ ],
+ "M01": [
+  "A corner of the home holds a drop spindle and distaff, where fibre is spun into thread by hand between chores.",
+  "A shed stores fleeces and raw fibre, where workers wash, card and comb it before spinning it into yarn.",
+  "A spinning house is lined with wheels, where spinners turn prepared fibre into even yarn for the weavers.",
+  "A long hall holds many wheels in rows, with carders, combers and spinners working through the day under a master.",
+  "Large works wash, card, comb and spin fibre in bulk, with water-driven machines and full stores of finished yarn."
+ ],
+ "M02": [
+  "Hides are stretched on wooden frames and scraped clean, then dried in the sun and rubbed with fat.",
+  "A curing shed holds hides soaking in pits of bark liquor, turned by hand over many weeks.",
+  "A tannery with soaking pits, scraping beams and drying lofts turns raw hides into tough, supple leather.",
+  "A leather yard soaks, tans and curries hides in many pits, with cutters shaping straps, boots and harness.",
+  "Tanning pits, drying lofts, cutting rooms and stitching benches fill large works that turn great numbers of hides into finished goods."
+ ],
+ "M03": [
+  "A simple loom propped against the house wall weaves narrow cloth, worked by family members in spare hours.",
+  "A small hut houses a weaver and a few looms, turning yarn into plain cloth for the neighbours.",
+  "Several looms stand in a loom house, where weavers produce lengths of cloth in set patterns and widths.",
+  "A weaving hall runs rows of broad looms, with weavers, warpers and menders supervised by a master weaver.",
+  "Loom halls, warping rooms, fulling mills and cloth stores make up textile works that weave cloth in great quantities."
+ ],
+ "M04": [
+  "An open hearth with a stone anvil and hand bellows lets a smith shape simple tools and mend broken blades.",
+  "A roofed shed shelters the forge and anvil, where a smith and a helper make hooks, knives and hinges.",
+  "A smithy with a proper forge, bellows and quenching trough makes and mends tools for the whole settlement.",
+  "A forge hall runs several hearths and anvils at once, with smiths, strikers and apprentices making tools to order.",
+  "Forges, trip-hammers, grinding wheels and finishing benches fill toolmaking works that turn out tools in great quantities for every trade."
+ ],
+ "M05": [
+  "A sturdy bench beside the hearth holds the tools for shaping spearheads and arrowheads, worked by a lone smith.",
+  "A small shed houses a weapon smith who forges blades and spearheads and fits them to shafts and hilts.",
+  "A workshop forges blades, shapes shields and assembles armour, with racks of finished weapons lining the walls.",
+  "Many hearths burn in an arms forge, with smiths, armourers and fletchers each making their part of a fighter’s kit.",
+  "A manufactory of forges, grinding halls, fitting rooms and proving yards produces weapons and armour for whole armies."
+ ],
+ "M06": [
+  "A bench beneath an awning holds fine tools, where a crafter carves, sews or works small pieces of metal.",
+  "A craft hut shelters a few artisans making ornaments, vessels and small goods to order for neighbours.",
+  "A row of workshops houses carvers, joiners and metalworkers, each with a bench, tools and a small shop front.",
+  "An artisan court gathers many workshops round a yard, where masters, journeymen and apprentices make goods of every kind.",
+  "Workshops, joinery rooms, polishing rooms and showrooms form a large manufactory producing fine goods of steady quality in large quantities."
+ ],
+ "M07": [
+  "A cluttered bench holds gears, springs and levers, where a lone tinkerer assembles small mechanical devices by hand.",
+  "A shed fits together frames, wheels and shafts, with craftworkers building simple machines piece by piece.",
+  "An engine workshop builds pumps, hoists and lifting gear, with lathes, a forge and fitting benches.",
+  "A high engine hall assembles large machines on its floor, with cranes, lathes and teams of fitters and engineers.",
+  "Foundries, machine shops, assembly halls and test yards make up vast works that build large engines and complex machinery."
+ ],
+ "M08": [
+  "A mending bench holds simple tools for fixing handles, patching pots and sharpening dull edges.",
+  "A repair shed takes in broken tools, carts and gear, where a handy worker mends them to order.",
+  "A repair shop with a forge and woodworking benches fixes tools, wheels and harness for the whole settlement.",
+  "A service yard repairs carts, wagons, tools and machines, with smiths, wheelwrights and joiners working side by side.",
+  "Forges, joiners’ shops, wheelwrights’ yards and machine benches fill large works that keep every tool, cart and engine in working order."
+ ],
+ "M09": [
+  "A corner of the home with needle, thread and shears lets the household cut and stitch its own clothing.",
+  "A tailor’s hut measures, cuts and sews clothes for neighbours, with bolts of cloth stacked on shelves.",
+  "A shop of cutting tables, pressing irons and busy apprentices makes clothing and canvas to order.",
+  "A clothing hall employs many tailors and seamstresses who sew garments, sails and tents in bulk.",
+  "Cutting rooms, sewing halls and stores make up large works that produce uniforms, sails and garments in great quantities."
+ ],
+ "M10": [
+  "Pots of plant dye simmer over an open fire, where cloth and yarn are soaked and then hung up to dry.",
+  "A dye shed holds vats and drying lines, with a dyer mixing colours from roots, bark and berries.",
+  "A dye house runs heated vats, rinsing troughs and drying racks, colouring cloth and yarn to order.",
+  "A dye yard dyes and finishes cloth in quantity, with mordant baths, fulling stocks and long drying frames.",
+  "Vat halls, rinsing channels, tenter fields and pressing rooms form large works that colour and finish cloth in bulk."
+ ],
+ "C01": [
+  "An open patch of ground serves as the meeting place, where people barter goods laid out on mats and hides.",
+  "Rows of stalls with awnings line a lane, where traders sell food, tools and cloth on market days.",
+  "A paved square surrounded by shops and stalls holds regular markets, with public weights, measures and a market keeper.",
+  "A covered hall shelters traders all year, with permanent stalls, storerooms and officials checking weights and measures.",
+  "Halls, arcades, warehouses and counting rooms form a great exchange that gathers merchants from far away to trade in bulk."
+ ],
+ "C02": [
+  "A seat beneath a tree or beside the fire lets the headman hear disputes and settle matters in the open.",
+  "A council room holds a long table where elders meet to discuss affairs and keep simple records.",
+  "A court hall hears cases and keeps records, with a judge’s bench, clerks’ desks and a public gallery.",
+  "An administrative court houses judges, clerks and officials who handle law, taxes and records for the surrounding region.",
+  "Courts, offices, archives and audience halls make up a grand chancery that governs a realm through ranks of officials and scribes."
+ ],
+ "C03": [
+  "A sacred stone, tree or spring marks the holy place, where people leave offerings and pray in the open air.",
+  "A small shrine with an altar and a roof shelters sacred objects, tended by a keeper who leads simple rites.",
+  "A sanctuary with an inner chamber and a courtyard hosts regular ceremonies, served by priests and attendants.",
+  "A large temple hall holds worshippers in great numbers, with altars, side chapels and a resident staff of priests.",
+  "Halls, courts, towers and dwellings form a great sanctuary that draws pilgrims from afar to grand ceremonies and festivals."
+ ],
+ "C04": [
+  "Crafters of the same trade meet around a fire to share skills, settle prices and train the young.",
+  "A craft lodge gives the trade a meeting room, a tool chest and a place to examine apprentices.",
+  "A guildhall hosts meetings, feasts and records, where masters set standards and judge the work of candidates.",
+  "A guild court gathers several trades round a yard, with halls, schools and offices for each craft.",
+  "Halls, schools, archives and banqueting rooms fill a great guild house that governs the trades of a whole city."
+ ],
+ "C05": [
+  "Goods are piled under hides or a rough roof, guarded against rain, vermin and theft by their owners.",
+  "A store shed keeps sacks, barrels and crates dry, with a keeper who notes what comes and goes.",
+  "A warehouse of solid walls holds goods in bays, with hoists, scales and clerks recording the stock.",
+  "A storehouse court surrounds a yard with warehouses, loading doors and offices for merchants and clerks.",
+  "Many storehouses, yards and counting houses form a warehouse district that stores goods in bulk for a great centre of trade."
+ ],
+ "C06": [
+  "A cleared patch of ground beside the track lets carts and pack animals stop, load and unload.",
+  "A roofed cart shelter keeps wagons and loads dry, with a hitching rail and a water trough outside.",
+  "A freight yard handles carts and wagons, with loading docks, scales and stables for draught animals.",
+  "A caravan court surrounds a yard with stables, storerooms and lodgings for drivers and travelling merchants.",
+  "Yards, sheds, stables and offices make up a large depot that handles caravans and wagon trains of every size."
+ ],
+ "C07": [
+  "Boats are pulled up on a beach to be patched, caulked and mended by their owners between voyages.",
+  "A boat shed shelters a hull under construction, with boatbuilders shaping planks and ribs by hand.",
+  "A boat yard builds and repairs vessels on slipways, with saw sheds, steam boxes and a rope walk beside the water.",
+  "A shipyard with several slipways builds seagoing ships, with shipwrights, riggers and caulkers busy on every hull.",
+  "Dry docks, slipways, rope walks and sail lofts form great shipworks that build and fit out large ships in numbers."
+ ],
+ "C08": [
+  "A wooden chest holds tallies, tokens and scrolls, kept safe by the elder who knows their meaning.",
+  "A scribe’s room holds a desk, ink and shelves of records, where a scribe writes letters and copies accounts.",
+  "An archive keeps shelves of records and books, with keepers who catalogue them and fetch them for readers.",
+  "A library and school teaches pupils and keeps growing collections, with masters, copyists and quiet reading rooms.",
+  "Libraries, lecture halls and lodgings form a great seat of learning that teaches scholars and preserves knowledge for generations."
+ ],
+ "C09": [
+  "A simple shelter lets a healer tend the sick and injured with herbs, poultices and rest.",
+  "A herbalist’s hut stores dried plants and remedies, where a healer treats wounds and fevers by the hearth.",
+  "An infirmary with beds, a dispensary and a garden of healing plants cares for the sick and injured.",
+  "A healing house with wards, bathing rooms and a surgery treats patients under the care of skilled healers.",
+  "Wards, surgeries, dispensaries and gardens form a hospital complex that cares for many patients with a trained staff."
+ ],
+ "U01": [
+  "A spring or stream bank is cleared and lined with stones so that people can draw clean water by hand.",
+  "A stone-lined well with a bucket and windlass gives the settlement fresh water all through the year.",
+  "A wellhouse or cistern stores water under cover, with pipes or channels leading to public troughs.",
+  "Channels and pipes carry water from distribution works to fountains and cisterns across the settlement.",
+  "Aqueducts, reservoirs, pumps and fountains form great waterworks that supply clean water to every quarter."
+ ],
+ "U02": [
+  "A trench dug well away from the huts serves as the latrine, covered over with earth when full.",
+  "Covered latrines with wooden seats and deep pits keep waste away from the homes and the water.",
+  "A drainage yard collects and channels waste and rainwater, with lined ditches and soakaways.",
+  "Drains run beneath the streets, kept clear by workers who rake out silt and keep them flowing.",
+  "Sewers, settling ponds and cleaning crews form sanitation works that keep a whole city clean and healthy."
+ ],
+ "U03": [
+  "A stack of firewood beside the huts dries in the open air, ready to be carried to the hearth.",
+  "A covered woodpile keeps firewood dry under a sloping roof, stacked in neat rows against a wall.",
+  "A fuel shed stores wood and charcoal in bays, with a keeper who hands out fuel to each household.",
+  "A fuel yard holds stacks of wood, charcoal and peat, with carts delivering loads across the settlement.",
+  "Sheds, yards and carts make up a large fuel depot that stores and hands out fuel for every hearth and forge of the place."
+ ],
+ "U04": [
+  "Tubs of water and buckets stand ready by the houses, for anyone to grab when fire breaks out.",
+  "A shed holds hooks, ladders and buckets, with neighbours trained to fight fires together as a team.",
+  "A watch house keeps a lookout over the roofs and stores equipment, with watchmen ready to raise the alarm.",
+  "A brigade yard holds pumps, carts and gear, with firefighters on duty day and night.",
+  "Stations, lookouts, pumps and trained crews form a fire service complex that protects every quarter."
+ ],
+ "D01": [
+  "Sharpened stakes are driven into the ground at an angle, slowing raiders and keeping wild animals out.",
+  "A stockade of upright logs encloses the settlement, with a walkway behind it for defenders.",
+  "A reinforced wall of earth and timber surrounds the settlement, with a deep ditch dug outside.",
+  "A stone curtain wall encircles the settlement, with a walkway, battlements and towers at intervals.",
+  "Thick walls, towers, ditches and outworks form a great fortified ring that guards all within it."
+ ],
+ "D02": [
+  "A gap in the defences is watched by a guard who stops strangers and asks their business.",
+  "A gate of heavy timbers in the stockade swings shut at night and is barred from inside.",
+  "A gatehouse with flanking towers, heavy doors and a guardroom controls who comes and goes.",
+  "A fortified gatehouse with a portcullis, murder holes and a drawbridge holds the entrance against attack.",
+  "Towers, barbicans and a series of gates form a great gate complex that guards the main approach."
+ ],
+ "D03": [
+  "A raised timber platform behind the wall lets defenders shoot over it at approaching attackers.",
+  "A timber strongpoint stands at a corner of the stockade, holding archers and supplies for a fight.",
+  "Defended ramparts of earth and timber carry fighting platforms all along the length of the wall.",
+  "Towers project from the curtain wall at intervals, giving defenders flanking shots along its face.",
+  "Angled strongpoints, engine platforms and covered ways form a bastion complex that commands every approach."
+ ],
+ "D04": [
+  "A post on a hilltop or in a tall tree gives a lookout a clear view of the approaches.",
+  "A raised timber platform lets watchers see far across the land, with a horn to give warning.",
+  "A tall watchtower of timber or stone stands above the settlement, manned day and night by sentries.",
+  "A signal tower carries beacons and flags to pass warnings quickly to other towers within sight.",
+  "Towers and beacons form a lookout network across the land, passing messages swiftly from post to post."
+ ],
+ "D05": [
+  "A clearing outside the settlement is where fighters gather to practise with spears, clubs and bows.",
+  "A drill yard with targets and posts lets soldiers practise moves and formations under a drillmaster.",
+  "Training grounds with archery ranges, fighting rings and obstacle courses keep troops ready for battle.",
+  "Exercise courts with arenas, ranges and covered halls train soldiers in every arm and in all weathers.",
+  "Schools, ranges and parade fields form a military academy that trains officers and soldiers in large numbers."
+ ],
+ "D06": [
+  "A wooden chest holds spare spears, bows and arrows ready to hand out to the defenders.",
+  "A small store with racks keeps weapons dry, counted and locked away until needed.",
+  "An arms store holds weapons, armour and missiles in bays, guarded and checked by a keeper.",
+  "An arsenal keeps arms for a whole garrison, with storerooms, small workshops and a standing guard.",
+  "Magazines, workshops and yards form a great arsenal that holds and issues arms for whole armies."
+ ],
+ "D07": [
+  "Ropes stretched between posts hold mounts and pack animals in the open, with hay and water nearby.",
+  "Simple shelters of timber and thatch protect mounts from the weather, with feed troughs along the back.",
+  "Stables with stalls, a hayloft and a tack room house mounts, tended by grooms and stable hands.",
+  "A remount yard breeds, trains and replaces mounts for the troops, with paddocks and a farrier’s forge.",
+  "Stables, paddocks, arenas and smithies form a large complex that breeds and trains mounts in great numbers."
+ ],
+ "D08": [
+  "Leaders gather round a fire in the open to plan the day and give orders to the fighters.",
+  "A covered command post holds maps and a table, with messengers waiting to carry orders out to the troops.",
+  "A command lodge houses the commander, the staff and the records of the garrison.",
+  "A garrison hall with offices and map rooms directs the troops, with clerks and runners always on hand.",
+  "Halls, offices, map rooms and courtyards form a headquarters that commands the forces of a whole region."
+ ],
+ "D09": [
+  "A rough bench is where ladders, hooks and simple siege tools are made and mended for an assault.",
+  "A shed in the field builds battering rams and small throwing engines from timber and rope.",
+  "A siege yard builds and stores siege engines, towers and rams, with carpenters and smiths at work.",
+  "A siege workshop designs and builds large engines, with skilled engineers drawing plans and testing models.",
+  "Workshops, timber yards and testing grounds form military engineering works that build siege engines, bridges and fortifications."
+ ]
+}

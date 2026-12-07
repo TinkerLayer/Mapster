@@ -1,0 +1,448 @@
+:root {
+  --bg: #1d1b19; --panel: #262320; --panel2: #2f2b27; --line: #3b3631; --text: #ebe3d5; --muted: #a39785;
+  --accent: #d4a553; --accent2: #e8c27a; --sel: #4a3d27;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif; overflow: hidden; }
+#app { --toolw: 138px; --panelw: 290px; display: grid; grid-template-columns: var(--toolw) 1fr var(--panelw); grid-template-rows: 50px 1fr; height: 100vh; }
+
+#topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.brand { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-size: 20px; font-weight: 600; color: var(--accent2); display: flex; align-items: center; gap: 8px; margin-right: 8px; }
+.group { display: flex; gap: 4px; align-items: center; }
+.spacer { flex: 1; }
+.zoom span { min-width: 48px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+button:hover { background: #3a352f; }
+button:disabled { opacity: .35; cursor: default; }
+button.primary { background: var(--accent); color: #1d1b19; border-color: var(--accent); font-weight: 600; }
+button.primary:hover { background: var(--accent2); }
+button.danger { color: #f0a8a0; border-color: #5a3a35; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+#tools { background: var(--panel); border-right: 1px solid var(--line); padding: 6px; overflow-y: auto; overflow-x: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; align-content: start; }
+#tools .grp { grid-column: 1 / -1; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 8px 3px 1px; }
+.tool { flex-direction: column; padding: 6px 1px 4px; gap: 2px; font-size: 10.5px; min-width: 0; background: transparent; border-color: transparent; color: #d7cfc1; }
+.tool svg { width: 22px; height: 22px; flex: none; }
+.tool span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool.active { background: var(--sel); border-color: var(--accent); color: var(--accent2); }
+/* When the window is too short to show every tool, the toolbar drops its labels (and then adds a column). */
+#app.tools-icons { --toolw: 88px; }
+#app.tools-3 { --toolw: 124px; }
+.tools-icons .tool span { display: none; }
+.tools-icons #tools .grp { font-size: 0; margin: 4px 0; border-top: 1px solid var(--line); }
+.tools-3 #tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+#stage { position: relative; overflow: hidden; background: #2a2724; }
+#stage canvas { position: absolute; left: 0; top: 0; }
+#overlay { touch-action: none; }
+#hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(22, 20, 18, .85); padding: 7px 14px; border-radius: 18px; color: #e9e1d3; font-size: 12px; pointer-events: none; max-width: 86%; text-align: center; }
+#toast { position: absolute; left: 50%; top: 14px; transform: translate(-50%, -8px); background: #3b3024; border: 1px solid var(--accent); padding: 8px 16px; border-radius: 8px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+
+#panel { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; scroll-padding-top: 48px; }
+#panel:focus { outline: none; }
+/* (the first stop of the keyboard: to the side panel, seen only while it has the focus) */
+.skip { position: absolute; left: 8px; top: -60px; z-index: 20; background: var(--accent); color: #1d1b19; padding: 6px 12px; border-radius: 2px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 8px; }
+/* the Trade tab's wide panel (repair T009.R01): the map makes room for it on a wide window */
+@media (min-width: 1101px) { #app.trade-wide { --panelw: clamp(480px, 38vw, 720px); } }
+@media (min-width: 761px) and (max-width: 1100px) { #app.trade-wide { --panelw: clamp(330px, 40vw, 440px); } }
+.tabs { display: flex; gap: 4px; padding: 8px 10px 0; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); z-index: 2; }
+.tabs button { flex: 1 1 auto; border-bottom: 0; border-radius: 5px 5px 0 0; padding: 6px 8px; font-size: 12px; white-space: nowrap; }
+.tabs button.on { background: var(--sel); border-color: var(--accent); color: var(--accent2); }
+.sec { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+/* (the headings of every tab in the lettering of the map's labels, as the Trade tab's: repair T009.R01) */
+.sec > h3 { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: .05em; font-size: 14.5px; font-weight: 600; color: var(--accent2); display: flex; align-items: baseline; gap: 8px; margin: 0 0 7px; }
+.sec > h3::after { content: ""; flex: 1; align-self: center; height: 1px; background: linear-gradient(90deg, rgba(212, 165, 83, .6), rgba(212, 165, 83, 0)); }
+.hint { color: var(--muted); margin: 0 0 8px; font-size: 12px; }
+.ctl { display: block; margin: 10px 0; }
+.ctl .row { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.row.sub { color: var(--muted); font-size: 12px; margin: 10px 0 2px; }
+.val { color: var(--text); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; }
+input[type=text], input[type=number], select { width: 100%; background: #1b1917; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; }
+select:disabled { opacity: .55; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.seg button { flex: 1 1 auto; padding: 5px 7px; font-size: 12px; }
+.seg button.on { background: var(--sel); border-color: var(--accent); color: var(--accent2); }
+.seg button.is { border-color: var(--accent); border-style: dashed; color: var(--accent2); } /* what "Auto" comes to */
+.check { display: flex; gap: 8px; align-items: center; margin: 8px 0; cursor: pointer; }
+.check input { accent-color: var(--accent); }
+.textrow { display: flex; gap: 6px; }
+.textrow input { flex: 1; min-width: 0; }
+.textrow button { padding: 4px 8px; }
+.stats { color: var(--muted); font-size: 11.5px; }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 8px; }
+.tags .row.sub { margin: 0 4px 0 0; }
+.chip { padding: 3px 9px; font-size: 11.5px; border-radius: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+.chip.cap { color: var(--accent2); border-color: var(--accent); background: var(--sel); cursor: default; }
+.chip.force { border-color: #c9584a; } /* what is taken by force: plunder, tribute */
+.tags div.row.sub { flex-basis: 100%; white-space: normal; font-size: 11.5px; color: var(--muted); margin: 0 0 2px; }
+canvas.preview { display: block; width: 100%; height: auto; margin: 2px 0 8px; border: 1px solid var(--line); border-radius: 6px; }
+/* goods and trade: a good with what a place makes and needs of it, and a table of the goods of the map */
+.good { margin: 9px 0 2px; }
+.good .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; color: var(--muted); }
+/* (a long name, as a building's can be, runs on to a second line, under its first word and not under its dot) */
+.good .row b { color: var(--text); font-weight: 600; min-width: 0; padding-left: 17px; text-indent: -17px; }
+.good .row span { text-align: right; }
+.good .tags { margin: 4px 0 2px; }
+.good.off > .row, .good.off > .stats { opacity: .6; } /* a building on a list by hand that does not stand */
+.good .stats { margin: 2px 0; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; border: 1px solid rgba(0, 0, 0, .45); }
+.short { color: #f0a8a0; }
+.ledger { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); gap: 3px 5px; margin: 6px 0 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ledger span { text-align: right; white-space: nowrap; }
+.ledger .n { text-align: left; white-space: normal; }
+.ledger .dot { margin-right: 4px; }
+.ledger .h { color: var(--muted); font-size: 11px; }
+/* the exact tables (ticket T009): a place's or a nation's goods in six columns, a road's in two */
+.ledger.six { grid-template-columns: minmax(0, 1fr) repeat(5, auto); }
+.ledger.two { grid-template-columns: minmax(0, 1fr) auto; }
+.needs { margin: 0 0 6px; }
+.needs p { margin: 2px 0; }
+.needs b { font-weight: 600; }
+
+/* ----- the Trade tab, graphics first (repair T009.R01) -----
+   Headings in the lettering of the map's labels; the pictures of each summary on a sheet of the map's paper, in the
+   colours of its style (--paper, --ink, --label and --stain are set from the map's palette); the exact tables in
+   foldouts. Bars are hatched in ink as the map is engraved, and every column of a chart has one scale. */
+.trade .bhead { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: .05em; font-size: 15px; font-weight: 600; color: var(--accent2); display: flex; align-items: baseline; gap: 8px; margin: 14px 0 8px; }
+.trade .bhead::after { content: ""; flex: 1; align-self: center; height: 1px; background: linear-gradient(90deg, rgba(212, 165, 83, .6), rgba(212, 165, 83, 0)); }
+.trade .bhead small { font-family: "Segoe UI", system-ui, sans-serif; font-variant: normal; letter-spacing: 0; font-size: 12px; font-weight: 400; color: var(--muted); }
+.trade details.fold > summary { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-size: 13.5px; list-style: none; display: flex; align-items: center; gap: 7px; }
+.trade details.fold > summary::-webkit-details-marker { display: none; }
+.trade details.fold > summary::before { content: ""; flex: none; width: 5px; height: 5px; margin: 0 2px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform .15s; }
+.trade details.fold[open] > summary::before { transform: rotate(45deg); }
+.trade .row.sub { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .trade details.fold > summary::before { transition: none; } }
+
+/* the sheet: the map's paper with a double rule of ink, as the map's own plates are drawn */
+.sheet { --paper: #f3e9ce; --ink: #3a2a1a; --label: #2e2115; --stain: rgba(120, 85, 40, .45); position: relative; margin: 2px 0 12px; padding: 12px 14px 11px; color: var(--ink); background: var(--paper); border: 1px solid rgba(40, 28, 16, .75); border-radius: 1px; box-shadow: inset 0 0 30px rgba(107, 74, 34, .22), 0 2px 10px rgba(0, 0, 0, .4); box-shadow: inset 0 0 28px color-mix(in srgb, var(--stain) 55%, transparent), 0 2px 10px rgba(0, 0, 0, .4); font-size: 12px; }
+.sheet::before { content: ""; position: absolute; inset: 3px; border: 1px solid rgba(58, 42, 26, .3); border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent); pointer-events: none; }
+.sheet > * { position: relative; }
+.sheet .stats, .sheet .hint { color: var(--ink); opacity: .88; font-size: 12px; margin: 4px 0; }
+.sheet .stats.fine { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-style: italic; font-size: 13px; opacity: .85; margin: 2px 0 4px; }
+.sheet .short { color: #8f2a1a; }
+.sheet .stats.short { opacity: 1; }
+.sheet button:focus-visible, .sheet details.fold > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.sheet h2, .sheet h3, .sheet h4 { margin: 0; }
+/* its head: the picture, the name as the map letters it, what it is; a place's stage as five marks */
+.shead { display: flex; align-items: center; gap: 10px; padding: 0 0 8px; margin: 0 0 8px; border-bottom: 1px solid rgba(58, 42, 26, .25); border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.spic { flex: none; width: 56px; height: 56px; line-height: 0; }
+.spic canvas, .spic svg { display: block; width: 56px; height: 56px; }
+.stitle { flex: 1; min-width: 0; }
+.sheet .sname { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-size: 21px; font-weight: 600; line-height: 1.15; color: var(--label); overflow-wrap: anywhere; outline: none; }
+.ssub { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-style: italic; font-size: 13px; margin-top: 2px; opacity: .85; overflow-wrap: anywhere; }
+.sstage { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; opacity: .9; }
+.sstage small { font-size: 11px; }
+.spart { margin: 10px 0 0; }
+.sheet .sh { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: .05em; font-size: 13.5px; font-weight: 600; color: var(--label); margin: 0 0 5px; display: flex; align-items: baseline; gap: 8px; }
+.sheet .sh::after { content: ""; flex: 1; align-self: center; height: 1px; background: rgba(58, 42, 26, .2); background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.sheet .sh .unit { font-family: "Segoe UI", system-ui, sans-serif; font-variant: normal; letter-spacing: 0; font-weight: 400; font-size: 11px; opacity: .8; order: 2; }
+.sheet h4.sh { font-size: 12.5px; }
+/* what it goes short of: a slip with a red rule; the rest named after the third */
+.sheet .needs { display: grid; gap: 4px; margin: 0 0 2px; }
+.sheet .needs p { margin: 0; padding: 4px 8px 4px 9px; border-left: 3px solid #a8432f; background: rgba(168, 67, 47, .09); color: var(--ink); }
+.sheet .needs b { color: #8f2a1a; }
+.sheet .needs .more { font-style: italic; font-size: 12px; padding-left: 12px; }
+.sheet .stats .dot { margin-right: 6px; }
+.dot { background: var(--c, transparent); }
+.sheet .dot { background: color-mix(in srgb, var(--c) 84%, var(--ink)); }
+/* bars: a groove in the paper; what stays at home solid, what goes between hatched in ink, what is short
+   cross-hatched in red, what finds no taker pale with a dashed rim, each segment rimmed in a darker shade of its own
+   colour, and a hair of paper between two segments */
+.sheet .track { display: block; height: 11px; border-radius: 1px; background: rgba(58, 42, 26, .1); background: color-mix(in srgb, var(--ink) 10%, var(--paper)); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .22); overflow: hidden; }
+.sheet .track.none { background: none; box-shadow: none; border: 1px dashed rgba(58, 42, 26, .3); border-color: color-mix(in srgb, var(--ink) 30%, transparent); height: 9px; }
+.sheet .fill { display: flex; height: 100%; }
+.sheet .fill > i, .gkey .k { display: block; height: 100%; min-width: 2px; background: var(--c); background: color-mix(in srgb, var(--c) 84%, var(--ink)); box-shadow: inset 0 0 0 1px rgba(30, 20, 10, .4); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, var(--ink)); }
+.sheet .fill > i + i { border-left: 1px solid var(--paper); }
+.sheet .fill > i.inn, .gkey .k.inn { background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(30, 20, 10, .5) 3px 4.2px), var(--c); background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--ink) 55%, transparent) 3px 4.2px), color-mix(in srgb, var(--c) 84%, var(--ink)); }
+.sheet .fill > i.short, .gkey .k.short { background: repeating-linear-gradient(45deg, #a8432f 0 1.4px, transparent 1.4px 4px), repeating-linear-gradient(-45deg, #a8432f 0 1.4px, transparent 1.4px 4px), rgba(168, 67, 47, .16); box-shadow: inset 0 0 0 1px #a8432f; }
+.sheet .fill > i.spare, .gkey .k.spare { background: color-mix(in srgb, var(--c) 30%, var(--paper)); box-shadow: none; border: 1px dashed rgba(30, 20, 10, .55); border: 1px dashed color-mix(in srgb, var(--c) 40%, var(--ink)); }
+.sheet .fill > i.h-idle, .gkey .k.h-idle { background: repeating-linear-gradient(90deg, transparent 0 3px, rgba(58, 42, 26, .2) 3px 4px); box-shadow: inset 0 0 0 1px rgba(58, 42, 26, .35); }
+/* the key: a swatch for each kind of segment drawn, a row for each column */
+.gkey { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 5px 0 0; font-size: 11px; opacity: .9; }
+.gkey + .gkey { margin-top: 2px; }
+.gkey span { display: inline-flex; align-items: center; gap: 4px; }
+.gkey .kh { font-variant: small-caps; letter-spacing: .04em; min-width: 4.5em; }
+.gkey .k { width: 15px; height: 9px; border-radius: 1px; --c: #8a7556; }
+.gkey .k.h-land { --c: #5d7a3e; } .gkey .k.h-craft { --c: #c4955a; } .gkey .k.h-keep { --c: #8c7b63; }
+/* a place's hands: one bar of where they work, and a line where its buildings want more */
+.hands { display: grid; grid-template-columns: 4.5em minmax(60px, 1fr) max-content; align-items: center; gap: 2px 8px; }
+.hands .gkey { grid-column: 2 / -1; margin-top: 3px; }
+.hands .hlack { grid-column: 1 / -1; margin: 4px 0 0; }
+.hands .gn { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; font-weight: 600; font-size: 13.5px; letter-spacing: .04em; color: var(--label); }
+.hands .hv, .gb small, .prow > small:not(.pg) { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 11px; }
+/* the goods: name | needed: bar, figures | made: bar, figures; the figures of a column in one column of their own,
+   so that every bar of the chart has the same scale (subgrid); bars over their figures where the sheet is narrow */
+.gwrap { container-type: inline-size; }
+/* (a column of its own between needed and made, so that the grooves of both are of one length) */
+.gchart { display: grid; grid-template-columns: minmax(5.5em, max-content) minmax(0, 1fr) max-content 4px minmax(0, 1fr) max-content; column-gap: 8px; row-gap: 3px; align-items: center; }
+.gchart > .gh:nth-child(2), .gchart > .gb.need { grid-column: 2 / span 2; }
+.gchart > .gh:nth-child(3), .gchart > .gb.made { grid-column: 5 / span 2; }
+.gchart > .gb { display: grid; grid-template-columns: subgrid; align-items: center; min-width: 0; }
+.gchart.one > .gb { grid-column: 2 / span 2; }
+.gchart.one { grid-template-columns: minmax(5.5em, max-content) minmax(0, 1fr) max-content; }
+.gchart .gh { font-variant: small-caps; letter-spacing: .05em; font-size: 11px; opacity: .85; border-bottom: 1px solid rgba(58, 42, 26, .2); padding-bottom: 1px; }
+.gchart .gn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gchart .dot, .prow .dot { margin-right: 5px; }
+.gb small { text-align: right; opacity: .9; }
+.gb small.nil { font-style: italic; opacity: .85; }
+.gb.low small { color: #8f2a1a; opacity: 1; font-weight: 600; }
+@container (max-width: 400px) {
+  .gchart { grid-template-columns: minmax(4.5em, max-content) minmax(0, 1fr) minmax(0, 1fr); }
+  .gchart > .gh:nth-child(2), .gchart > .gb.need { grid-column: 2; }
+  .gchart > .gh:nth-child(3), .gchart > .gb.made { grid-column: 3; }
+  .gchart > .gb { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
+  .gb small { text-align: left; }
+}
+/* whom it trades with: two columns of partners; each row the partner, a bar of what goes between them good by good,
+   the loads, and the goods by name under the bar; one scale for the column (subgrid) */
+.partners { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 4px 18px; align-items: start; }
+/* (the names in a column of one width on both sides, so that the bars of both lie in grooves of one length) */
+.pcol { display: grid; grid-template-columns: minmax(0, 9em) minmax(40px, 1fr) minmax(3.2em, max-content); column-gap: 6px; align-content: start; }
+.prow > small:not(.pg) { text-align: right; }
+.pcol > .sh, .pcol > small { grid-column: 1 / -1; }
+.prow { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; margin: 4px 0 0; }
+.prow > .pg { grid-column: 2 / -1; font-size: 11px; opacity: .85; line-height: 1.25; }
+.pcol small.nil, .pcol .more { display: block; font-style: italic; opacity: .85; font-size: 11px; margin-top: 3px; }
+.sheet .chip { text-align: left; white-space: normal; overflow-wrap: anywhere; max-width: none; background: rgba(58, 42, 26, .05); background: color-mix(in srgb, var(--ink) 6%, var(--paper)); color: var(--ink); border: 1px solid rgba(58, 42, 26, .35); border-color: color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 2px; padding: 1px 7px; font-size: 11.5px; line-height: 1.3; }
+.sheet .chip:hover { background: color-mix(in srgb, var(--ink) 13%, var(--paper)); }
+.sheet .chip.force { border-color: #a8432f; }
+/* the grain chain of a place: its steps in boxes of ink, the arrow between them, the one that holds it back in red (T013) */
+.chainview { display: flex; flex-wrap: wrap; align-items: stretch; gap: 5px 6px; margin: 4px 0 2px; }
+.chainview .cstep { display: flex; flex-direction: column; min-width: 5.5em; max-width: 13em; padding: 3px 8px 4px; border: 1px solid rgba(58, 42, 26, .4); border-color: color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 2px; background: rgba(58, 42, 26, .04); background: color-mix(in srgb, var(--ink) 5%, var(--paper)); line-height: 1.25; }
+.chainview .cstep b { font-size: 14px; }
+.chainview .cstep small { font-size: 11px; opacity: .9; overflow-wrap: anywhere; }
+.chainview .cstep small.cs { opacity: .75; font-style: italic; }
+.chainview .cstep.held { border-color: #a8432f; box-shadow: inset 3px 0 0 #a8432f; }
+.chainview .arr { align-self: center; font-size: 15px; opacity: .7; }
+/* (P008: what a work took, as small boxes stacked before it: each good, the raw way in a dashed edge, the fuel smaller still) */
+.chainview .cins { display: flex; flex-direction: column; justify-content: center; gap: 2px; max-width: 11em; }
+.chainview .cin { display: flex; flex-direction: column; padding: 1px 6px 2px; border: 1px solid rgba(58, 42, 26, .3); border-color: color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 2px; line-height: 1.2; }
+.chainview .cin b { font-size: 12px; }
+.chainview .cin small { font-size: 10.5px; opacity: .9; overflow-wrap: anywhere; }
+.chainview .cin small.cs { opacity: .75; font-style: italic; }
+.chainview .cin.loss { border-style: dashed; }
+.chainview .cgroup { display: flex; gap: 4px; align-items: stretch; }
+.chainview .cin.fuel { padding: 0 6px 1px; opacity: .85; }
+.chainview .cin.fuel b, .chainview .cin.fuel small { font-size: 10px; }
+/* the exact figures, folded at the foot of a sheet, in ink */
+.sheet details.fold { margin: 10px 0 0; border-top: 1px solid rgba(58, 42, 26, .2); border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.sheet details.fold > summary { color: var(--label); }
+.sheet .ledger .h { color: var(--ink); opacity: .85; }
+/* the marks of the trade on the map, as a legend */
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend .lg { display: inline-flex; line-height: 0; }
+.legend + .legend { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(58, 42, 26, .3); }
+.sheet:has(> .legend) { padding: 8px 12px; margin: 6px 0 8px; }
+/* marks for a level or a stage: filled to it, outlined to the cap, faint beyond */
+.pips { display: inline-flex; gap: 3.5px; align-items: center; vertical-align: middle; padding: 0 2px; }
+.pips i { display: block; width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid var(--accent); }
+.pips i.on { background: var(--accent); }
+.pips i.off { border-color: rgba(163, 151, 133, .3); }
+.sheet .pips i { border-color: var(--ink); }
+.sheet .pips i.on { background: var(--ink); }
+.sheet .pips i.off { border-color: rgba(58, 42, 26, .25); }
+/* the buildings as cards, side by side where the panel is wide; each with its good's colour along its top, its name,
+   then its level and hands, then what it is for and how it stands */
+.bgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px; align-items: stretch; margin: 4px 0 10px; }
+.bgrid > .good { margin: 0; padding: 7px 9px 6px; background: linear-gradient(180deg, #2e2a25, #282420); border: 1px solid #4a4034; border-top: 2px solid var(--gc, #6b5a45); border-radius: 2px; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); min-width: 0; }
+.bgrid > .good.off { border-top-style: dashed; }
+.bgrid > .good .row { flex-wrap: wrap; row-gap: 1px; }
+.bgrid > .good .row b { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-size: 13.5px; color: #f1e6cc; overflow-wrap: anywhere; }
+.bgrid > .good .row span { flex-basis: 100%; text-align: left; font-size: 11px; padding-left: 17px; }
+.good .meta .st { border-radius: 2px; }
+.good .meta .st.limit { color: #e2c690; border-color: #8a6d3b; }
+/* a building row (ticket T010): its function and how it stands under its name; its details in a foldout */
+.good .meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin: 1px 0 0 17px; font-size: 11px; color: var(--muted); }
+.good .meta .st { border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; }
+.good .meta .st.ok { color: #a9c99a; border-color: #5f7a55; }
+.good .meta .st.cap { color: var(--accent2); border-color: var(--accent); }
+.good .meta .st.hands, .good .meta .st.inputs { color: #f0a8a0; border-color: #a86a63; }
+.good .meta .st.idle { color: var(--muted); border-style: dashed; }
+.good details.fold { margin: 2px 0 0 17px; border-top: none; padding-top: 0; }
+details.fold { margin: 6px 0; border-top: 1px solid var(--line); padding-top: 4px; }
+details.fold > summary { cursor: pointer; color: var(--accent2); font-size: 12px; padding: 2px 0; }
+details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btnrow { display: flex; gap: 6px; margin-top: 10px; }
+.btnrow button { flex: 1; }
+
+@media (max-width: 1100px) {
+  /* narrow window: icons only, two to a row, so every tool stays in view */
+  /* (the panel's width by #app alone, so that the Trade tab's wide panel, #app.trade-wide, holds whatever the toolbar shows:
+     a toolbar of icons gave it 250 px, T049) */
+  #app { --panelw: 250px; }
+  #app, #app.tools-icons { --toolw: 88px; }
+  #app.tools-3 { --toolw: 124px; }
+  .tool span { display: none; }
+  #tools .grp { font-size: 0; margin: 4px 0; border-top: 1px solid var(--line); }
+  .brand { font-size: 0; gap: 0; }
+}
+@media (max-width: 760px) {
+  #app { grid-template-columns: var(--toolw) 1fr; grid-template-rows: 50px 1fr 40vh; }
+  #panel { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
+  /* (the Trade tab under the map, with more of the height than the other tabs) */
+  #app.trade-wide { grid-template-rows: 50px minmax(120px, 35vh) 1fr; }
+  #topbar { overflow-x: auto; gap: 6px; }
+}
+
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 0; width: 460px; max-width: 94vw; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+dialog > header { padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--accent2); }
+dialog .body { padding: 10px 18px 8px; }
+dialog > footer { padding: 12px 18px; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--line); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 12px; }
+.grid3 .ctl { margin-top: 0; }
+#dlgExport { width: 500px; }
+.worldname { margin: 6px 0 2px; font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-size: 19px; color: var(--accent2); overflow-wrap: anywhere; }
+.worldname + .stats { margin: 0 0 12px; }
+#expWorldInfo { margin: 0 0 4px; }
+.status { color: var(--accent2); min-height: 1.4em; margin: 6px 0 0; }
+
+/* the report's picker in the Export dialog (ticket T044) */
+#expReport .rtypes, #expReport .rcats { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0 8px; }
+#expReport .rtree { max-height: 240px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; margin: 4px 0; }
+#expReport .rnode > summary { list-style-position: outside; margin-left: 14px; cursor: pointer; }
+#expReport .rnode > summary .check { display: inline-flex; }
+#expReport .rkids { margin-left: 22px; display: flex; flex-direction: column; }
+/* (B29: while a help field is open among the entries, the list grows, so that a box's line and its field are seen together) */
+#expReport .rtree:has(.hfield) { max-height: min(560px, 70vh); }
+#expReport .check.off { opacity: 0.55; }
+#expReport .stats.short { color: #e0a060; }
+
+/* the Trade window (T048), after the reference of 15 October: where it lies, a strip of views, the overview in two columns
+   where the window is wide enough (stacked where it is not), the season's rings, the local works */
+.sheet.twin { container-type: inline-size; }
+.sheet.twin .crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font: 11.5px "Segoe UI", system-ui, sans-serif; margin-bottom: 1px; }
+.sheet.twin .crumb { font: inherit; color: var(--ink); background: none; border: none; border-bottom: 1px dotted currentColor; padding: 0; cursor: pointer; opacity: .85; }
+.sheet.twin .crumbs .sep { opacity: .6; }
+.sheet.twin .tacts { display: flex; flex-direction: column; gap: 4px; margin-left: auto; align-self: flex-start; }
+.sheet.twin .tact { font: 12px "Segoe UI", system-ui, sans-serif; color: var(--ink); background: transparent; border: 1px solid rgba(58, 42, 26, .35); border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 3px; padding: 4px 9px; cursor: pointer; white-space: nowrap; }
+.sheet.twin .tact:hover { background: rgba(160, 120, 50, .14); }
+/* (where the window is narrow, its report takes a row of its own above the name, so that the name and where it lies keep
+   their room: beside it they had some 70 px, and a name broke in the middle of a word: T052) */
+@container (max-width: 419px) { .sheet.twin .shead { flex-wrap: wrap; row-gap: 6px; } .sheet.twin .shead > .tacts { order: -1; flex: 1 0 100%; flex-direction: row; justify-content: flex-end; margin-left: 0; } }
+.sheet.twin .tviews { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 8px 0 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(58, 42, 26, .25); border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.sheet.twin .ttab { font: 600 12.5px "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; letter-spacing: .02em; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 2px; padding: 4px 10px; cursor: pointer; }
+.sheet.twin .ttab:hover { border-color: rgba(58, 42, 26, .3); border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.sheet.twin .ttab[aria-selected="true"] { background: rgba(160, 120, 50, .22); background: color-mix(in srgb, #b08a3c 26%, var(--paper)); border-color: rgba(120, 85, 30, .55); border-color: color-mix(in srgb, #8a6a2a 60%, transparent); }
+.sheet.twin .tpane[hidden] { display: none; }
+.sheet.twin .tpane:focus { outline: none; }
+.sheet.twin .tcols { display: block; }
+@container (min-width: 620px) { .sheet.twin .tcols { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 18px; align-items: start; } .sheet.twin .tcol + .tcol { border-left: 1px dotted rgba(58, 42, 26, .25); padding-left: 14px; } }
+.sheet.twin .tcol { min-width: 0; }
+.sheet .gauges { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px 12px; margin: 2px 0 4px; }
+.sheet .gauge { display: flex; flex-direction: column; align-items: center; min-width: 84px; max-width: 33%; text-align: center; }
+.sheet .gauge .ring { display: block; line-height: 0; color: var(--ink); }
+.sheet .gauge b { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-size: 13px; margin-top: 3px; }
+.sheet .gauge small { font-size: 11px; opacity: .8; overflow-wrap: anywhere; }
+.sheet .works { display: grid; gap: 4px; }
+.sheet .work { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: center; padding: 3px 0; border-bottom: 1px dotted rgba(58, 42, 26, .25); border-bottom: 1px dotted color-mix(in srgb, var(--ink) 25%, transparent); }
+.sheet .work b { font-weight: 600; overflow-wrap: anywhere; }
+.sheet .work small { grid-column: 1 / -1; font-size: 11px; opacity: .8; }
+.sheet .tlink { font: 11px "Segoe UI", system-ui, sans-serif; color: var(--ink); background: none; border: none; border-bottom: 1px dotted currentColor; padding: 0; cursor: pointer; }
+.sheet .tlinks { margin: 2px 0 6px; }
+/* inside the window, what stood on the panel below the sheet takes the sheet's paper and ink: the buildings' heading and
+   cards, each good's rows in the routes, the prospect's and the list's buttons */
+.sheet.twin .bhead { color: var(--label); }
+.sheet.twin .bhead::after { background: linear-gradient(90deg, rgba(58, 42, 26, .35), rgba(58, 42, 26, 0)); }
+.sheet.twin .bhead small { color: var(--ink); opacity: .75; }
+.sheet.twin .good .row { color: var(--ink); }
+.sheet.twin .good .row b { color: var(--ink); }
+.sheet.twin .good .row span { opacity: .78; }
+.sheet.twin .good .stats { color: var(--ink); }
+.sheet.twin .bgrid > .good { background: rgba(58, 42, 26, .05); background: color-mix(in srgb, var(--ink) 5%, var(--paper)); border: 1px solid rgba(58, 42, 26, .28); border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); border-top: 2px solid var(--gc, #6b5a45); box-shadow: 0 1px 2px rgba(58, 42, 26, .16); }
+.sheet.twin .bgrid > .good .row b { color: var(--ink); }
+.sheet.twin .good .meta { color: var(--ink); }
+.sheet.twin .good .meta .st { border-color: rgba(58, 42, 26, .3); border-color: color-mix(in srgb, var(--ink) 30%, transparent); white-space: nowrap; }
+.sheet.twin .good .meta .st.ok { color: #3d6532; border-color: #7aa06c; }
+.sheet.twin .good .meta .st.cap, .sheet.twin .good .meta .st.limit { color: #6e5016; border-color: #b08a3c; }
+.sheet.twin .good .meta .st.hands, .sheet.twin .good .meta .st.inputs { color: #93362a; border-color: #c27c6c; }
+.sheet.twin .good .meta .st.idle { color: var(--ink); opacity: .7; }
+.sheet.twin .tags div.row.sub { color: var(--ink); opacity: .75; }
+.sheet.twin .check { color: var(--ink); font-size: 12px; }
+.sheet.twin button:not(.ttab):not(.tlink):not(.crumb):not(.chip):not(.tact):not(.hi):not(.hterm):not(.hsee) { color: var(--ink); background: rgba(58, 42, 26, .07); background: color-mix(in srgb, var(--ink) 7%, var(--paper)); border: 1px solid rgba(58, 42, 26, .35); border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 3px; }
+.sheet.twin button:not(.ttab):not(.tlink):not(.crumb):not(.chip):not(.tact):not(.hi):not(.hterm):not(.hsee):hover { background: rgba(58, 42, 26, .14); background: color-mix(in srgb, var(--ink) 14%, var(--paper)); }
+
+/* what a building looks like and how it works, beside its raw data (T051): side by side where its card is wide enough */
+.sheet.twin .bgrid > .good.bld { container-type: inline-size; }
+.sheet .bpair { display: grid; gap: 4px 14px; margin: 4px 0 6px; }
+.sheet .bpair > .raw { margin: 0; }
+@container (min-width: 380px) { .sheet .bpair { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
+.sheet .bdesc { margin: 0; padding-left: 8px; border-left: 2px solid rgba(58, 42, 26, .25); border-left: 2px solid color-mix(in srgb, var(--ink) 25%, transparent); font: italic 12.5px/1.45 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: var(--ink); overflow-wrap: anywhere; }
+/* the buildings' raw data and the chains' buildings (T049) */
+.sheet .raw { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 10px; margin: 4px 0 6px; font-size: 12px; color: var(--ink); }
+.sheet .raw dt { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: .03em; opacity: .8; }
+.sheet .raw dd { margin: 0; overflow-wrap: anywhere; }
+.sheet .cbld { margin: 6px 0 2px; }
+.sheet .cbld > small { flex-basis: 100%; font-size: 11px; opacity: .75; }
+
+/* The built-in help (H002): a small round i mark beside an important control, which opens a field of help under it in
+   the flow of the panel (never over the map); the switch of the top bar that hides the marks. A mark keeps its room
+   when the marks are hidden, so that nothing moves as they are shown or hidden. */
+.hi { position: relative; flex: none; width: 15px; height: 15px; padding: 0; border-radius: 50%; border: 1px solid rgba(212, 165, 83, .45); background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; vertical-align: middle; }
+.hi::before { content: "i"; font: italic 600 10.5px/1 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
+/* (a hand's room around it, without taking room in the line) */
+.hi::after { content: ""; position: absolute; inset: -6px; }
+.hi:hover, .hi.on { color: var(--accent2); border-color: var(--accent); background: var(--sel); }
+.hi:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.help-off .hi { visibility: hidden; }
+/* (a field, a list, a slider or a tick box keeps its label; the mark stands at the end of its first line) */
+.hwrap { position: relative; }
+.hwrap > label.ctl > .row, .hwrap > label.check { padding-right: 22px; }
+/* (the label's margins pass through its wrapper as before, so the wrapper's top is the label's first line) */
+.hwrap > .hi { position: absolute; right: 0; top: 1px; }
+.hwrap.hcheck > .hi { top: 50%; margin-top: -7.5px; }
+/* a button's mark in a text box's row (a dice): outside the box's label, drawn at the end of the row (B30, V-close-2) */
+.hwrap.htailed > label.ctl > .textrow { padding-right: 22px; }
+.hwrap > .hi.htail { top: auto; bottom: 8px; }
+/* (a row of choices beside its mark: the row's margins are the wrapper's, so that they meet the lines around it as before) */
+.hseg { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+.hseg > .seg { flex: 1; min-width: 0; margin: 0; }
+.btnrow > .hi, .tags > .hi { flex: none; align-self: center; }
+/* (a tool's mark: after the heading of its section, so that it is not read as part of the heading, drawn at the end of its line) */
+.sec.hsec { position: relative; }
+.sec.hsec > .hi.hhead { position: absolute; right: 14px; top: 15px; }
+.sec.hsec > h3 { padding-right: 22px; }
+/* the field: under its control, in the panel's own colours, or the paper's in the Trade window */
+.hfield { margin: 4px 0 10px; padding: 7px 10px 6px; border-left: 2px solid var(--accent); border-radius: 0 4px 4px 0; background: rgba(212, 165, 83, .08); color: var(--text); font-size: 12px; line-height: 1.45; animation: hfield-in .14s ease-out; }
+.hfield p { margin: 0 0 5px; }
+.hfield .hk { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: .04em; font-weight: 600; color: var(--accent2); }
+.hfield .hdef { margin: 0 0 6px 10px; padding-left: 8px; border-left: 1px dotted var(--accent); color: var(--muted); }
+.hfield .hdef b { color: var(--text); font-weight: 600; }
+.hfield .hterm, .hfield .hsee { font: inherit; color: inherit; background: none; border: none; border-bottom: 1px dotted var(--accent2); border-radius: 0; padding: 0; display: inline; cursor: pointer; }
+.hfield .hterm:hover, .hfield .hsee:hover, .hfield .hterm[aria-expanded="true"] { color: var(--accent2); background: none; }
+.hfield .hseeline { color: var(--muted); }
+@keyframes hfield-in { from { opacity: 0; } to { opacity: 1; } }
+.sheet .hi { color: var(--ink); border-color: rgba(58, 42, 26, .45); }
+.sheet .hi:hover, .sheet .hi.on { color: var(--label); border-color: #8a6a2a; background: rgba(160, 120, 50, .18); }
+.sheet .hfield { color: var(--ink); background: rgba(58, 42, 26, .06); border-left-color: #8a6a2a; }
+.sheet .hfield .hk, .sheet .hfield .hdef b { color: var(--label); }
+.sheet .hfield .hdef { color: var(--ink); border-left-color: #8a6a2a; }
+.sheet .hfield .hterm, .sheet .hfield .hsee { border-bottom-color: #8a6a2a; }
+/* (on the paper, the See also line and a word hovered or pressed in the paper's own darker tones, so that they read: the
+   review of B30, F4-2) */
+.sheet .hfield .hseeline { color: #6b5a43; color: color-mix(in srgb, var(--ink) 75%, var(--paper)); }
+.sheet .hfield .hterm:hover, .sheet .hfield .hsee:hover, .sheet .hfield .hterm[aria-expanded="true"] { color: #6e5320; }
+/* (a field in a dialog's row of boxes spans the row and stands under it, the boxes keeping their row: D1, F4-4) */
+.grid2 > .hfield, .grid3 > .hfield { grid-column: 1 / -1; }
+.grid2:has(> .hfield), .grid3:has(> .hfield) { grid-auto-flow: row dense; }
+/* (in a narrow window the New map dialog's Seed takes a row of its own, so that its box keeps room for the seed beside
+   the dice and the marks: F4-3) */
+@media (max-width: 480px) { #dlgNew .grid3 { grid-template-columns: 1fr 1fr; } }
+/* (the top bar has no room under its buttons: a field opened from it, the map's too, stands under the bar, opaque, over
+   the map's window, and scrolls where it is long: F4-1) */
+#topbar .hfield { position: fixed; top: 54px; left: 12px; width: min(420px, calc(100vw - 24px)); max-height: calc(100vh - 66px); overflow: auto; z-index: 30; margin: 0; background: #342d24; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
+/* the switch of the top bar */
+#btnHelpMarks .hi-glyph { width: 13px; height: 13px; border-radius: 50%; border: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; opacity: .8; }
+#btnHelpMarks .hi-glyph::before { content: "i"; font: italic 600 9.5px/1 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
+#btnHelpMarks[aria-pressed="true"] { border-color: rgba(212, 165, 83, .6); color: var(--accent2); }
+#btnHelpMarks[aria-pressed="false"] { color: var(--muted); }
+@media (max-width: 1100px) { #btnHelpMarks .hlabel { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hfield { animation: none; } }
+@media print { .hi, .hfield, #btnHelpMarks { display: none !important; } }

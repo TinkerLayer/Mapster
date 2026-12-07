@@ -1,0 +1,466 @@
+{
+  "about": "The help of the map tools. H002: the Elevation tool, its controls, and the Brush size and Natural edge every brush shares; each statement was read against the app's code: shapeLand, slopeBand and slopeInfo, slopeName, pickHeight, naturalHeights, roadsOffCliffs, carveRivers, edgeR, the overlay's rings and height label, and the tool's own hints. H003 (B30, part W1, 15 November 2026): the other 26 buttons of the tool bar, each read against js/app.js (the pointer and key handlers, applyStroke, dab, paintTerrain, paintLand, makeRange, makeRiver, riversCut, roadClick, addRoad, splitAgainstRoads, makeBorder, borderEnd, keepBordersClear, territories, syncRegions and settlePeoples, detectCulture, detectAlign and followLand, placeCity, placeLandmark, placeLabel, featureAt, fitLabel and fitIsland, paintRiches, paintStroke, hitTest, select, deleteSel, dangerAt, the side panel's sections) and held to the app, statement by statement, by output/economy-handoffs/B30/checks/help-truth-tools.cjs. A tool's button keeps its own tooltip (its name and key); its entry's field opens from the mark on the heading of its section. Every brush that paints the land's look (the six terrain brushes, Clear terrain, Range and the seven biomes) says that it can change a people's culture: the app gives an undivided nation the culture of its main landscape, and a divided one that of its capital province, unless it was chosen or fixed (followLand). H003 (B30, part W2, the same day): the mends of the checkpoint reader's faults and minors in W1's entries (records/checkpoint.md F1 to F4, M1 to M9, N1: nations made one by land and cut apart by water, Space while a button has the focus, ruins, capitals and policies, cliffs and unticked routing, a realm border's joins, shorter brush entries), held by W1's script as W2 wrote it again; and the settings of the tools' sections (New land lies at, Range width, Add foothills, the river's Size, Meandering and Name it, the road's Size and Smart routing, the border's Kind and Natural wander, the label's choice), read against the same code (applyStroke's landElev, buildHeights' sea cliffs, makeRange and its foothills, makeRiver's meander, nameRiver, addRoad, route and BARRED, addRoadPieces, joinable and borderSnap, corridor and redrawBorder, placeLabel and labelKind, the overlay's band) and held by output/economy-handoffs/B30/checks/help-truth-panel.cjs.",
+  "entries": [
+    {
+      "id": "tool.elev",
+      "tip": "Raise, lower or level the land where you paint",
+      "what": "Paint on the land: each stroke raises it, lowers it or levels it to one height, as the choice under this heading says. Hold Shift while you paint to lower where you would raise, or to raise where you would lower.",
+      "changes": "The heights change where you paint. Rivers keep running downhill and cut through land raised in their way. A road laid by smart routing finds its way round a new cliff; one drawn by hand stays as drawn. The coast does not move, and no settlement moves.",
+      "good": "The pointer shows how high the land lies under it. Tick “Show the heights while shaping them” to see all the heights in colour.",
+      "see": ["panel.tool.elev.show-the-heights-while-shaping-them"],
+      "since": "H002",
+      "sig": "0d30616b7b85"
+    },
+    {
+      "id": "panel.tool.elev.choice-raise-lower-level",
+      "tip": "Choose what a stroke does: raise the land, lower it or level it",
+      "what": "Raise lifts the land under a stroke, Lower sinks it, and Level brings it to one height. The slider below changes with your choice: how far to raise or lower, or the height to level to.",
+      "changes": "It changes only the strokes you paint after it. Land you have shaped stays as it is.",
+      "good": "With Raise or Lower, Shift does the opposite while you hold it. With Level, hold Shift and click the map to take the height of the ground there.",
+      "since": "H002",
+      "sig": "4c6d507f154f"
+    },
+    {
+      "id": "panel.tool.elev.raise-by",
+      "tip": "How far a stroke raises the land, in metres",
+      "what": "Each stroke lifts the land under it by this much, from {min} to {max} metres. Where the stroke slopes away at its edge, it lifts the land less.",
+      "changes": "It changes only the strokes you paint after it. Land you have shaped stays as it is.",
+      "good": "Strokes add up: paint over the same place again to raise it further.",
+      "since": "H002",
+      "sig": "a807a1bde7fe"
+    },
+    {
+      "id": "panel.tool.elev.lower-by",
+      "tip": "How far a stroke lowers the land, in metres",
+      "what": "Each stroke sinks the land under it by this much, from {min} to {max} metres. Where the stroke slopes away at its edge, it sinks the land less.",
+      "changes": "It changes only the strokes you paint after it. Land you have shaped stays as it is.",
+      "good": "Land never sinks below the sea: lowered to the sea's level, it stays land. Only the Water brush turns land into water.",
+      "since": "H002",
+      "sig": "32168cd2e96d"
+    },
+    {
+      "id": "panel.tool.elev.level-to",
+      "tip": "The height a Level stroke brings the land to, in metres",
+      "what": "Each stroke brings the land under it to this height, from {min} to {max} metres: higher land comes down and lower land comes up. At the stroke's sloping edge the land goes only part of the way.",
+      "changes": "It changes only the strokes you paint after it. Land you have shaped stays as it is.",
+      "good": "Hold Shift and click the map to take the height of the ground there, to the nearest {step} metres. Water has no height to take.",
+      "since": "H002",
+      "sig": "32ce426c2882"
+    },
+    {
+      "id": "panel.tool.elev.slope",
+      "tip": "How the edge of a stroke meets the land around it",
+      "what": "At {min} the stroke slopes away all the way from its middle to its edge: a steady slope. The higher you set it, the narrower the slope at the edge, until the stroke ends in a sheer cliff. The name beside the slider says which you have.",
+      "changes": "It changes only the strokes you paint after it. Land you have shaped stays as it is.",
+      "good": "The line under the slider says how wide the slope will be, and when it is narrow enough to show as a cliff. Rivers fall over a cliff, and no road climbs it. On the map, a stroke has its full effect inside the inner ring.",
+      "since": "H002",
+      "sig": "92eb402ea793"
+    },
+    {
+      "id": "panel.tool.elev.brush-size",
+      "tip": "How big the brush is",
+      "what": "Sets the radius of the brush, from {min} to {max} map units. A ring round the pointer shows it on the map.",
+      "changes": "Nothing on the map changes until you paint: it decides only how much each stroke covers.",
+      "good": "The [ and ] keys make the brush smaller and larger as you paint. Every brush shares this size.",
+      "terms": ["map unit"],
+      "same": ["panel.tool.ashlands.brush-size", "panel.tool.blessed.brush-size", "panel.tool.cursed.brush-size", "panel.tool.desert.brush-size", "panel.tool.forest.brush-size", "panel.tool.glacier.brush-size", "panel.tool.hills.brush-size", "panel.tool.jungle.brush-size", "panel.tool.land.brush-size", "panel.tool.mountains.brush-size", "panel.tool.mushrooms.brush-size", "panel.tool.pines.brush-size", "panel.tool.plains.brush-size", "panel.tool.riches.brush-size", "panel.tool.swamp.brush-size", "panel.tool.tundra.brush-size", "panel.tool.water.brush-size"],
+      "since": "H002",
+      "sig": "30956e4699c1"
+    },
+    {
+      "id": "panel.tool.elev.natural-edge",
+      "tip": "How irregular the edge of a stroke is",
+      "what": "At {min} a stroke has a smooth, round edge. The higher you set it, the more its outline wanders in and out, as a coast or the edge of a forest does.",
+      "changes": "It changes only the strokes you paint after it. What you have painted stays as it is.",
+      "good": "The map draws the wandering edge when you let go of the mouse. Every brush shares this setting.",
+      "same": ["panel.tool.ashlands.natural-edge", "panel.tool.blessed.natural-edge", "panel.tool.cursed.natural-edge", "panel.tool.desert.natural-edge", "panel.tool.forest.natural-edge", "panel.tool.glacier.natural-edge", "panel.tool.hills.natural-edge", "panel.tool.jungle.natural-edge", "panel.tool.land.natural-edge", "panel.tool.mountains.natural-edge", "panel.tool.mushrooms.natural-edge", "panel.tool.pines.natural-edge", "panel.tool.plains.natural-edge", "panel.tool.range.natural-edge", "panel.tool.swamp.natural-edge", "panel.tool.tundra.natural-edge", "panel.tool.water.natural-edge"],
+      "since": "H002",
+      "sig": "10d4e24487d9"
+    },
+    {
+      "id": "panel.tool.elev.show-the-heights-while-shaping-them",
+      "tip": "Show the heights of the land in colour while you shape them",
+      "what": "While the Elevation tool is in hand, a tint shows how high the land lies, from the shore to the peaks, with fine lines of equal height over it. A bar under the tick shows which colour is which height.",
+      "changes": "It changes only what you see while you work. The map, its exports and the other tools show no tint.",
+      "good": "Point at the land to read its height beside the pointer, ticked or not.",
+      "since": "H002",
+      "sig": "8edd8bce4ee9"
+    },
+    {
+      "id": "panel.tool.elev.natural-heights-for-all-the-land",
+      "tip": "Give all the land natural heights, low at the coast and rising inland",
+      "what": "Gives the whole map a natural lie: low at the coasts, rising in broad swells to uplands far inland. The rivers then cut their valleys into the new ground.",
+      "changes": "It replaces every height shaped so far, on all the land at once. The coast, the rivers' courses and the settlements stay where they are. Undo brings back the heights you had.",
+      "good": "Hills and mountains painted with their own brushes rise above the new ground as before.",
+      "since": "H002",
+      "sig": "979e95c54858"
+    },
+    {
+      "id": "tool.select",
+      "tip": "Select something on the map to see and change its settings",
+      "what": "Click a settlement, a landmark, a label, a road, a river or a border to select it: its settings show in the side panel. Click open land to select its province, or its nation where it has none. Drag a settlement, a landmark or a label to move it.",
+      "changes": "Selecting changes nothing on the map. A move is one step of Undo. The app lays anew the roads that end at a settlement you move. Smart routing finds a new way for those it laid over land; the app lays the rest nearly straight, such as a road you drew by hand or a sea route. So a road you drew loses its bends. A road you drew by hand from a settlement that already had a road does not follow it: it stays where it is. A border you move it onto bends round it, leaving it on the side where you put it. The app works out the trade again. Delete or Backspace removes what you have selected, but not a nation or a province: those come and go with their borders and the coast.",
+      "good": "Esc clears the selection; while a slider, list, tick box or box of the side panel has the focus, the first Esc only leaves it. Delete does nothing while anything in the side panel has the focus.",
+      "since": "H003",
+      "sig": "b7332a4c8627"
+    },
+    {
+      "id": "tool.pan",
+      "tip": "Move around the map by dragging it",
+      "what": "Drag the map to move around it, and turn the mouse wheel to zoom in or out at the pointer. With any tool, hold the middle mouse button and drag to move the map. Holding Space and dragging does the same while no button, slider, list, tick box or box you type in has the focus.",
+      "changes": "Only the view changes: the map, the trade and Undo stay as they are.",
+      "good": "The plus and minus keys zoom in and out with any tool, and the 0 key shows the whole map. These keys work only while no slider, list, tick box or box you type in has the focus: press Esc to leave it first. Right after you use a tool's button or a control of the side panel, it keeps the focus. The next drag with Space held then uses the tool instead of moving the map; the drag after that moves it. Space also types spaces into a box you type in.",
+      "since": "H003",
+      "sig": "beebe3080c07"
+    },
+    {
+      "id": "tool.land",
+      "tip": "Paint new land into the sea or a lake",
+      "what": "Drag across the water to paint new land where the brush passes, with a natural coastline. The map draws the new coast when you let go. The side panel sets the brush's size, how irregular the coast is, and how high the new land lies.",
+      "changes": "The coast changes where you paint, and the app works out the trade again. New land lies at the height set under “New land lies at”. It joins the nation it touches; a small island joins the nearest nation across the water, and a large one becomes a nation of its own. Land that joins two nations' land where no border parts them makes them one: the smaller nation and its name go. Land already there keeps its height and terrain. No settlement, road or river moves, and none takes a new name. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to paint water instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "see": ["panel.tool.land.new-land-lies-at", "panel.tool.land.brush-size", "panel.tool.land.natural-edge"],
+      "since": "H003",
+      "sig": "4e6cc2508a5f"
+    },
+    {
+      "id": "tool.water",
+      "tip": "Paint seas, bays and lakes into the land",
+      "what": "Drag across the land to turn it into water where the brush passes, with a natural shore. Water that meets the sea becomes sea; water closed in by land is a lake. The map draws the new shore when you let go. The side panel sets the brush's size and how irregular the shore is.",
+      "changes": "The coast changes where you paint, and the land the water takes loses its height. Where the water cuts land off, a large piece becomes a nation of its own, with a new name, and a small one joins the nearest nation across the water. The app works out the trade again. No settlement, road or river moves or goes: one the water covers stays where it stands. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to paint land instead, at the height set under “New land lies at”. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke. Select a settlement left in the water and press Delete to remove it.",
+      "see": ["panel.tool.water.brush-size", "panel.tool.water.natural-edge", "panel.tool.water.new-land-lies-at"],
+      "since": "H003",
+      "sig": "2349b2e1533c"
+    },
+    {
+      "id": "tool.mountains",
+      "tip": "Paint mountains on the land",
+      "what": "Drag across the land to paint mountains where the brush passes; the map draws them, with a natural edge, when you let go. The side panel shows how they look, and sets the brush's size and how irregular its edge is.",
+      "changes": "Mountains take the place of whatever terrain was there, and the land rises above the ground, highest towards the middle of an area. Only land takes them. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the ground's height, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the terrain back to open land instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["culture"],
+      "see": ["panel.tool.mountains.brush-size", "panel.tool.mountains.natural-edge"],
+      "since": "H003",
+      "sig": "f8e6c2cc767b"
+    },
+    {
+      "id": "tool.range",
+      "tip": "Raise a mountain range along a line you drag",
+      "what": "Drag a line across the land. When you let go, a natural mountain range rises along it, tapering at both ends. With “Add foothills” ticked, hills spread over the open land around it. The side panel sets the range's width and how irregular its edge is.",
+      "changes": "The terrain changes: mountains along the line, and foothills when ticked. The land rises above the ground there, and the app works out the trade again. A range can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. Only land takes them: the sea and lakes stay as they are. The coast, the ground's height, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole range in one step.",
+      "good": "Press [ or ] to make the range narrower or wider. A click without a drag raises one small patch of mountains. Press Esc before you let go to cancel the line.",
+      "terms": ["culture"],
+      "see": ["panel.tool.range.range-width", "panel.tool.range.add-foothills", "panel.tool.range.natural-edge"],
+      "since": "H003",
+      "sig": "0ad28bf79565"
+    },
+    {
+      "id": "tool.hills",
+      "tip": "Paint rolling hills on the land",
+      "what": "Drag across the land to paint rolling hills where the brush passes; the map draws them, with a natural edge, when you let go. The side panel shows how they look, and sets the brush's size and how irregular its edge is.",
+      "changes": "Hills take the place of whatever terrain was there, and the land rises gently above the ground. Only land takes them. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the ground's height, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the terrain back to open land instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["culture"],
+      "see": ["panel.tool.hills.brush-size", "panel.tool.hills.natural-edge"],
+      "since": "H003",
+      "sig": "b016673c484c"
+    },
+    {
+      "id": "tool.forest",
+      "tip": "Paint broadleaf forest on the land",
+      "what": "Drag across the land to paint broadleaf forest where the brush passes; the map draws it, with a natural edge, when you let go. The side panel shows how it looks, and sets the brush's size and how irregular its edge is.",
+      "changes": "Forest takes the place of whatever terrain was there; where hills or mountains stood, the land no longer rises above the ground. Only land takes it. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the ground's height, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the terrain back to open land instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["culture"],
+      "see": ["panel.tool.forest.brush-size", "panel.tool.forest.natural-edge"],
+      "since": "H003",
+      "sig": "52b4496c6e7e"
+    },
+    {
+      "id": "tool.pines",
+      "tip": "Paint pine forest on the land",
+      "what": "Drag across the land to paint pine forest where the brush passes; the map draws it, with a natural edge, when you let go. The side panel shows how it looks, and sets the brush's size and how irregular its edge is.",
+      "changes": "Pine forest takes the place of whatever terrain was there; where hills or mountains stood, the land no longer rises above the ground. Only land takes it. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the ground's height, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the terrain back to open land instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["culture"],
+      "see": ["panel.tool.pines.brush-size", "panel.tool.pines.natural-edge"],
+      "since": "H003",
+      "sig": "3cb63df96543"
+    },
+    {
+      "id": "tool.desert",
+      "tip": "Paint desert dunes on the land",
+      "what": "Drag across the land to paint desert dunes where the brush passes; the map draws them, with a natural edge, when you let go. The side panel shows how they look, and sets the brush's size and how irregular its edge is.",
+      "changes": "Desert takes the place of whatever terrain was there; where hills or mountains stood, the land no longer rises above the ground. Only land takes it. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the ground's height, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the terrain back to open land instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["culture"],
+      "see": ["panel.tool.desert.brush-size", "panel.tool.desert.natural-edge"],
+      "since": "H003",
+      "sig": "2e8c54f87aaf"
+    },
+    {
+      "id": "tool.swamp",
+      "tip": "Paint marshland on the land",
+      "what": "Drag across the land to paint marshland where the brush passes; the map draws it, with a natural edge, when you let go. The side panel shows how it looks, and sets the brush's size and how irregular its edge is.",
+      "changes": "Marshland takes the place of whatever terrain was there; where hills or mountains stood, the land no longer rises above the ground. Only land takes it. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the ground's height, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the terrain back to open land instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["culture"],
+      "see": ["panel.tool.swamp.brush-size", "panel.tool.swamp.natural-edge"],
+      "since": "H003",
+      "sig": "b69de86cdb71"
+    },
+    {
+      "id": "tool.plains",
+      "tip": "Clear the terrain back to open land",
+      "what": "Drag across the land to clear the terrain where the brush passes: forests, hills, mountains, deserts and swamps give way to open land. The map draws the change when you let go. The side panel sets the brush's size and how irregular its edge is.",
+      "changes": "The terrain changes where you paint; where hills or mountains stood, the land no longer rises above the ground. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. Biomes stay, and so do the coast, the ground's height, the rivers, the roads, the settlements and all names. Undo takes back the whole stroke in one step.",
+      "good": "Shift makes no difference to this brush. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["biome", "culture"],
+      "see": ["panel.tool.plains.brush-size", "panel.tool.plains.natural-edge"],
+      "since": "H003",
+      "sig": "23b8b742ede2"
+    },
+    {
+      "id": "tool.jungle",
+      "tip": "Paint a jungle biome over the land",
+      "what": "Drag across the land to paint a jungle biome where the brush passes; the map draws it, with a natural edge, when you let go. Inside it the terrain turns tropical; the side panel shows how each kind of terrain looks there, and sets the brush's size and how irregular its edge is.",
+      "changes": "The biome changes where you paint, and with it the look of the land and what the land gives; the terrain beneath keeps its kind, and only land takes it. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the heights, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the biome away instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["biome", "culture"],
+      "see": ["panel.tool.jungle.brush-size", "panel.tool.jungle.natural-edge"],
+      "since": "H003",
+      "sig": "e9a26be770f8"
+    },
+    {
+      "id": "tool.tundra",
+      "tip": "Paint a tundra biome over the land",
+      "what": "Drag across the land to paint a tundra biome where the brush passes; the map draws it, with a natural edge, when you let go. Inside it the terrain freezes over; the side panel shows how each kind of terrain looks there, and sets the brush's size and how irregular its edge is.",
+      "changes": "The biome changes where you paint, and with it the look of the land and what the land gives; the terrain beneath keeps its kind, and only land takes it. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the heights, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the biome away instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["biome", "culture"],
+      "see": ["panel.tool.tundra.brush-size", "panel.tool.tundra.natural-edge"],
+      "since": "H003",
+      "sig": "6f3b672e2b4a"
+    },
+    {
+      "id": "tool.glacier",
+      "tip": "Paint a glacier biome over the land",
+      "what": "Drag across the land to paint a glacier biome where the brush passes; the map draws it, with a natural edge, when you let go. Inside it ice and snow cover the terrain; the side panel shows how each kind of terrain looks there, and sets the brush's size and how irregular its edge is.",
+      "changes": "The biome changes where you paint, and with it the look of the land and what the land gives; the terrain beneath keeps its kind, and only land takes it. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the heights, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the biome away instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["biome", "culture"],
+      "see": ["panel.tool.glacier.brush-size", "panel.tool.glacier.natural-edge"],
+      "since": "H003",
+      "sig": "95105d842c04"
+    },
+    {
+      "id": "tool.mushrooms",
+      "tip": "Paint a mushroom biome over the land",
+      "what": "Drag across the land to paint a mushroom biome where the brush passes; the map draws it, with a natural edge, when you let go. Inside it the terrain grows fungi; the side panel shows how each kind of terrain looks there, and sets the brush's size and how irregular its edge is.",
+      "changes": "The biome changes where you paint, and with it the look of the land and what the land gives; the terrain beneath keeps its kind, and only land takes it. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the heights, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the biome away instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["biome", "culture"],
+      "see": ["panel.tool.mushrooms.brush-size", "panel.tool.mushrooms.natural-edge"],
+      "since": "H003",
+      "sig": "c42e0accb3f5"
+    },
+    {
+      "id": "tool.blessed",
+      "tip": "Paint blessed lands over the land",
+      "what": "Drag across the land to paint blessed lands where the brush passes; the map draws them, with a natural edge, when you let go. Inside them the terrain blooms and shines; the side panel shows how each kind of terrain looks there, and sets the brush's size and how irregular its edge is.",
+      "changes": "The biome changes where you paint, and with it the look of the land and what the land gives; the terrain beneath keeps its kind, and only land takes it. Blessed land turns its people good once it covers enough of their land, as the side panel says, unless you have chosen Good, Neutral or Evil for them under Alignment. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the heights, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the biome away instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["biome", "culture"],
+      "see": ["panel.tool.blessed.brush-size", "panel.tool.blessed.natural-edge"],
+      "since": "H003",
+      "sig": "d091eec7c3a7"
+    },
+    {
+      "id": "tool.cursed",
+      "tip": "Paint cursed lands over the land",
+      "what": "Drag across the land to paint cursed lands where the brush passes; the map draws them, with a natural edge, when you let go. Inside them the terrain withers and dies; the side panel shows how each kind of terrain looks there, and sets the brush's size and how irregular its edge is.",
+      "changes": "The biome changes where you paint, and with it the look of the land and what the land gives; the terrain beneath keeps its kind, and only land takes it. Cursed land turns its people evil once it covers enough of their land, as the side panel says, unless you have chosen Good, Neutral or Evil for them under Alignment. It also makes the places near it more dangerous. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the heights, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the biome away instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["biome", "culture"],
+      "see": ["panel.tool.cursed.brush-size", "panel.tool.cursed.natural-edge"],
+      "since": "H003",
+      "sig": "2d2beed60975"
+    },
+    {
+      "id": "tool.ashlands",
+      "tip": "Paint volcanic ashlands over the land",
+      "what": "Drag across the land to paint volcanic ashlands where the brush passes; the map draws them, with a natural edge, when you let go. Inside them the land lies under ash, and mountains become volcanoes; the side panel shows how each kind of terrain looks there, and sets the brush's size and how irregular its edge is.",
+      "changes": "The biome changes where you paint, and with it the look of the land and what the land gives; the terrain beneath keeps its kind, and only land takes them. Ashlands pull their people towards evil, half as hard as cursed land, unless you have chosen Good, Neutral or Evil for them under Alignment. They also make the places near them more dangerous. The app works out the trade again, and a stroke can change the culture of the people whose land it covers, unless you have chosen or fixed their culture. The coast, the heights, the rivers, the roads, the settlements and all names do not change. Undo takes back the whole stroke in one step.",
+      "good": "Hold Shift as you begin a stroke to clear the biome away instead. Press [ or ] to make the brush smaller or larger. Press Esc before you let go to cancel the stroke.",
+      "terms": ["biome", "culture"],
+      "see": ["panel.tool.ashlands.brush-size", "panel.tool.ashlands.natural-edge"],
+      "since": "H003",
+      "sig": "4d43f3fcaa9e"
+    },
+    {
+      "id": "tool.river",
+      "tip": "Draw a river from its source to its mouth",
+      "what": "Drag from where the river rises towards where it ends. When you let go, it runs from your starting point to where you let go, or until it reaches the sea, a lake or another river. Start on a river to draw a fork of it, or in a lake to draw its outflow. The side panel sets its size, how much it meanders and whether it takes a name.",
+      "changes": "A river appears. With “Name it” ticked, it takes a name, written along it where there is room; a fork has no name of its own. The river runs downhill all the way: where the land would have it climb, it cuts a valley, and the heights there change. The app works out the trade again. The coast, the terrain, the roads, the settlements and the other names do not change. Undo takes back the river, its name and its valley in one step.",
+      "good": "If no river appears, a message says why, such as a line too short or a start too close to the sea. If you begin a line in the sea, the app turns it round, so that the sea becomes its mouth. Press Esc before you let go to cancel the line.",
+      "see": ["panel.tool.river.size", "panel.tool.river.meandering", "panel.tool.river.name-it"],
+      "since": "H003",
+      "sig": "54b2c173046d"
+    },
+    {
+      "id": "tool.road",
+      "tip": "Lay a road between settlements",
+      "what": "Click a settlement, then another, to lay a road between them; clicking a road or open land starts or ends one there too. With smart routing ticked, it finds its way around mountains, cliffs and water, and goes by sea where wide water parts the two places. Where it can neither go round a range nor tunnel through it, it climbs over the range. Where cliffs bar every way, it lays none, and a message says why. Keep clicking to lay the next stretch from where the last one ended. Drag instead to lay a road by hand along your line.",
+      "changes": "Where the new road would run along another, it joins it instead of running beside it. The app works out the trade again, as goods travel by road. The land, the rivers, the settlements and all names do not change. Each stretch is one step of Undo.",
+      "good": "Esc, a right-click or a second click at the same spot stops the chain. With smart routing unticked, a road runs nearly straight from one place to the other, over water too, and no message says so.",
+      "see": ["panel.tool.road.size", "panel.tool.road.smart-routing-avoid-mountains-cliffs-and"],
+      "since": "H003",
+      "sig": "55cf7cff5258"
+    },
+    {
+      "id": "tool.border",
+      "tip": "Draw a border between nations or provinces",
+      "what": "Drag a rough line where the border should run, from coast to coast or from another border. When you let go, it settles into a natural line near yours, following rivers, ridges and the edges of terrain where it can. Under “Kind”, a realm border divides nations and a province border divides a nation into provinces.",
+      "changes": "Land the border closes off becomes a territory of its own, with a new name; a nation split in two keeps its name in the part with its capital. The app works out the trade again. The land, the rivers, the roads and the settlements stay where they are: the border bends around a settlement rather than cut through it. Undo takes back the border in one step.",
+      "good": "Start or end near another border to join it; an end near the coast or the map's edge runs on to it. A realm border joins only realm borders. Where no border fits your line, a message says why, such as a line too short or one not across land. Press Esc before you let go to cancel the line.",
+      "see": ["panel.tool.border.kind", "panel.tool.border.natural-wander"],
+      "since": "H003",
+      "sig": "408a0687357d"
+    },
+    {
+      "id": "tool.city",
+      "tip": "Found a settlement on the land where you click",
+      "what": "Click the land to found a settlement there. Its kind and stage follow the choices under this heading: on Auto they fit the land around it. With “Name automatically” ticked, it takes a name of its own; without, it takes a stand-in name, such as New village. The tool selects it at once, so that its settings show below.",
+      "changes": "The app works out the trade again, and the new settlement takes part in it at once, unless it is ruins: ruins take no part, but make the places near them more dangerous. Where its nation's capital is on Auto, it becomes the capital if it is the most important settlement there. Its nation's advancement and policies can change with it, and so can another nation's policies. A border that runs through the spot bends around it. The tool lays no road to it. The land does not change, and the other settlements keep their places, kinds, stages and names. Undo takes it back in one step.",
+      "good": "A click in the water founds nothing: a message asks for land. The Road tool lays its roads. “Name automatically” is one setting with the Landmark tool's: what you tick here holds there too.",
+      "terms": ["stage", "advancement", "policy"],
+      "see": ["panel.tool.city.kind", "panel.tool.city.stage-of-development", "panel.tool.city.name-automatically"],
+      "since": "H003",
+      "sig": "516312eff60f"
+    },
+    {
+      "id": "tool.landmark",
+      "tip": "Place a landmark anywhere on the map",
+      "what": "Click anywhere, on land or on water, to place a landmark there. On Auto its kind suits the spot. It takes the form of the place it stands in, and with “Name automatically” ticked it gets a name. The tool selects it at once, so that its settings show below.",
+      "changes": "The tool adds only the landmark: the land, the borders, the roads and the settlements do not change. A lair makes the places near it more dangerous. A tower or fortress near it is then supplied sooner, so the trade may change there; other landmarks leave the trade as it is. Undo takes it back in one step.",
+      "good": "On Auto, no two landmarks in a row are of the same kind. “Name automatically” is one setting with the Settlement tool's: what you tick here holds there too.",
+      "see": ["panel.tool.landmark.kind", "panel.tool.landmark.name-automatically"],
+      "since": "H003",
+      "sig": "29fe46f3a901"
+    },
+    {
+      "id": "tool.label",
+      "tip": "Name what lies at a spot: a sea, an island, a river and more",
+      "what": "Click what you want to name. On Auto a click names what lies there, such as the sea, a lake, a river, an island, a forest or mountains. The name settles on or beside what it names, clear of other names where it can. The tool selects it, or the river, at once, so that you can change it below.",
+      "changes": "The tool adds a label with a new name. A river's name runs along the river where it fits, and the river keeps it. Nothing else on the map changes, and the trade does not. Undo takes a new label back in one step.",
+      "good": "A river that bears its name already gets no second one: the click selects its name. A name does not fit along every river, such as one that runs nearly straight up and down the map or one too short for it. Such a river keeps the name all the same, and a message says that it cannot lie along the river.",
+      "see": ["panel.tool.label.choice-auto-region-sea"],
+      "since": "H003",
+      "sig": "9464c85697bd"
+    },
+    {
+      "id": "tool.riches",
+      "tip": "Paint how rich the soil, the woods, the ore or the stone are",
+      "what": "Drag across the land to paint how rich the soil, the woods, the ore or the stone are where the brush passes, as its section sets. While this tool is in hand, the map shows how rich the chosen one is. Hold Shift as you begin a stroke to restore the riches the map first had.",
+      "changes": "Only what the land gives changes, and the app works out the trade again when the stroke ends. Nothing drawn changes: the terrain, the borders and the settlements stay as they are. Each stroke is one step of Undo; a stroke that changes nothing takes none.",
+      "good": "A message after each stroke says what it painted or restored, or that nothing changed. This tool has no key of its own.",
+      "since": "H003",
+      "sig": "cf8687573182"
+    },
+    {
+      "id": "panel.tool.land.new-land-lies-at",
+      "tip": "The height above the sea of the land you paint, in metres",
+      "what": "Land painted with the Land brush, or with Shift held and the Water brush, lies at this height, from {min} to {max} metres. High enough, it meets the sea in cliffs: the line under the slider says from what height.",
+      "changes": "It changes only the land you paint after it. Land already there keeps its height.",
+      "good": "The Elevation tool shapes the new land further.",
+      "see": ["tool.elev"],
+      "same": ["panel.tool.water.new-land-lies-at"],
+      "since": "H003",
+      "sig": "dc1236c0b2d6"
+    },
+    {
+      "id": "panel.tool.range.range-width",
+      "tip": "How wide a mountain range you drag will be, in map units",
+      "what": "Sets how wide a range you drag will be across its middle, from {min} to {max} map units: it tapers towards its ends. While you drag, a band as wide as this follows your line.",
+      "changes": "It changes only the ranges you draw after it. Ranges already there keep their width.",
+      "good": "The [ and ] keys make it narrower or wider as you work.",
+      "terms": ["map unit"],
+      "since": "H003",
+      "sig": "9ad8f0263c76"
+    },
+    {
+      "id": "panel.tool.range.add-foothills",
+      "tip": "Spread hills around a new mountain range",
+      "what": "Ticked, hills spread in patches around a new range, over open land only. Unticked, the range rises with no foothills.",
+      "changes": "It changes only the ranges you draw after it. Forests, deserts and the other kinds of terrain around a range keep their kind either way.",
+      "since": "H003",
+      "sig": "6bbf2a8c4b35"
+    },
+    {
+      "id": "panel.tool.river.size",
+      "tip": "How wide a new river is, from a brook to a raging river",
+      "what": "Sets how wide the rivers you draw will be. The name beside the slider says what that is: a brook, a stream, a river, a great river or a raging river.",
+      "changes": "It changes only the rivers you draw after it. A river already there keeps its size: select it to change that.",
+      "since": "H003",
+      "sig": "c2104a444348"
+    },
+    {
+      "id": "panel.tool.river.meandering",
+      "tip": "How much a new river winds",
+      "what": "At {min} a new river keeps to your line. The higher you set it, the wider it winds, and a large river winds more widely than a small one.",
+      "changes": "It changes only the rivers you draw after it.",
+      "since": "H003",
+      "sig": "d02b958b2401"
+    },
+    {
+      "id": "panel.tool.river.name-it",
+      "tip": "Give a new river a name",
+      "what": "Ticked, a new river takes a name in the style of the people it runs through, written along it where there is room. Unticked, it has none: the Label tool can name it later.",
+      "changes": "It changes only the rivers you draw after it. A fork takes no name either way: it goes by the name of its river.",
+      "since": "H003",
+      "sig": "6312b75bc69f"
+    },
+    {
+      "id": "panel.tool.road.size",
+      "tip": "How large a new road is, from a footpath to a paved merchant route",
+      "what": "Sets the size of the roads you lay. The name beside the slider says what that is: a footpath, a trail, a road, a highway or a paved merchant route. The larger the road, the bolder the map draws it and the further goods go along it, as the Trade tab says.",
+      "changes": "It changes only the roads you lay after it, but for one thing: a road laid along a smaller one for a good stretch makes it as large. Select a road to change its own size.",
+      "since": "H003",
+      "sig": "537a37fe3903"
+    },
+    {
+      "id": "panel.tool.road.smart-routing-avoid-mountains-cliffs-and",
+      "tip": "Let a new road find its own way around mountains, cliffs and water",
+      "what": "Ticked, a road laid by clicks finds its own way around mountains, cliffs and water. Where going round is a long way, it may cross narrow water on a bridge or tunnel through a thin range. Where it can neither go round a range nor tunnel through it, it climbs over the range. Where wide water parts the two places, it goes by sea. Where cliffs bar every way, it lays no road, and a message says how to open one. Unticked, it runs nearly straight from one place to the other, over water too.",
+      "changes": "It changes only the roads you lay after it. A road you drag by hand follows your line either way.",
+      "good": "To lay a road already there anew by smart routing, select it and press “Re-route smartly”.",
+      "since": "H003",
+      "sig": "fc066ae339b2"
+    },
+    {
+      "id": "panel.tool.border.kind",
+      "tip": "Choose whether a new border divides nations or provinces",
+      "what": "A realm border divides nations; a province border divides a nation into provinces. A realm border joins only realm borders, while a province border can join either kind.",
+      "changes": "It changes only the borders you draw after it. Select a border to change its own kind.",
+      "since": "H003",
+      "sig": "7574036d46e6"
+    },
+    {
+      "id": "panel.tool.border.natural-wander",
+      "tip": "How far a new border may stray from your line to follow the land",
+      "what": "At {min} a border keeps close to the line you drag. The higher you set it, the further it may stray to follow rivers, ridges and the edges of terrain.",
+      "changes": "It changes only the borders you draw after it, and those you lay anew with “Redraw naturally” on a selected border.",
+      "since": "H003",
+      "sig": "5c2bca178b84"
+    },
+    {
+      "id": "panel.tool.label.choice-auto-region-sea",
+      "tip": "Choose what kind of name a click gives, or leave it to Auto",
+      "what": "On Auto a click names what lies there, in lettering that suits it, and knows rivers, islands, capes, bays and straits. Region, Sea and Feature set the lettering yourself: Region gives large spaced capitals, Sea italics, and Feature smaller italics. Sea also gives the name of a sea, or of a lake on a lake; the others give a name of the land.",
+      "changes": "It changes only the labels you place after it. Select a label to change its own style.",
+      "since": "H003",
+      "sig": "6d3e94ef1b24"
+    }
+  ]
+}

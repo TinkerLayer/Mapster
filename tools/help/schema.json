@@ -1,0 +1,32 @@
+{
+  "about": "H001: the help contract. An entry of help is data, kept in tools/help/entries/*.json and keyed by a control's id from tools/help/controls.json; js/helpdata.js is made from these files (H002). An entry file is { \"about\": \"what it covers\", \"entries\": [ entry, ... ] }; the glossary is tools/help/glossary.json, { \"about\": ..., \"terms\": { term: { \"say\": ..., \"forms\": [...] } } }. tools/help/check.cjs holds every entry and every term to this file and to the writing rules (tools/help/README.md). A field marked p1 is needed for a control of priority P1 (an i mark); a P2 control (a tooltip and an accessible name) needs only its tip; a P3 one has no entry.",
+  "entry": {
+    "id": { "type": "string", "need": "always", "about": "the control's id, as tools/help/controls.json gives it" },
+    "tip": { "type": "string", "need": "always", "max": 90, "about": "the tooltip: one line that says what it does, in under 90 characters, one sentence, no full stop needed" },
+    "name": { "type": "string", "need": "never", "max": 60, "about": "the name a screen reader says, where the visible label alone does not say it (an icon, a sign); left out, the label is the name" },
+    "what": { "type": "string", "need": "p1", "about": "What it does: what you will see happen when you use it" },
+    "changes": { "type": "string", "need": "p1", "about": "What changes, and what does not: the map, the economy, an export, the view; it says what is not affected" },
+    "good": { "type": "string", "need": "never", "about": "Good to know: a limit, a shortcut, how it goes with another control" },
+    "terms": { "type": "array", "of": "string", "need": "never", "about": "the glossary terms the entry uses, each of tools/help/glossary.json: the field links them" },
+    "see": { "type": "array", "of": "id", "need": "never", "about": "controls the field points to, by their ids" },
+    "same": { "type": "array", "of": "id", "need": "never", "about": "controls that take this same entry (the brushes' Brush size): their ids; each needs the same signature" },
+    "since": { "type": "string", "need": "always", "pattern": "^(Update [0-9]+|[VHT][0-9]{3}(\\.R[0-9]{2})?)$", "about": "when the control or this entry came: the patch notes' update, or the ticket" },
+    "sig": { "type": "string", "need": "always", "pattern": "^[0-9a-f]{12}$", "about": "the control's signature when the entry was written (controls.json: sig); when the control changes, the stale check fails until the entry is read again and its sig set anew" }
+  },
+  "tokens": {
+    "about": "Figures the program knows are never typed by hand: they are tokens, filled from the control's signature or from another control's, so that they cannot drift. A token stands in braces in any text field.",
+    "{min}": "the least it takes (a slider, a number)",
+    "{max}": "the most it takes",
+    "{step}": "how much one step moves it",
+    "{default}": "what it is set to before anyone changes it (a tool's setting, a dialog's)",
+    "{options}": "its choices, as a list in words",
+    "{label}": "its own label",
+    "{see:<id>}": "another control, by its label, as a link",
+    "{code:<name>}": "a figure the program's code holds, read from the code itself (V016): cards-page (Report.CARDS_PAGE, the most kinds of building a place's buildings show as cards before they print as a table) and reduced-at (Report.REDUCED_AT, the most places, ruins aside, a report holds before it prints shorter). Typed by hand in the help of the report's picker (dlg.export.report), such a figure is an error"
+  },
+  "term": {
+    "say": { "type": "string", "need": "always", "about": "what the term means, in one or two plain sentences" },
+    "forms": { "type": "array", "of": "string", "need": "never", "about": "other forms of the word the checker counts as the term (plurals, the verb)" },
+    "see": { "type": "array", "of": "string", "need": "never", "about": "other terms" }
+  }
+}

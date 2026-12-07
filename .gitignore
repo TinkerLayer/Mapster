@@ -1,0 +1,14 @@
+# Node, if you install anything to work on the tools
+node_modules/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Your own maps, exports and scratch work
+*.mapster.json
+*.log
+tmp/

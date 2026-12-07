@@ -1,0 +1,208 @@
+{
+  "about": "The help of the Export dialog's own controls (H006, bundle B31 part W10, from the drafts of part W8 and the early reader's findings): the formats, the PNG image's width and its presets, the PDF document's paper, orientation, margin and print quality, the poster on sheets (its size, custom width, printer paper, glue overlap, print quality and guide page), Export and Cancel. The report's picker inside the dialog has its entries in export-report.json (B29). Each entry was read against index.html (dlgExport) and js/app.js (fileBase, reportBase, PAPER, pdfPlan, tilePlan, exportTiles, updateExportInfo, reportSelection, openExport, doExport and their handlers), and each sentence is held to the app by output/economy-handoffs/B31/checks/help-truth-export.cjs on the continent of seed 901 and on open-sea maps of other shapes: the files Export gives, read byte for byte (the PNG's size and pixels, each PDF page's size, picture, placement, lines and words), the guide page's frames and names read from its pixels, and the dialog's settings after it closes and after a reload. Q4 (the checkpoint's mends, 6 December 2026) added Cancel pressed while a poster is made, the presets on open seas twice and three times as tall as wide, the report as a PDF with the dialog left open (and with its window refused), and the poster's sheets counted apart from the guide page; the good fields were made shorter, and the rule of a file's name now stands in btnSave alone (files.json). The sentence that the same settings give the same image, PDF or poster was left out: in headless Edge a poster can lose the browser's drawing, and later images then differ (an app fault for the owner).",
+  "entries": [
+    {
+      "id": "expFmt",
+      "tip": "Choose what Export makes: a picture, a PDF, a poster in sheets, the world or a report",
+      "what": "Each choice shows its own settings under the buttons. PNG image is one picture of the whole map. PDF document puts the map on one page of the paper you choose. Print on A4 sheets splits the map over sheets for a home printer, to trim and glue into a poster. World file saves the whole world in one file, as Save does, to open again with Import. Politics and economy report shows the report's choices.",
+      "changes": "Choosing makes nothing yet: Export does. The dialog keeps your choice and its settings when it closes, and shows them when you open it again, until you reload the page. After a new map or an import, the report's entries start again all chosen. The map, its trade, Undo and the autosave do not change.",
+      "good": "Print on A4 sheets can print on US Letter too: choose it in {see:tileSheet}.",
+      "terms": [
+        "world file"
+      ],
+      "see": [
+        "expGo",
+        "tileSheet",
+        "dlg.export.report.export-as",
+        "btnSave"
+      ],
+      "since": "H006",
+      "sig": "d0b64248a1f0"
+    },
+    {
+      "id": "expW",
+      "tip": "Set the PNG image's width in pixels; its height follows the map's shape",
+      "what": "Export makes a PNG image this many pixels wide, with the whole map in it, as tall as the map's shape makes it. The line under the buttons shows its size in pixels. It also shows how large it prints at 300 dpi, and the scale of that print.",
+      "changes": "It changes the PNG image Export makes: a wider image has more pixels and makes a larger file. Nothing on the map changes.",
+      "good": "Mapster takes a width under {min} as {min}, and one over 16384 as 16384. When the image would be too large for your browser, the line says “too large for the browser” instead, and Export refuses it with a message.",
+      "terms": [
+        "dpi"
+      ],
+      "see": [
+        "expPresets"
+      ],
+      "since": "H006",
+      "sig": "b67e69ded3d5"
+    },
+    {
+      "id": "expPresets",
+      "tip": "Put a common width into the box above with one press",
+      "what": "Each button writes its width into {see:expW}: {options} pixels. The line under them shows the new size at once. Export then makes the image at that width, unless the line says it is too large for the browser.",
+      "changes": "The width in the box and the line under it change: you can still type any other width. Export alone makes the image, and nothing on the map changes.",
+      "good": "3840 is as wide as a 4K screen. For a print, the line shows how large each width prints at 300 dpi.",
+      "terms": [
+        "dpi"
+      ],
+      "see": [
+        "expW"
+      ],
+      "since": "H006",
+      "sig": "3aea74e8f918"
+    },
+    {
+      "id": "expPaper",
+      "tip": "Choose the size of the PDF's page",
+      "what": "The PDF is one page of this paper. Mapster fits the map inside the margin, whole and in its own shape, and centres it on the page. The line under the settings shows the map's size on the page in mm, the scale of the print and its pixels.",
+      "changes": "It changes the PDF Export makes: its page, the map's size on the page and the file's size. Nothing on the map changes.",
+      "good": "On a large paper Mapster may use fewer dots per inch than you chose, so that your browser can hold the picture. The line then shows the dpi it uses. The file's name ends with the paper, such as -A3.pdf or -Letter.pdf.",
+      "terms": [
+        "dpi"
+      ],
+      "see": [
+        "expOrient",
+        "expMargin",
+        "expDpi"
+      ],
+      "since": "H006",
+      "sig": "9ee1ac92190a"
+    },
+    {
+      "id": "expOrient",
+      "tip": "Turn the PDF's page on its side or upright, or let the map's shape choose",
+      "what": "Match map turns the page on its side when the map is wider than tall, and upright when it is not. Landscape always turns it on its side, and Portrait always upright. Either way Mapster fits the map inside the margin, whole and in its own shape.",
+      "changes": "It turns the PDF's page. On a page that does not match the map's shape, the map comes out smaller, with more white round it. Nothing on the map changes.",
+      "see": [
+        "expPaper"
+      ],
+      "since": "H006",
+      "sig": "8ee31fb9cc4b"
+    },
+    {
+      "id": "expMargin",
+      "tip": "Set the white border round the map on the PDF's page, in mm",
+      "what": "Mapster fits the map inside this border, whole and in its own shape, so a wider margin gives a smaller map. At {min} the map reaches two edges of the page. The line under the settings shows the map's size on the page.",
+      "changes": "It changes the map's size and place on the page, never the paper. Nothing on the map changes.",
+      "good": "Mapster takes a margin wider than a third of the page's shorter side as a third, and an empty box as {min}.",
+      "see": [
+        "expPaper"
+      ],
+      "since": "H006",
+      "sig": "60d2751fdb39"
+    },
+    {
+      "id": "expDpi",
+      "tip": "Choose how sharp the PDF's map prints: more dots per inch, a larger file",
+      "what": "The map goes into the PDF as one picture, with this many pixels to each inch (2.54 cm) of paper. The more, the sharper it prints. The line under the settings shows its pixels. 150 dpi makes a smaller file, for a draft.",
+      "changes": "It changes the picture's sharpness and the file's size: the paper, the margin and the map's size on the page stay as they are. Nothing on the map changes.",
+      "good": "On a large paper Mapster may use fewer dots per inch than you chose, so that your browser can hold the picture. The line then shows the dpi it uses.",
+      "terms": [
+        "dpi"
+      ],
+      "see": [
+        "expPaper"
+      ],
+      "since": "H006",
+      "sig": "310f3a908b30"
+    },
+    {
+      "id": "tileSize",
+      "tip": "Choose how large the finished poster is, or type its width",
+      "what": "The poster is the whole map, fitted inside the size you choose, turned the same way as the map. Custom width… shows {see:tileCustom}. The line under the settings shows how many sheets the poster needs, its size in cm and its scale.",
+      "changes": "It changes the poster's size, and with it how many sheets it needs. Nothing on the map changes.",
+      "good": "The poster fits inside the paper the list names: one side as long as the paper's, the other shorter unless the map has the paper's shape. The line shows the poster's size.",
+      "see": [
+        "tileCustom",
+        "tileSheet"
+      ],
+      "since": "H006",
+      "sig": "1c14fc5f8e63"
+    },
+    {
+      "id": "tileCustom",
+      "tip": "Type the finished poster's width in cm; its height follows the map's shape",
+      "what": "Shows when you choose Custom width… in {see:tileSize}. The poster is this many cm wide, with the whole map in it, and as tall as the map's shape makes it. The line under the settings shows how many sheets it needs.",
+      "changes": "It changes the poster's size, and with it how many sheets it needs. Nothing on the map changes.",
+      "good": "It takes {min} to {max} cm. Mapster takes a width outside them as the nearer of the two, and an empty box or 0 as {default} cm.",
+      "see": [
+        "tileSize"
+      ],
+      "since": "H006",
+      "sig": "4ac4d5a391d9"
+    },
+    {
+      "id": "tileSheet",
+      "tip": "Choose the paper your printer takes, A4 or US Letter",
+      "what": "Every sheet of the poster is a page of this paper, upright or on its side, whichever needs fewer sheets. A border at each edge leaves room for the printer, the ticks and the sheet's caption.",
+      "changes": "It changes the sheets: the poster stays the same size, and the line shows how many sheets it needs. Nothing on the map changes.",
+      "good": "The format keeps its name Print on A4 sheets whichever paper you choose here. The file's name ends with the paper, such as -A4.pdf or -Letter.pdf.",
+      "see": [
+        "tileSize"
+      ],
+      "since": "H006",
+      "sig": "ea96ae7b86a3"
+    },
+    {
+      "id": "tileOverlap",
+      "tip": "Set how far each sheet overlaps the next, to glue the poster together",
+      "what": "Each sheet repeats a strip this wide of its neighbour's picture. A dashed line marks where to trim, and small ticks mark where the next sheet's picture begins. Trim along the dashed line, slide the trimmed edge over its neighbour until the picture lines up, and glue or tape it.",
+      "changes": "It changes the sheets: the poster stays the same size, and the line shows how many sheets it needs. Nothing on the map changes.",
+      "good": "It takes {min} to {max} mm. Mapster takes a larger figure as {max}, and a smaller one or an empty box as {min}. At {min} the sheets meet edge to edge, with no dashed lines or ticks, though their captions and the guide page still ask you to trim.",
+      "see": [
+        "tileSheet",
+        "tileGuide"
+      ],
+      "since": "H006",
+      "sig": "4f2225a9ad7e"
+    },
+    {
+      "id": "tileDpi",
+      "tip": "Choose how sharp each sheet prints: more dots per inch, a larger file",
+      "what": "Each sheet's part of the map goes into the PDF as a picture, with this many pixels to each inch (2.54 cm) of paper. The more, the sharper it prints and the larger the file.",
+      "changes": "It changes the sheets' sharpness and the file's size: the number of sheets, the poster's size and the guide page stay as they are. Nothing on the map changes.",
+      "good": "150 dpi makes the smallest file, and 300 dpi the sharpest print.",
+      "terms": [
+        "dpi"
+      ],
+      "see": [
+        "tileGuide"
+      ],
+      "since": "H006",
+      "sig": "18cf6f16c078"
+    },
+    {
+      "id": "tileGuide",
+      "tip": "Begin the poster's PDF with a page that shows how the sheets fit together",
+      "what": "The PDF then begins with a guide page: the whole map, with each sheet's part framed in red and named by its row's letter and its column's number, A1 at the top left. Under its title it says how many sheets there are, across and down, and the poster's size. It gives the steps: print at 100%, trim, lay out and glue.",
+      "changes": "It adds the PDF's first page, and the line says “+ guide page” while it is ticked. Untick it, and the PDF holds the sheets alone. The sheets, the poster and the map do not change.",
+      "good": "Each sheet's caption also gives its name, its row and its column, so you can lay the sheets out without the guide.",
+      "see": [
+        "tileOverlap"
+      ],
+      "since": "H006",
+      "sig": "9771895080c7"
+    },
+    {
+      "id": "expGo",
+      "tip": "Make the chosen file, or open the report to print, with these settings",
+      "what": "Export makes what the buttons at the top choose, with the settings under them. Your browser saves the file to your downloads, named after the map's title as {see:btnSave} names a world file, though the report's name keeps every letter. The dialog says “Done — check your downloads.” and closes itself.",
+      "changes": "Export only reads the map: the map, its trade, Undo and the autosave stay as they are. For another copy, open the dialog again and press Export.",
+      "good": "A large file can take a few seconds, and {see:expCancel} does not stop it: the dialog closes, but the file still comes. If Export cannot make it, the dialog stays open and says why, after “Export failed:”. With the report as a PDF, Export opens it in a window of its own instead, and the dialog stays open to say what to do.",
+      "terms": [
+        "world file"
+      ],
+      "see": [
+        "expFmt",
+        "dlg.export.report.export-as",
+        "btnSave"
+      ],
+      "since": "H006",
+      "sig": "6b19e1f07e43"
+    },
+    {
+      "id": "expCancel",
+      "tip": "Close the dialog; it keeps your settings until you reload the page",
+      "since": "H006",
+      "sig": "05c79d1cf064"
+    }
+  ]
+}

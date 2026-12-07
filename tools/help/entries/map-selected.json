@@ -1,0 +1,217 @@
+{
+  "about": "The help of the sheets the side panel shows for a selected river, road, label and border (H003, bundle B30 part W3). Each sentence is held to the app by output/economy-handoffs/B30/checks/help-truth-selected.cjs on the continent of seed 901. The chips are P2: a tip that says where they lead, their own tooltip kept.",
+  "entries": [
+    {
+      "id": "panel.sel.river.name",
+      "tip": "The river's name: type to change it",
+      "what": "Type, and the river takes the new name as you type. Where its name lies along the river, the map shows the new name there. Empty the box, and the river has no name, and its name leaves the map.",
+      "changes": "Only names change: the river's course, the land and the trade stay as they are. A name typed where the map shows none is not written on the map. Typing in a row is one step of Undo.",
+      "good": "To keep the name on the map, select the old name and type over it. To write a typed name on the map, click the river again and press {see:panel.sel.river.write-its-name-on-the-map}.",
+      "see": ["panel.sel.river.name-suggest-a-name", "panel.sel.river.write-its-name-on-the-map"],
+      "since": "H003",
+      "sig": "f16d88a05a03"
+    },
+    {
+      "id": "panel.sel.river.name-suggest-a-name",
+      "tip": "Give the river a new name in the style of the people it runs through",
+      "what": "Gives the river a new name in the style of the people at the middle of its course, and puts it in the box. It writes the name along the river where there is room. Each press draws another name.",
+      "changes": "Only names change: the river's course, the land and the trade stay as they are. Presses in a row, with any typing, are one step of Undo.",
+      "since": "H003",
+      "sig": "798c15efe128"
+    },
+    {
+      "id": "panel.sel.river.write-its-name-on-the-map",
+      "tip": "Write the river's name along it on the map, where there is room",
+      "what": "Shown when the river has a name that the map does not show. It writes the name along the river, turned and bent as the river runs, clear of other names.",
+      "changes": "It only adds a label: the river, its name and the trade stay as they are. Where there is no room for the name, a message says so, and it writes nothing.",
+      "good": "The name is then a label of its own: select it to change its size, turn or bend.",
+      "since": "H003",
+      "sig": "6bb5588aeeff"
+    },
+    {
+      "id": "panel.sel.river.size",
+      "tip": "How wide the river is, from a brook to a raging river",
+      "what": "Drag to make the river narrower or wider, from {min} to {max}. The words beside the slider name its size: Brook, Stream, River, Great river or Raging river. Made wider than its valley, it cuts a broader valley a moment after you stop.",
+      "changes": "A river made narrower keeps its valley. Its course, its name and the trade stay as they are. One drag, with the valley it cuts, is one step of Undo.",
+      "since": "H003",
+      "sig": "56b08daf6d21"
+    },
+    {
+      "id": "panel.sel.river.delete",
+      "tip": "Delete this river, with its name",
+      "what": "Takes the river off the map, with its name.",
+      "changes": "The valley it cut stays in the land, and the other rivers, the roads and the settlements stay as they are. The app works out the trade again, as soil by a river is richer. Undo brings the river back with its name.",
+      "since": "H003",
+      "sig": "9f86cec130a1"
+    },
+    {
+      "id": "panel.sel.road.size",
+      "tip": "How big the road is, from a footpath to a paved merchant route",
+      "what": "Drag to choose the road's size, from a footpath at {min} to a paved merchant route at {max}. The map draws each size in its own way, and the words beside the slider name it. The bigger the road, the more cheaply goods travel along it.",
+      "changes": "The app works out the trade again. The settlements and the land stay as they are. One drag is one step of Undo.",
+      "good": "A sea route has no size: the slider shows only for a road over land.",
+      "since": "H003",
+      "sig": "9f89425935eb"
+    },
+    {
+      "id": "panel.sel.road.sea-route-dotted-across-water",
+      "tip": "Make the road a sea route, by ship between the places at its ends",
+      "what": "Tick it, and the road becomes a sea route: goods go by ship between the places at its two ends. Untick it, and it becomes a road over land along the same line.",
+      "changes": "The line stays where it is, and so do the settlements. The app works out the trade again. Clicks in a row are one step of Undo.",
+      "good": "Below it, the sheet says how long the road is and what goes along it each season.",
+      "since": "H003",
+      "sig": "c65b24667cf1"
+    },
+    {
+      "id": "panel.sel.road.re-route-smartly",
+      "tip": "Lay the road anew between its two ends, by smart routing where it can",
+      "what": "Lays the road anew between its two ends, along the way smart routing finds. The new road never runs up or down a cliff; it may tunnel through a mountain or cross water on a bridge. Where the new line runs along other roads, it joins them: the road may grow shorter, split into stretches or go altogether. It lays a sea route anew as a gently wavering line straight between its ends. It does the same with a road where water bars every way.",
+      "changes": "The settlements and the land stay as they are, and the app works out the trade again. Where cliffs bar every way, the road stays as it is, and a message says how to open one. Each press is one step of Undo.",
+      "see": ["panel.tool.road.smart-routing-avoid-mountains-cliffs-and"],
+      "since": "H003",
+      "sig": "83ad79fa540d"
+    },
+    {
+      "id": "panel.sel.road.delete",
+      "tip": "Delete this stretch of road",
+      "what": "Takes this stretch of road off the map. Roads that meet it stay.",
+      "changes": "The settlements at its ends, the land and all names stay as they are. The app works out the trade again without it. Undo brings it back.",
+      "since": "H003",
+      "sig": "9f86cec130a1"
+    },
+    {
+      "id": "panel.sel.label.text",
+      "tip": "The label's words; for a nation, province or river, its name",
+      "what": "Type, and the label shows the new words as you type. The label of a nation, a province or a river renames it. The app lays a nation's or province's label anew to fit its land, and a lake's name anew on its lake, as large as fits.",
+      "changes": "Only the names and their labels change: the land, the borders and the trade stay as they are. Typing in a row is one step of Undo.",
+      "since": "H003",
+      "sig": "3c1dca3ce071"
+    },
+    {
+      "id": "panel.sel.label.text-suggest-a-name",
+      "tip": "Suggest a new name for what the label names",
+      "what": "Gives the label a new name and puts it in the box. A nation or province gets one in the style of its people, and a river a river's name. Any other label gets a name for what lies there, in the style of the people there, if any. A label for a coastal feature, such as an island, takes the style of the nearest people, if any, when it stands on water.",
+      "changes": "As with typing, the label of a nation, province or river renames it, and the app lays a lake's name anew on its lake. Only the names and their labels change: the land and the trade stay as they are. Presses in a row, with any typing, are one step of Undo.",
+      "since": "H003",
+      "sig": "dbb945f16183"
+    },
+    {
+      "id": "panel.sel.label.style",
+      "tip": "How the letters look: as a nation's, a province's, a sea's or a feature's name",
+      "what": "Region writes the words upright in bold, widely spaced capitals, and Province in thinner italic capitals. Sea writes them in italics as typed, in the colour of water names, and Feature in close-set italics as typed.",
+      "changes": "Only the look of the letters changes: the words, size, place and turn stay as they are. With {see:panel.sel.label.soft-glow} on Auto, the glow follows the style. Choices in a row are one step of Undo.",
+      "see": ["panel.sel.label.soft-glow"],
+      "since": "H003",
+      "sig": "ab628ad58a27"
+    },
+    {
+      "id": "panel.sel.label.size",
+      "tip": "How big the label's letters are",
+      "what": "Drag to make the letters smaller or larger, from {min} to {max}. The label grows and shrinks about its middle.",
+      "changes": "Only the size changes: the words, style, place and turn stay as they are. One drag is one step of Undo.",
+      "good": "With {see:panel.sel.label.soft-glow} on Auto, a Sea name gets its glow once it is large enough.",
+      "see": ["panel.sel.label.soft-glow"],
+      "since": "H003",
+      "sig": "b9d158d842ea"
+    },
+    {
+      "id": "panel.sel.label.rotation",
+      "tip": "Turn the label, in degrees",
+      "what": "Drag to turn the label about its middle, from {min} to {max} degrees. At 0 it lies level; above 0 its right end dips, and below 0 it rises.",
+      "changes": "Only its turn changes: the words, size and place stay as they are. One drag is one step of Undo.",
+      "since": "H003",
+      "sig": "7a12b1a3a23a"
+    },
+    {
+      "id": "panel.sel.label.curve",
+      "tip": "Bend the label into an arch or a bowl",
+      "what": "Drag to bend the line of letters, from {min} to {max}. Above 0 it arches, its ends lower than its middle; below 0 it sags like a bowl, and at 0 it runs straight.",
+      "changes": "Only its bend changes: the words, size, place and turn stay as they are. One drag is one step of Undo.",
+      "since": "H003",
+      "sig": "a72f6dfb9656"
+    },
+    {
+      "id": "panel.sel.label.soft-glow",
+      "tip": "Whether a soft light glow lies behind the letters",
+      "what": "On lays a soft light glow behind the letters, and Off leaves it out. Auto gives the glow to Region names and to large Sea names.",
+      "changes": "Only the glow changes: the words, the size and the place stay as they are. Choices in a row are one step of Undo.",
+      "since": "H003",
+      "sig": "d7a9743d94c7"
+    },
+    {
+      "id": "panel.sel.label.fit-in-place",
+      "tip": "Lay the label anew where it belongs, clear of other names",
+      "what": "Lays the label anew where it belongs, clear of other names. It lays a nation's or province's name in its land, wherever it stood before; a name too big for its land may run out over the water beside it. It lays a river's name along its river. It lays any other on the lake, the sea or the patch of land where it stands, such as a forest. A name made smaller than usual grows back to its usual size, where there is room.",
+      "changes": "The words stay as they are, and so do the land and the trade. Each press is one step of Undo, which puts the label back where it was.",
+      "since": "H003",
+      "sig": "0f3e462817a2"
+    },
+    {
+      "id": "panel.sel.label.delete",
+      "tip": "Delete this label from the map",
+      "what": "Takes the label off the map.",
+      "changes": "Undo brings it back. A nation or province keeps its name, but its label stays off the map, even after {see:panel.map.tidy-names}. A river keeps its name, and its sheet offers to write it again. The land and the trade stay as they are.",
+      "see": ["panel.map.tidy-names", "panel.sel.river.write-its-name-on-the-map"],
+      "since": "H003",
+      "sig": "9f86cec130a1"
+    },
+    {
+      "id": "panel.sel.label.chip.nation",
+      "tip": "Select the nation this label names, and show it on the map",
+      "since": "H003",
+      "sig": "c17f736ad375"
+    },
+    {
+      "id": "panel.sel.label.chip.province",
+      "tip": "Select the province this label names, and show it on the map",
+      "since": "H003",
+      "sig": "3556a0005a43"
+    },
+    {
+      "id": "panel.sel.label.chip.river",
+      "tip": "Select the river this label names, and show it on the map",
+      "since": "H003",
+      "sig": "290b34b40e25"
+    },
+    {
+      "id": "panel.sel.border.chip.nation",
+      "tip": "Select one of the two nations this border parts, and show it on the map",
+      "since": "H003",
+      "sig": "c17f736ad375"
+    },
+    {
+      "id": "panel.sel.border.chip.province",
+      "tip": "Select one of the two provinces this border parts, and show it on the map",
+      "since": "H003",
+      "sig": "3556a0005a43"
+    },
+    {
+      "id": "panel.sel.border.kind",
+      "tip": "Whether the border parts two nations or two provinces of one nation",
+      "what": "A realm border parts two nations; a province border divides a nation into provinces. Choose the other kind, and the app divides the land again at once. As a province border, it makes its two nations one, divided into provinces. The nation with more land keeps its name, label and capital; the other's go. As a realm border, it splits its nation where it closes off land. The part without the capital becomes a new nation, with a new name.",
+      "changes": "Settlements, roads and the land stay where they are, but settlements may change nation or province. The app works out the trade again, and each nation's people and policies, which may change too. Undo takes it back in one step.",
+      "terms": ["policy"],
+      "since": "H003",
+      "sig": "d23e7b72efcc"
+    },
+    {
+      "id": "panel.sel.border.redraw-naturally",
+      "tip": "Lay the border anew, close to where it runs now",
+      "what": "Lays the border anew, close to where it runs now. How far the new line may stray from it is the Border tool's {see:panel.tool.border.natural-wander} setting. Each press lays another line.",
+      "changes": "Settlements stay where they are, but one may fall on the other side, and the app works out the trade again. A border that ended on this one may no longer meet it, and then divides nothing. Each press is one step of Undo.",
+      "good": "Where it cannot lay a line, such as where the land under the border has gone, a message says why, and the border stays as it is.",
+      "see": ["panel.tool.border.natural-wander"],
+      "since": "H003",
+      "sig": "e0f9fa11aadd"
+    },
+    {
+      "id": "panel.sel.border.delete",
+      "tip": "Delete this border; the land on both sides becomes one",
+      "what": "Takes the border off the map, and the land on both sides joins where nothing else parts it. Where two nations become one, the one with more land keeps its name, label and capital, and the other's go. Where a nation's provinces become one, the nation has no provinces, and their names go.",
+      "changes": "Settlements, roads and the land stay where they are, but settlements may change nation or province. The app works out the trade again, and each nation's people and policies, which may change too. A border that ended on this one may no longer close off land. Undo brings it all back.",
+      "terms": ["policy"],
+      "since": "H003",
+      "sig": "9f86cec130a1"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "about": "The help of the top bar. H002 has its first: the switch that shows or hides the help marks, a control it added (P2: a tooltip and a name; its own title says the same at more length). H003 (B30 part W2, 15 November 2026) adds New, Undo, Redo and the three buttons of the zoom, each read against js/app.js (the buttons' wiring in wire, pushUndo, doUndo, doRedo, updateUndoButtons, propEdit, tradeStep, restore, zoomAt, fitView, the key handler, newMap) and held to the app by output/economy-handoffs/B30/checks/help-truth-panel.cjs. Each of these buttons keeps its own tooltip (its words and its key); the help gives the sign buttons a name a screen reader can say.",
+  "entries": [
+    {
+      "id": "btnHelpMarks",
+      "tip": "Show or hide the i marks that explain the controls",
+      "since": "H002",
+      "sig": "dec0a7e00ebb"
+    },
+    {
+      "id": "btnNew",
+      "tip": "Start a new map, generated or blank",
+      "what": "It opens the New map dialog with a seed chosen at random. Nothing changes until you press {see:newCreate}.",
+      "changes": "{see:newCancel} leaves the map as it is. {see:newCreate} replaces it, and Undo cannot bring it back: save it first if you want to keep it.",
+      "see": ["newCreate", "newCancel"],
+      "since": "H003",
+      "sig": "c344b9530fa4"
+    },
+    {
+      "id": "btnUndo",
+      "tip": "Take back the last change to the map",
+      "name": "Undo",
+      "what": "It takes back the last change to the map, one step at a time. Each change you make on the map is one step, such as a stroke, a settlement placed or a road laid, and so is a run of changes to one setting.",
+      "changes": "It brings back the map and its settings as they were before that step, and the trade with them. The view and the tools' settings stay as they are.",
+      "good": "Ctrl+Z does the same, also while a slider, a list or a tick box of the side panel has the focus. Undo keeps only the most recent steps, and a new map starts with none. You cannot press it while there is nothing to undo.",
+      "see": ["btnRedo"],
+      "since": "H003",
+      "sig": "b0f193dd7c19"
+    },
+    {
+      "id": "btnRedo",
+      "tip": "Bring back the last change you took back",
+      "name": "Redo",
+      "what": "It brings back the last change you took back with Undo, one step at a time.",
+      "changes": "A new change to the map clears what Redo could bring back. The view and the tools' settings stay as they are.",
+      "good": "Ctrl+Y or Ctrl+Shift+Z does the same. You cannot press it while there is nothing to redo.",
+      "see": ["btnUndo"],
+      "since": "H003",
+      "sig": "14982ebddd35"
+    },
+    {
+      "id": "zoomIn",
+      "tip": "Zoom in on the middle of the map's window",
+      "name": "Zoom in",
+      "what": "It zooms in a step on the middle of the map's window, up to a limit.",
+      "changes": "Only the view changes: the map, Undo and the trade stay as they are.",
+      "good": "The plus key does the same.",
+      "since": "H003",
+      "sig": "61755962dfaf"
+    },
+    {
+      "id": "zoomOut",
+      "tip": "Zoom out from the middle of the map's window",
+      "name": "Zoom out",
+      "what": "It zooms out a step from the middle of the map's window, until the map is half as big as when it fits the window.",
+      "changes": "Only the view changes: the map, Undo and the trade stay as they are.",
+      "good": "The minus key does the same.",
+      "since": "H003",
+      "sig": "668eab8eba4d"
+    },
+    {
+      "id": "zoomFit",
+      "tip": "Fit the whole map in the window",
+      "since": "H003",
+      "sig": "a5913c5d52e0"
+    }
+  ]
+}

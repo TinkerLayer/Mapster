@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "name": "Mapster example pack (Parchment)",
+  "author": "Mapster",
+  "description": "Every picture Mapster draws, to start a pack of your own from.",
+  "smooth": true,
+  "colors": {
+    "water": "#d2c7a3",
+    "shallow": "#dcd2b0",
+    "land": "#efe4c5",
+    "ink": "#3a2a1a",
+    "echo": "#6a5639",
+    "river": "#b7c2ad",
+    "road": "#6e3d22",
+    "label": "#2e2115",
+    "seaLabel": "#4f5b55",
+    "halo": "#efe4c5",
+    "glow": "#fffaec",
+    "frame": "#e3d3ad",
+    "borderInk": "#6b2a1c"
+  },
+  "layout": {
+    "terrain": {
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        208
+      ],
+      "unit": 96
+    },
+    "settlements": {
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        352
+      ],
+      "unit": 6
+    },
+    "landmarks": {
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        176
+      ],
+      "unit": 6
+    },
+    "compass": {
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "unit": 200
+    }
+  }
+}

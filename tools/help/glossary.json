@@ -1,0 +1,82 @@
+{
+  "about": "The glossary of the built-in help: the words an entry links to its short meaning inside its field (tools/help/schema.json, term). A term goes in only when an entry uses it, and only once its words were read against the app: H002 has the first; H003 to H006 add the rest as their entries need them. B29 (V016) added hands, stage, culture, advancement and cap for the help of the report's picker, each read against the app's code (js/economy.js: its head and POP; js/catalogue.js: cap and attainable; js/app.js: the Culture and Advancement controls of a nation and the Stage of development of the Settlement tool; js/names.js: ADVANCES); output/economy-handoffs/B29/help-truth.md records the reading. B29b (V020, V021) added made box, imported box, kept box and exported box (the boxes at a chain's ends: endsOf in js/report.js; named as boxes, so that the everyday words made, imported, kept and exported stay free for other help), ore richness and fertility (the ratings of a nation's and a province's land: look.landOf in js/app.js, rating in js/reportcharts.js), each held to the app by output/economy-handoffs/B29/checks/help-truth-picker.cjs (part G). B29b's review (14 November 2026) said what the imported box holds for the place's own needs (V020-F1), and named the Trade tab's views of the same names in ore richness and fertility (B29b-H3). H003 (B30, part W1) added biome for the help of the tool bar's biome brushes and the Clear terrain brush, read against js/app.js (BIO, BIOME_DETAIL, BIOME_LAND, paintTerrain) and held to the app by output/economy-handoffs/B30/checks/help-truth-tools.cjs.",
+  "terms": {
+    "map unit": {
+      "say": "The map's own measure of length: brushes and the sizes of things use it. The Sizes tab says how many kilometres one map unit is.",
+      "forms": ["map units"]
+    },
+    "hands": {
+      "say": "The people of a place, counted as the work they can do: a bigger place of its kind has more. Some are at work in its buildings, the rest without work."
+    },
+    "stage": {
+      "say": "How far a settlement has grown within its kind, from 1 to 5. No building in it stands at a level above its stage.",
+      "forms": ["stages"]
+    },
+    "culture": {
+      "say": "The kind of people a nation is, such as Heartland (plains folk). Its capital province or its main landscape gives it, unless one is chosen for it.",
+      "forms": ["cultures"]
+    },
+    "advancement": {
+      "say": "How advanced a nation's or a province's people are: primitive, civilized or advanced. On Auto it goes by what its settlements come to, for land of its size."
+    },
+    "cap": {
+      "say": "The highest level a kind of building may reach in a settlement of its kind, such as a village or a town. A building stands at most at the lower of its cap and its place's stage.",
+      "forms": ["caps"]
+    },
+    "made box": {
+      "say": "The box that opens a production chain in the graphic report. It holds what enters the chain from the place: the goods it won, and what its works took from the place's other chains."
+    },
+    "imported box": {
+      "say": "The box under the Made box at the start of a production chain in the graphic report. It holds what enters the chain from other places: what its works took that the place brought in. It also holds what the place brought in of the chain's goods for its own needs, marked so."
+    },
+    "kept box": {
+      "say": "The box that closes a production chain in the graphic report, above the Exported box. It holds what stayed in the place of the goods the chain won or made, beyond what the chain worked further. A dotted part found no taker."
+    },
+    "exported box": {
+      "say": "The box under the Kept box at the end of a production chain in the graphic report. It holds what the place sent to other places of the goods the chain won or made."
+    },
+    "ore richness": {
+      "say": "How much ore the land holds for mines, as the Trade tab's view Ore richness paints it. The graphic report rates a nation's or a province's land against the whole map. The map's average over all its land is 100."
+    },
+    "fertility": {
+      "say": "How much a field gives on the land, as the Trade tab's view Fertility paints it. The graphic report rates a nation's or a province's soil against the whole map. The map's average over all its land is 100."
+    },
+    "biome": {
+      "say": "A kind of land laid over the terrain: jungle, tundra, glacier, mushrooms, blessed land, cursed land or volcanic ashlands. Inside a biome the terrain keeps its kind but looks different. The land there gives more or less to the trade.",
+      "forms": ["biomes"]
+    },
+    "policy": {
+      "say": "How a nation lives at home, such as Agrarian, and deals with other nations, such as Traders. The At home and Abroad lists of its sheet set them. On Auto it has a pair of its people's.",
+      "forms": ["policies"]
+    },
+    "chip": {
+      "say": "A small button that sets a building by hand. It stands on the building's card or under the line Not in use, such as +, ▲, pull down or woodwork.",
+      "forms": ["chips"]
+    },
+    "gauge": {
+      "say": "A ring in the overview of a settlement in the Trade window. It fills round from the top as far as the place's need is met: green when it has all it needs, red when it goes short. The ring of hands at work fills as far as its hands have work.",
+      "forms": ["gauges"]
+    },
+    "hatched": {
+      "say": "Drawn with fine slanting lines of ink. In the bars of goods needed and made on the Trade tab, the hatched part is what goes between places: what a place has from others, or what it sends away. For a nation, it is what crosses its borders. The solid part is what stays at home. A part cross-hatched in red is what it goes short of, and a pale part with a dashed rim is what finds no taker."
+    },
+    "pips": {
+      "say": "Five small diamonds beside a building or a place in the Trade window. As many as the building's level or the place's stage are solid. The rest show as outlines up to a building's cap, and faint beyond it."
+    },
+    "reserves": {
+      "say": "The room a people would like its places to have for what they use, counted in seasons. It is an ideal, never a stock: nothing is stored and no season passes, so what a place goes short of now it still goes short of. A place's capacity is the room it has now."
+    },
+    "world file": {
+      "say": "A file whose name ends in .mapster.json and that holds a whole map. Save and Export make it, and Import opens it. It does not hold Undo, the view or a resource pack.",
+      "forms": ["world files"]
+    },
+    "resource pack": {
+      "say": "Pictures and colours, in a folder or a .zip with a pack.json, that change how Mapster draws the map. Mapster draws what a pack leaves out as before, and the map itself does not change.",
+      "forms": ["resource packs"]
+    },
+    "dpi": {
+      "say": "Dots per inch, the number of pixels of a picture in each inch (2.54 cm) of paper. The more, the sharper the print and the larger the file.",
+      "forms": ["dots per inch"]
+    }
+  }
+}
