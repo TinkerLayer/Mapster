@@ -8,6 +8,8 @@ You draw the shape of the world: land and sea, mountains, forests and roads. Map
 
 **You always have the last word.** Everything Mapster works out for you is a suggestion that you can change with a click or two (see [You stay in charge](#you-stay-in-charge)).
 
+**Not keen on the look?** Taste in art differs, and Mapster's own drawings will not suit everyone. That is why Mapster can be modded: a **resource pack** replaces its pictures and colours with your own, from a single mountain to every symbol on the map (see [Make it look your way](#make-it-look-your-way)).
+
 ![The Mapster window: the map in the middle, the drawing tools on the left, and on the right the panel of a selected nation with one of its help texts open](docs/images/app-overview.png)
 
 *The Mapster window. The drawing tools are on the left and the map is in the middle. On the right is the panel of the selected nation, with one of its help texts open.*
@@ -17,6 +19,7 @@ You draw the shape of the world: land and sea, mountains, forests and roads. Map
 - [Getting started](#getting-started)
 - [Mapster at a glance](#mapster-at-a-glance)
 - [You stay in charge](#you-stay-in-charge)
+- [Make it look your way](#make-it-look-your-way)
 - [The land](#the-land)
 - [Peoples and nations](#peoples-and-nations)
 - [Settlements and their buildings](#settlements-and-their-buildings)
@@ -81,6 +84,42 @@ Mapster works a lot out by itself, but **nothing it decides is fixed**. Almost e
 | A **map made for you** by *New map* | Everything on a generated map can be edited, moved, renamed or deleted, like anything you drew yourself. |
 
 Your choices are saved with the map in its world file.
+
+## Make it look your way
+
+Mapster comes with its own hand-drawn pictures for mountains, forests, settlements, landmarks and the compass. **Not everyone will like them, and that is fine.** The modding feature was built for exactly this reason: if the drawings are not to your taste, you can replace them with your own.
+
+**Two ways to change the look:**
+
+| Way | What it changes | Effort |
+|---|---|---|
+| **Choose another map style** | Switch between the four built-in styles: Parchment, Watercolour, Ink and Fantasy atlas. Each has its own colours and line work. | One click |
+| **Use a resource pack** | Replace any of Mapster's pictures with your own, and set your own colours. | As much or as little as you like |
+
+**What a resource pack can replace:**
+
+| Part of the map | What you can swap |
+|---|---|
+| Terrain | Mountains, hills, trees, pines, dunes, swamps, grass, volcanoes and 31 other kinds of terrain symbol, with separate versions for each biome if you want them |
+| Settlements | All 12 kinds at all 5 stages, with separate versions for each style of architecture if you want them |
+| Landmarks | Every form of all ten kinds of landmark, on land and at sea |
+| Decoration | The compass rose |
+| Colours | The colours of the sea, the land, rivers, roads, labels, borders and the frame |
+
+**How it works:**
+
+- **A pack can be as small as you like.** Anything it leaves out is still drawn by Mapster. You can replace just the mountains, just one landmark, or everything.
+- **You do not start from nothing.** In Mapster, press **Pack**, then **Save the example pack**. You get Mapster's pictures in the map style you are using, already named and placed the way a pack needs them. Its settlements are in one style of architecture, the temperate one. A copy is in [resource-packs/example](resource-packs/example).
+- **Making your own pack, step by step:**
+  1. Save the example pack and unzip it.
+  2. Paint over the pictures you want to change, in any drawing program.
+  3. Delete the pictures you want to keep as they are. In `pack.json`, keep only the colours you want to change.
+  4. In Mapster, press **Pack** and import the folder, or zip it and import the .zip file.
+- **Removing a pack** brings Mapster's own artwork back at once.
+- **A pack belongs to your copy of Mapster, not to one map.** Your browser keeps it between visits and uses it for every map, and exported pictures, PDFs and posters use it too. A world file does not include the pack, so send the pack along when you share a map.
+- **Picture formats:** PNG with a clear background works best. WebP, JPEG, GIF and SVG work too.
+
+The [user guide](docs/GUIDE.md#resource-packs-modding) gives the exact file names, picture sizes and colour names.
 
 ## The land
 
@@ -239,7 +278,7 @@ The report describes your world in words, charts and pictures. It is laid out to
 
 **More options:**
 
-- **Resource packs.** Replace Mapster's pictures and colours with your own (see [the guide](docs/GUIDE.md#resource-packs-modding) and the [example pack](resource-packs/example)).
+- **Resource packs.** Replace Mapster's pictures and colours with your own (see [Make it look your way](#make-it-look-your-way)).
 - **Built-in help.** The important controls have an **i** mark that opens a short explanation: what the control does, what it changes, and what is good to know. Every other control shows a tooltip when you point at it.
 
 ## What Mapster does not do
